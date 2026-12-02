@@ -35,7 +35,46 @@
   aside { background:var(--panel); overflow:auto; padding:8px; }
   #left { border-right:1px solid var(--line); } #right { border-left:1px solid var(--line); }
   #stage { position:relative; overflow:hidden; }
-  #cv { width:100%; height:100%; display:block; cursor:crosshair; }
+  #cv { width:100%; height:100%; display:block; cursor:crosshair; touch-action:none; -webkit-user-select:none; user-select:none; }
+  #touchbar { position:absolute; left:8px; right:8px; bottom:8px; display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; pointer-events:none; }
+  #touchbar button { pointer-events:auto; padding:6px 10px; background:#2c251fe6; }
+  #setupToggle { display:none; }
+  #exportModal { position:fixed; inset:0; background:#000a; display:flex; align-items:center; justify-content:center; z-index:50; padding:16px; }
+  #exportModal[hidden] { display:none; }
+  #exportModal .card { background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:12px; width:min(720px, 100%); display:flex; flex-direction:column; gap:8px; }
+  #exportText { height:40vh; }
+  @media (max-width: 900px) {
+    html, body { height:auto; }
+    header { height:auto; flex-wrap:wrap; padding:6px 10px; gap:6px; }
+    html, body { overflow-x:hidden; }
+    header nav { display:flex; gap:4px; overflow-x:auto; max-width:100%; min-width:0; order:3; width:100%; padding-bottom:2px; }
+    #edCats, #edList, #edForm, .frow > div, .scroll { min-width:0; overflow-wrap:anywhere; }
+    header nav button { white-space:nowrap; flex:0 0 auto; }
+    #status { font-size:11px; }
+    .view { height:auto; }
+    #view-game.active { display:flex; flex-direction:column; height:auto; }
+    #setupToggle { display:block; margin:6px 10px; }
+    #setup { display:none; }
+    body.setup-open #setup { display:flex; }
+    #stage { order:1; height:68svh; min-height:340px; }
+    #left { order:2; border-right:0; border-top:1px solid var(--line); }
+    #right { order:3; border-left:0; border-top:1px solid var(--line); }
+    #logpane { order:4; height:180px; flex:0 0 auto; }
+    #topbar { gap:6px; padding:4px; }
+    .nexbar { width:calc(50% - 60px); min-width:110px; }
+    #clock { font-size:15px; min-width:0; }
+    #speedbox button { padding:4px 7px; }
+    #modebadge { display:none; }
+    #banner { top:auto; bottom:56px; width:calc(100% - 24px); font-size:12px; }
+    #view-editor.active { display:flex; flex-direction:column; height:auto; }
+    #edCats, #edList { border-right:0; border-bottom:1px solid var(--line); }
+    #edCats button, #edList button { display:inline-block; width:auto; margin:0 4px 4px 0; }
+    .frow { grid-template-columns:1fr; }
+    .scroll { height:auto; }
+    .bigtable { max-height:none; }
+    .progress { width:140px; }
+    input[type=number] { width:80px; }
+  }
   #topbar { position:absolute; left:0; right:0; top:0; display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:6px 8px; background:linear-gradient(#000a,#0000); pointer-events:none; }
   #topbar > * { pointer-events:auto; }
   .nexbar { width:210px; } .nexbar .lbl { font-size:11px; display:flex; justify-content:space-between; }
@@ -46,7 +85,7 @@
   #banner { position:absolute; left:50%; top:52px; transform:translateX(-50%); background:#000c; padding:6px 12px; border-radius:6px; border:1px solid var(--accent); display:none; }
   #endcard { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#0008; }
   #endcard .card { background:var(--panel); border:1px solid var(--accent); border-radius:8px; padding:16px 20px; max-width:560px; }
-  #toast { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); background:#000d; border:1px solid var(--bad); padding:5px 10px; border-radius:5px; display:none; }
+  #toast { position:absolute; bottom:52px; z-index:5; left:50%; transform:translateX(-50%); background:#000d; border:1px solid var(--bad); padding:5px 10px; border-radius:5px; display:none; }
   #logpane { grid-column:1 / 4; background:#0f0d0b; border-top:1px solid var(--line); overflow:auto; padding:4px 8px; font:12px ui-monospace, Consolas, monospace; }
   #logpane .L { color:#cfe8ff; } #logpane .R { color:#ffd9cf; } #logpane .stall, #logpane .warn { color:var(--bad); font-weight:600; } #logpane .end { color:var(--accent); font-weight:700; } #logpane .sandbox { color:#ff9f43; }
   .res { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; text-align:center; }
@@ -86,6 +125,7 @@
 </header>
 
 <section id="view-game" class="view active">
+  <button id="setupToggle">Match setup ▾</button>
   <div id="setup"></div>
   <aside id="left"></aside>
   <div id="stage">
@@ -103,6 +143,7 @@
       <span id="modebadge"></span>
     </div>
     <div id="banner"></div>
+    <div id="touchbar"></div>
     <div id="toast"></div>
     <div id="endcard"><div class="card" id="endcardInner"></div></div>
   </div>
@@ -115,6 +156,12 @@
 <section id="view-results" class="view"><div class="scroll" id="results"></div></section>
 <section id="view-help" class="view"><div class="scroll help" id="help"></div></section>
 
+<div id="exportModal" hidden><div class="card">
+  <b id="exportName"></b>
+  <textarea id="exportText" readonly></textarea>
+  <div class="row"><button data-x="copy" class="on">Copy</button><button data-x="save">Save file</button><button data-x="close">Close</button><span id="exportStatus" class="muted"></span></div>
+  <div class="muted">If “Save file” does nothing here, copy the text and paste it into a file.</div>
+</div></div>
 <script src="src/data.js"></script>
 <script src="src/path.js"></script>
 <script src="src/sim.js"></script>

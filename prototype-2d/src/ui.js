@@ -181,7 +181,7 @@
       updatePreview();
       renderer.draw(sim, { placing: g.placing, preview: g.preview, nexusPreview: g.nexusPreview, selectedId: g.selectedId });
       hudTimer += dtReal;
-      if (hudTimer > 0.1) { hudTimer = 0; updateTop(); renderLeft(); renderRight(); appendLog(); }
+      if (hudTimer > 0.1) { hudTimer = 0; updateTop(); renderLeft(); renderRight(); renderTouchBar(); appendLog(); }
       if (sim.result && !g.ended) onEnd();
     }
     requestAnimationFrame(frame);
@@ -267,8 +267,57 @@
     if (t && (t.kind === 'resource' || (t.kind === 'structure' && t.side === g.humanSide))) { if (issue({ type: 'work', targetId: t.id }).ok) return; }
     issue({ type: 'moveTo', x: p.x, y: p.y });
   });
+  // Touch / pen: tap acts, one-finger drag pans (moves the ghost while placing), pinch zooms.
+  const touches = new Map(); let gesture = null, suppressClick = false, lastPointer = 'mouse';
+  const isPlacingNow = (g) => !!(g.placing || (g.sbTool && g.sbTool.type === 'place') || (g.humanSide && !g.sim.sides[g.humanSide].nexusId));
+  cv.addEventListener('pointerdown', e => {
+    lastPointer = e.pointerType;
+    if (e.pointerType === 'mouse' || !state.game) return;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = state.game;
+    if (touches.size === 1) {
+      gesture = { type: 'one', sx: e.clientX, sy: e.clientY, cx: renderer.cam.x, cy: renderer.cam.y, moved: false };
+      g.mouse = mouseWorld(e);
+    } else if (touches.size === 2) {
+      const [a, b] = Array.from(touches.values());
+      const r = cv.getBoundingClientRect(), mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+      gesture = { type: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: renderer.cam.zoom, anchor: renderer.toWorld(mx, my) };
+      g.follow = false;
+    }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' || !touches.has(e.pointerId) || !state.game) return;
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const g = state.game;
+    if (gesture && gesture.type === 'pinch' && touches.size >= 2) {
+      const [a, b] = Array.from(touches.values());
+      const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      renderer.cam.zoom = Math.max(0.3, Math.min(8, gesture.z0 * d / gesture.d0));
+      const r = cv.getBoundingClientRect(), mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+      const now = renderer.toWorld(mx, my);
+      renderer.cam.x += gesture.anchor.x - now.x; renderer.cam.y += gesture.anchor.y - now.y;
+    } else if (gesture && gesture.type === 'one') {
+      const dx = e.clientX - gesture.sx, dy = e.clientY - gesture.sy;
+      if (!gesture.moved && Math.hypot(dx, dy) > 10) gesture.moved = true;
+      if (!gesture.moved) return;
+      if (isPlacingNow(g)) { g.mouse = mouseWorld(e); }
+      else { g.follow = false; renderer.cam.x = gesture.cx - dx / renderer.cam.zoom; renderer.cam.y = gesture.cy - dy / renderer.cam.zoom; }
+    }
+  });
+  function endTouch(e) {
+    if (!touches.has(e.pointerId)) return;
+    touches.delete(e.pointerId);
+    if (gesture && (gesture.moved || gesture.type === 'pinch')) suppressClick = true;
+    if (touches.size === 0) gesture = null;
+    else if (gesture && gesture.type === 'pinch') gesture = { type: 'one', sx: 0, sy: 0, cx: 0, cy: 0, moved: true, dead: true };
+  }
+  cv.addEventListener('pointerup', endTouch);
+  cv.addEventListener('pointercancel', endTouch);
   cv.addEventListener('click', e => {
     const g = state.game; if (!g) return; const sim = g.sim, p = mouseWorld(e);
+    if (suppressClick) { suppressClick = false; return; }
+    if (lastPointer !== 'mouse') g.mouse = p;
     if (g.humanSide && !sim.sides[g.humanSide].nexusId) { issue({ type: 'placeNexus', x: p.x, y: p.y }); if (sim.sides[g.humanSide].nexusId) banner(''); return; }
     if (g.sbTool) {
       const t = g.sbTool;
@@ -285,6 +334,57 @@
       return;
     }
     const t = pick(sim, p.x, p.y); g.selectedId = t ? t.id : 0; renderRight();
+    // On touch there is no right-click: a tap also gives the champion the obvious order.
+    if (lastPointer !== 'mouse' && g.humanSide) {
+      if (t && (t.kind === 'resource' || (t.kind === 'structure' && t.side === g.humanSide))) { if (g.sim.command(g.humanSide, { type: 'work', targetId: t.id }).ok) return; }
+      if (!t || t.kind === 'resource' || t.kind === 'structure') issue({ type: 'moveTo', x: p.x, y: p.y });
+    }
+  });
+
+  // On-screen action bar (phones/tablets, also usable with a mouse)
+  function renderTouchBar() {
+    const g = state.game, el = $('#touchbar'); if (!g || !el) return;
+    const sim = g.sim, hs = g.humanSide;
+    let h = '';
+    if (hs && !sim.sides[hs].nexusId) h += '<button data-t="nexus" class="on">Place Nexus at default</button>';
+    else if (g.placing || (g.sbTool && g.sbTool.type === 'place')) {
+      h += '<button data-t="placehere" class="on">Place here</button><button data-t="rotate">Rotate</button><button data-t="cancel">Cancel</button>';
+    } else if (g.sbTool) h += '<button data-t="cancel">Stop spawning</button>';
+    else if (hs) {
+      const c = sim.byId.get(sim.sides[hs].championId);
+      if (g.buildMenu) {
+        h += buildables(g).map(b => { const d = sim.defs.buildings.get(b); const ok = (d.unlockAtSeconds || 0) <= sim.time();
+          return '<button data-t="pick" data-b="' + b + '"' + (ok ? '' : ' disabled') + '>' + esc(d.name) + ' · ' + costHtml(d.cost) + '</button>'; }).join('') + '<button data-t="build" class="on">Close</button>';
+        if (el.dataset.html !== h) { el.innerHTML = h; el.dataset.html = h; }
+        return;
+      }
+      h += '<button data-t="build">Build</button><button data-t="work">Work</button><button data-t="hammer">' + (c && c.hammer === 'attack_hammer' ? 'Hammer: ATK' : 'Hammer: HP') + '</button><button data-t="upgrade">Upgrade</button><button data-t="stop">Stop</button>';
+    }
+    h += '<button data-t="fit">Fit</button><button data-t="follow" class="' + (g.follow ? 'on' : '') + '">Follow</button>';
+    if (el.dataset.html !== h) { el.innerHTML = h; el.dataset.html = h; }
+  }
+  $('#touchbar').addEventListener('click', e => {
+    const g = state.game; const b = e.target.closest('button'); if (!g || !b) return;
+    const sim = g.sim, t = b.dataset.t, p = g.mouse;
+    if (t === 'nexus') { issue({ type: 'placeNexus' }); banner(''); }
+    if (t === 'placehere') {
+      if (g.sbTool) { issue({ type: 'sbPlace', building: g.sbTool.building, x: p.x, y: p.y, rot: g.rot, complete: g.sbTool.complete }, g.toolSide); }
+      else { const r = issue({ type: 'place', building: g.placing, x: p.x, y: p.y, rot: g.rot });
+        if (r.ok) { const m = sim.defs.buildings.get(g.placing).construction.method; if (m === 'strikes' || m === 'hammer_strikes') issue({ type: 'work', targetId: r.id }); g.placing = null; } }
+    }
+    if (t === 'build') g.buildMenu = !g.buildMenu;
+    if (t === 'pick') { g.buildMenu = false; g.placing = b.dataset.b; g.sbTool = null;
+      const c = sim.byId.get(sim.sides[g.humanSide].championId); g.mouse = c ? { x: c.x + (g.humanSide === 'L' ? 50 : -50), y: c.y } : { x: renderer.cam.x, y: renderer.cam.y };
+      toast('Drag to move the outline, then tap “Place here” (or tap the map).'); }
+    if (t === 'rotate') g.rot = !g.rot;
+    if (t === 'cancel') { g.placing = null; g.sbTool = null; }
+    if (t === 'work') workNearest();
+    if (t === 'hammer') { const c = sim.byId.get(sim.sides[g.humanSide].championId); if (c) issue({ type: 'hammer', tool: c.hammer === 'health_hammer' ? 'attack_hammer' : 'health_hammer' }); }
+    if (t === 'upgrade') upgradeHotkey();
+    if (t === 'stop') issue({ type: 'stop' });
+    if (t === 'fit') { g.follow = false; renderer.fitWorld(sim); }
+    if (t === 'follow') g.follow = !g.follow;
+    renderTouchBar();
   });
   function pick(sim, x, y) {
     const prio = { champion: 0, unit: 1, structure: 2, resource: 3 };
@@ -435,7 +535,8 @@
   $('#left').addEventListener('click', e => {
     const g = state.game; if (!g) return; const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.hammer) issue({ type: 'hammer', tool: b.dataset.hammer });
-    if (b.dataset.build) { g.placing = g.placing === b.dataset.build ? null : b.dataset.build; g.sbTool = null; }
+    if (b.dataset.build) { g.placing = g.placing === b.dataset.build ? null : b.dataset.build; g.sbTool = null;
+      if (lastPointer !== 'mouse' && g.placing) { const c = g.sim.byId.get(g.sim.sides[g.humanSide].championId); g.mouse = c ? { x: c.x + (g.humanSide === 'L' ? 50 : -50), y: c.y } : { x: renderer.cam.x, y: renderer.cam.y }; toast('Drag to move the outline, then tap “Place here” (or tap the map).'); } }
     if (b.dataset.upgrade) issue({ type: 'upgrade', structureId: +b.dataset.sid, upgradeId: b.dataset.upgrade });
     if (b.dataset.ov) { if (b.dataset.ov === 'fit') { g.follow = false; renderer.fitWorld(g.sim); } else renderer.show[b.dataset.ov] = !renderer.show[b.dataset.ov]; }
     if (b.dataset.tside) g.toolSide = b.dataset.tside;
@@ -566,10 +667,33 @@
   });
 
   function download(name, text, type) {
+    if (location.protocol !== 'file:') { showExport(name, text, type); return; }
+    saveFile(name, text, type);
+  }
+  function saveFile(name, text, type) {
     const blob = new Blob([text], { type: type || 'application/octet-stream' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
+
+  function showExport(name, text, type) {
+    const m = $('#exportModal');
+    $('#exportName').textContent = name + ' (' + Math.ceil(text.length / 1024) + ' KB)';
+    $('#exportText').value = text; m.hidden = false;
+    m.dataset.name = name; m.dataset.type = type || '';
+    $('#exportStatus').textContent = '';
+  }
+  $('#exportModal').addEventListener('click', e => {
+    const a = e.target.dataset && e.target.dataset.x; if (!a) return;
+    const m = $('#exportModal'), t = $('#exportText');
+    if (a === 'close') m.hidden = true;
+    if (a === 'save') saveFile(m.dataset.name, t.value, m.dataset.type);
+    if (a === 'copy') {
+      const done = () => { $('#exportStatus').textContent = 'Copied to clipboard.'; };
+      const fallback = () => { t.focus(); t.select(); $('#exportStatus').textContent = 'Text selected — copy it with your device’s Copy.'; };
+      try { navigator.clipboard.writeText(t.value).then(done, fallback); } catch (err) { fallback(); }
+    }
+  });
 
   // ------------------------------------------------------------ AI vs AI
   const av = { running: false, rows: [], cancel: false };
@@ -788,12 +912,21 @@
     ed.msg = '<div class="okbox">Saved. ' + (v.warnings.length ? 'Warnings: ' + esc(v.warnings.join('; ')) : '') + ' New matches use it.</div>';
     renderEditor();
   }
+  // In-page two-step confirmation (browser confirm() dialogs are blocked in embedded viewers).
+  let armedKey = null, armedAt = 0;
+  function armed(key, msg) {
+    const now = Date.now();
+    if (armedKey === key && now - armedAt < 8000) { armedKey = null; return true; }
+    armedKey = key; armedAt = now;
+    ed.msg = '<div class="note">' + esc(msg) + '</div>'; renderEdForm();
+    return false;
+  }
   function trashEntry() {
     const cand = FF.clone(state.config);
     cand[ed.cat] = cand[ed.cat].filter(e => e.id !== ed.draft.id);
     const v = FF.validateConfig(cand);
     if (!v.ok) { ed.msg = '<div class="errors">Cannot delete — other entries reference it:\n' + esc(v.errors.join('\n')) + '</div>'; renderEdForm(); return; }
-    if (!confirm('Delete custom entry "' + ed.draft.id + '"?')) return;
+    if (!armed('delete-' + ed.draft.id, 'Tap “Delete custom entry” again to delete "' + ed.draft.id + '".')) return;
     state.config = cand; saveConfig(); ed.id = null; ed.draft = null; ed.isNew = false; ed.msg = '<div class="okbox">Deleted.</div>'; renderEditor();
   }
   $('#edCats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !b.dataset.cat) return; ed.cat = b.dataset.cat; ed.id = null; ed.draft = null; ed.isNew = false; ed.msg = ''; ed.draftCat = null; renderEditor(); });
@@ -813,8 +946,8 @@
     if (a === 'delete') { if (ed.isNew) { ed.draft = null; ed.isNew = false; renderEditor(); } else trashEntry(); }
     if (a === 'addpassive') { readForm(); ed.draft.passives.push({ kind: Object.keys(FF.ENUMS.passives)[0], value: 1 }); renderEdForm(); }
     if (a === 'delpassive') { readForm(); ed.draft.passives.splice(+b.dataset.i, 1); renderEdForm(); }
-    if (a === 'preset') { if (confirm('Replace the active config with the ' + b.dataset.p + ' preset? Custom entries are kept only if you exported them.')) { state.config = FF.makePreset(b.dataset.p); saveConfig(); ed.msg = ''; renderEditor(); } }
-    if (a === 'reset') { if (confirm('Reset to the original roster (baseline preset incl. the shipped experimental pair)? Your custom entries will be removed.')) { state.config = FF.makePreset('baseline'); saveConfig(); renderEditor(); } }
+    if (a === 'preset') { if (armed('preset-' + b.dataset.p, 'Tap the button again to replace the active config with the ' + b.dataset.p + ' preset. Custom entries are kept only if you exported them.')) { state.config = FF.makePreset(b.dataset.p); saveConfig(); ed.msg = ''; renderEditor(); } }
+    if (a === 'reset') { if (armed('reset', 'Tap “Reset to original roster” again to confirm. Your custom entries will be removed.')) { state.config = FF.makePreset('baseline'); saveConfig(); renderEditor(); } }
     if (a === 'export') download('forge-fire-roster.json', JSON.stringify(FF.rosterExport(state.config), null, 2), 'application/json');
     if (a === 'template') download('forge-fire-empty-template.json', JSON.stringify({ kind: 'forge_fire_template', schemaVersion: FF.SCHEMA_VERSION, note: 'Copy an entry into champions/units/buildings/upgrades of a roster export, give it a unique stable id, then import.', templates: FF.TEMPLATES, supportedPassives: FF.ENUMS.passives, supportedBonuses: FF.ENUMS.bonuses }, null, 2), 'application/json');
     if (a === 'balance') download('balance.json', JSON.stringify(FF.buildBalanceExport(), null, 2), 'application/json');
@@ -899,6 +1032,7 @@
       '<h2>Rules in this build</h2><ul>' + FF.RULES.map(r => '<li><b>' + esc(r.id) + '</b>: ' + esc(r.rule) + '</li>').join('') + '</ul>';
   }
 
+  $('#setupToggle').addEventListener('click', () => document.body.classList.toggle('setup-open'));
   // ------------------------------------------------------------ boot
   window.addEventListener('resize', () => renderer.resize());
   window.FFUI = { state, startMatch, setView, stepOnce, issue, renderer }; // exposed for automated browser checks

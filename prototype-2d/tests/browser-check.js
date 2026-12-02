@@ -237,7 +237,8 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail: de
   const hashAfterBad = await page.evaluate(() => window.FF.configHash(window.FFUI.state.config));
   check('editor: invalid import rejected and current roster intact', /Import rejected/.test(await page.textContent('#edForm')) && hashBefore === hashAfterBad);
   await page.click('#edForm [data-act=preset][data-p=test]').catch(() => {});
-  page.once('dialog', d => d.accept());
+  await page.click('#edForm [data-act=reset]');
+  check('editor: reset asks for a second tap before acting', /again/.test(await page.textContent('#edForm')));
   await page.click('#edForm [data-act=reset]');
   await page.waitForTimeout(100);
   const afterReset = await page.evaluate(() => window.FFUI.state.config.champions.map(c => c.id));

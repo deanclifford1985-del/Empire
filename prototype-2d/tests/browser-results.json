@@ -1,8 +1,8 @@
 {
-  "ranAt": "2026-12-02T05:05:04.438Z",
+  "ranAt": "2026-12-02T05:45:04.473Z",
   "url": "file:///home/user/Empire/prototype-2d/index.html",
-  "passed": 39,
-  "total": 39,
+  "passed": 40,
+  "total": 40,
   "results": [
     {
       "name": "page loads without errors",
@@ -151,6 +151,11 @@
     },
     {
       "name": "editor: invalid import rejected and current roster intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: reset asks for a second tap before acting",
       "ok": true,
       "detail": ""
     },
