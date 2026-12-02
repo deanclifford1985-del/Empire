@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Long Track Racing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================== START ============================== -->
+  <section id="screen-start" class="screen">
+    <div class="start-card">
+      <canvas id="logo" width="132" height="42" role="img" aria-label="Long Track Racing"></canvas>
+      <p class="tag">Saturday night. 500 laps. Twelve rivals. You're the crew chief.</p>
+      <ul class="howto">
+        <li><b>Cars drive themselves.</b> You set the pace: <kbd>PUSH</kbd> <kbd>BALANCED</kbd> <kbd>SAVE</kbd>.</li>
+        <li><b>Every lap pays Flags</b> by the order cars complete that lap number. Lead lap 80 first, take 4 Flags.</li>
+        <li><b>Banked Flags become spendable</b> when you reach your pit stall. Spend them on parts, relics and crew.</li>
+        <li><b>Call your stops.</b> Fuel and tires cost pit time; a stock full stop is 25 seconds entry to exit.</li>
+      </ul>
+      <div class="seed-row">
+        <label for="seed">Race seed</label>
+        <input id="seed" inputmode="numeric" autocomplete="off" spellcheck="false">
+        <button id="seed-rand" type="button" class="ghost" aria-label="Random seed">New seed</button>
+      </div>
+      <button id="btn-start" type="button" class="big go">Start the race</button>
+      <p class="keys">Keys: <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> pace · <kbd>P</kbd> pit · <kbd>Space</kbd> pause · <kbd>F</kbd> fast-forward</p>
+    </div>
+  </section>
+
+  <!-- ============================== RACE ============================== -->
+  <section id="screen-race" class="screen" hidden>
+    <header id="hud">
+      <div class="cell lap"><span class="k">LAP</span><span class="v" id="h-lap">0/500</span><span id="h-flag" class="pill">START</span></div>
+      <div class="cell pos"><span class="k">POS</span><span class="v" id="h-pos">P–</span><span class="sub" id="h-gaps"></span></div>
+      <div class="cell last"><span class="k">LAST LAP</span><span class="v" id="h-last">–</span><span class="sub" id="h-trend"></span></div>
+      <div class="cell speed"><span class="k">SPEED</span><span class="v" id="h-speed">–</span><span id="h-hot" class="hot" hidden></span></div>
+      <div class="cell tires"><span class="k">TIRES</span><span class="v" id="h-tires">–</span><span class="bar"><i id="h-tirebar"></i><b class="cliff" id="h-tirecliff"></b></span></div>
+      <div class="cell fuel"><span class="k">FUEL</span><span class="v" id="h-fuel">–</span><span class="sub" id="h-fuelsub"></span></div>
+      <div class="cell flags"><span class="k">FLAGS</span><span class="v"><span title="Banked: credited at each lap crossing, transferred at your pit stall">BANK <b id="h-bank">0</b></span> <span title="Spendable in the pit shop">SPEND <b id="h-spend">0</b></span></span><span class="sub" id="h-cross"></span></div>
+    </header>
+
+    <aside id="tower" aria-label="Timing tower">
+      <div class="tower-head">
+        <span class="brand">LTR<i>500</i></span>
+        <div class="tabs" role="tablist">
+          <button id="tab-live" role="tab" aria-selected="true" type="button">LIVE</button>
+          <button id="tab-lap" role="tab" aria-selected="false" type="button">LAP</button>
+        </div>
+      </div>
+      <div id="tower-title" class="tower-title">RUNNING ORDER · GAP</div>
+      <ol id="tower-list"></ol>
+    </aside>
+
+    <main id="stage">
+      <canvas id="track" width="640" height="360" aria-label="Race track view"></canvas>
+      <div id="banner" aria-live="assertive"></div>
+      <div id="toasts" aria-live="polite"></div>
+    </main>
+
+    <footer id="controls">
+      <div class="group pace" role="radiogroup" aria-label="Pace mode">
+        <button type="button" data-pace="PUSH" role="radio" aria-checked="false">PUSH</button>
+        <button type="button" data-pace="BALANCED" role="radio" aria-checked="true">BAL</button>
+        <button type="button" data-pace="SAVE" role="radio" aria-checked="false">SAVE</button>
+      </div>
+      <button type="button" id="btn-pit" class="pit">PIT THIS LAP</button>
+      <div class="group play" role="radiogroup" aria-label="Playback speed">
+        <button type="button" data-speed="0" role="radio" aria-label="Pause" aria-checked="false">❚❚</button>
+        <button type="button" data-speed="1" role="radio" aria-checked="true">1×</button>
+        <button type="button" data-speed="4" role="radio" aria-checked="false">4×</button>
+        <button type="button" data-speed="ff" role="radio" aria-label="Fast-forward" aria-checked="false">▶▶</button>
+      </div>
+    </footer>
+
+    <!-- pit stall: service + shop -->
+    <div id="pit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pit-title" hidden>
+      <div class="modal-card pitcard">
+        <header class="pit-head">
+          <h2 id="pit-title">PIT STALL</h2>
+          <span id="pit-sub" class="muted"></span>
+          <div class="wallet">SPENDABLE <b id="pit-spend">0</b><small id="pit-transfer"></small></div>
+        </header>
+        <div class="pit-body">
+          <section class="service" aria-label="Service">
+            <h3>Fuel</h3>
+            <div id="fuel-opts" class="opts" role="radiogroup" aria-label="Fuel"></div>
+            <h3>Tires</h3>
+            <div id="tire-opts" class="opts" role="radiogroup" aria-label="Tires"></div>
+            <div id="svc-summary" class="svc-summary"></div>
+          </section>
+          <section class="shop" aria-label="Pit shop">
+            <h3>Pit shop <span class="muted">— this stop only</span></h3>
+            <div id="shop-items" class="shop-items"></div>
+            <h3>Your build</h3>
+            <div id="build" class="build"></div>
+          </section>
+        </div>
+        <footer class="pit-foot">
+          <div id="stop-time" class="stop-time"></div>
+          <button type="button" id="btn-go" class="big go">Service &amp; go</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- caution decision -->
+    <div id="caution-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="caution-title" hidden>
+      <div class="modal-card cautioncard">
+        <h2 id="caution-title">CAUTION</h2>
+        <p id="caution-text"></p>
+        <div id="caution-info" class="caution-info"></div>
+        <div class="row">
+          <button type="button" id="c-pit" class="big pit">PIT THIS LAP</button>
+          <button type="button" id="c-stay" class="big ghost">STAY OUT</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section id="screen-results" class="screen" hidden>
+    <div class="results">
+      <header class="res-head">
+        <div class="res-flag" aria-hidden="true"></div>
+        <div>
+          <h2 id="res-title">RESULTS</h2>
+          <p id="res-sub" class="muted"></p>
+        </div>
+      </header>
+      <div class="res-grid">
+        <section class="res-card">
+          <h3>Your run</h3>
+          <dl id="res-stats" class="stats"></dl>
+          <h3>Final build</h3>
+          <div id="res-build" class="build"></div>
+          <h3>Why it went that way</h3>
+          <ul id="res-insights" class="insights"></ul>
+        </section>
+        <section class="res-card">
+          <h3>Pit stops</h3>
+          <div class="scroll"><table id="res-stops" class="tbl"></table></div>
+          <h3>Final standings</h3>
+          <div class="scroll"><table id="res-standings" class="tbl"></table></div>
+        </section>
+      </div>
+      <div class="row res-actions">
+        <button type="button" id="btn-again" class="big go">Race again (same seed)</button>
+        <button type="button" id="btn-new" class="big ghost">New seed</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
