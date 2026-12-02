@@ -1,0 +1,204 @@
+{
+  "ranAt": "2026-12-02T05:05:04.438Z",
+  "url": "file:///home/user/Empire/prototype-2d/index.html",
+  "passed": 39,
+  "total": 39,
+  "results": [
+    {
+      "name": "page loads without errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Nexus placement prompt shown",
+      "ok": true,
+      "detail": "Place your Nexus: click inside your platform, or press Enter for the default spot."
+    },
+    {
+      "name": "Nexus placed by mouse click; match running",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gathered straw via right-click",
+      "ok": true,
+      "detail": "straw 30"
+    },
+    {
+      "name": "placement preview shows for Rat Hut",
+      "ok": true,
+      "detail": "{\"ok\":true,\"reason\":\"\"}"
+    },
+    {
+      "name": "Rat Hut placed with keyboard + mouse; straw debited",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gathered stone (2 per strike) via right-click",
+      "ok": true,
+      "detail": "stone 50"
+    },
+    {
+      "name": "Archer Tower placed (key 3 + click) and stone debited once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tower built 15/15 with hammer hotkeys → +15 HP / +15 ATK",
+      "ok": true,
+      "detail": "{\"complete\":true,\"bonusHp\":15,\"bonusAttack\":15,\"toolStrikes\":{\"health_hammer\":15,\"attack_hammer\":15}}"
+    },
+    {
+      "name": "inspect panel shows tower stats with provisional labels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Giant Rat upgrade started with U",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P pauses the live game (no change over 600 ms)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "\".\" advances exactly one tick while paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full human-vs-AI match finished",
+      "ok": true,
+      "detail": "{\"winner\":\"R\",\"decidedBy\":\"nexus_destroyed\",\"elapsed\":349.9}"
+    },
+    {
+      "name": "end-of-match card shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "summary CSV downloaded with result columns",
+      "ok": true,
+      "detail": "match_id,mode,preset,config_hash,sandbox_modified,sandbox_override_count,seed,L_…"
+    },
+    {
+      "name": "replayable match config downloaded (seed, sides, config, human commands)",
+      "ok": true,
+      "detail": "50 commands"
+    },
+    {
+      "name": "loaded match config replays to the identical result",
+      "ok": true,
+      "detail": "[\"R\",\"nexus_destroyed\",349.9]"
+    },
+    {
+      "name": "side swap: Lancelot human on the right, Rat King AI left; Enter places default Nexus",
+      "ok": true,
+      "detail": "{\"phase\":\"running\",\"R\":\"lancelot\",\"Rc\":\"human\",\"L\":\"rat_king\"}"
+    },
+    {
+      "name": "Lancelot (right) built Barracks and researched Shield in a full match",
+      "ok": true,
+      "detail": "{\"winner\":\"R\",\"built\":{\"nexus\":1,\"barracks\":3,\"archer_tower\":2},\"upgrades\":{\"shield_upgrade\":true}}"
+    },
+    {
+      "name": "sandbox: placed two walls (rotated) sealing the bridge → route blocked, breach mode",
+      "ok": true,
+      "detail": "blocked_breach"
+    },
+    {
+      "name": "sandbox: Giant Rat with four nearby rats attacks for 7 (+2)",
+      "ok": true,
+      "detail": "attack 7"
+    },
+    {
+      "name": "sandbox: troops breached a blocking wall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sandbox overrides counted and labelled",
+      "ok": true,
+      "detail": "7 overrides"
+    },
+    {
+      "name": "editor: new unit from template saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: cloned building saved",
+      "ok": true,
+      "detail": "est_siegex_stone_golemqa_ogrespawnIntervalprov supgradesprov giant_rat_upgrade shield_upgradeunlockAtSecondsprov srepairableprovexperimentalprovSaveRevertDelete custom entrySaved.  New matches use it."
+    },
+    {
+      "name": "editor: cloned champion with a supported passive saved",
+      "ok": true,
+      "detail": "er waves).unit_hp_mult — Multiplies HP of units this side produces.unit_speed_mult — Multiplies move speed of units this side produces.gather_yield_add — Adds resources per harvest strike (capped by what the node holds).experimentalprovnoteprovSaveRevertDelete custom entrySaved.  New matches use it."
+    },
+    {
+      "name": "editor: invalid value refused with a message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: roster exported with schemaVersion and the custom entries",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: invalid import rejected and current roster intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: reset to original roster removes custom entries",
+      "ok": true,
+      "detail": "rat_king,lancelot,x_forgewarden"
+    },
+    {
+      "name": "editor: exported roster re-imported from file",
+      "ok": true,
+      "detail": "rat_king,lancelot,x_forgewarden,qa_ogre_lord"
+    },
+    {
+      "name": "editor: settings persisted locally across reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "custom champion + unit playable in a full match (passive unit_hp_mult 1.2 applied)",
+      "ok": true,
+      "detail": "{\"spawned\":{\"qa_ogre\":161},\"hp\":144,\"res\":\"nexus_destroyed\"}"
+    },
+    {
+      "name": "AI vs AI batch ran headless and shows aggregate",
+      "ok": true,
+      "detail": "Aggregate (6 matches)Decided by Nexus destruction5Draws0Wins by sideleft 3 · right 3Wins by faction (wins/games)rat_king 4/8 · lancelot 2/4Decided bynexus_destr"
+    },
+    {
+      "name": "AI vs AI CSV downloaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Watch replays an AI match in the game view at 4×",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance.json downloads from the browser (baseline + test presets, rules, scenarios)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors during the whole run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
+}

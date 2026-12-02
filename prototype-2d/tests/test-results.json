@@ -1,0 +1,748 @@
+{
+  "ranAt": "2026-12-02T05:04:51.435Z",
+  "node": "v22.23.5",
+  "passed": 26,
+  "total": 26,
+  "results": [
+    {
+      "name": "Archer Tower: 50 stone debited once at placement; strikes cost nothing",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "tower placed"
+        },
+        {
+          "ok": true,
+          "msg": "stone after placement (expected 70, got 70)"
+        },
+        {
+          "ok": true,
+          "msg": "tower completed"
+        },
+        {
+          "ok": true,
+          "msg": "stone unchanged after 30 strikes (expected 70, got 70)"
+        },
+        {
+          "ok": true,
+          "msg": "spent stone recorded once (expected 50, got 50)"
+        },
+        {
+          "ok": true,
+          "msg": "second tower placed with 70 stone"
+        },
+        {
+          "ok": true,
+          "msg": "third tower rejected with 20 stone (expected \"insufficient_resources\", got \"insufficient_resources\")"
+        },
+        {
+          "ok": true,
+          "msg": "rejected placement did not debit (expected 20, got 20)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Archer Tower: 29 strikes do not activate (and it cannot fire); the 30th activates",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "progress reached 29 (expected 29, got 29)"
+        },
+        {
+          "ok": true,
+          "msg": "not operational at 29 strikes"
+        },
+        {
+          "ok": true,
+          "msg": "enemy rat inside tower range"
+        },
+        {
+          "ok": true,
+          "msg": "incomplete tower did not fire (expected 50, got 50)"
+        },
+        {
+          "ok": true,
+          "msg": "no tower shots recorded (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "activated exactly at strike 30 (expected 30, got 30)"
+        },
+        {
+          "ok": true,
+          "msg": "tower operational"
+        },
+        {
+          "ok": true,
+          "msg": "completed tower fires"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Archer Tower: 15 Health + 15 Attack strikes add +15 HP and +15 attack over base",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "health strikes (expected 15, got 15)"
+        },
+        {
+          "ok": true,
+          "msg": "attack strikes (expected 15, got 15)"
+        },
+        {
+          "ok": true,
+          "msg": "max HP = base + 15 (expected 215, got 215)"
+        },
+        {
+          "ok": true,
+          "msg": "current HP = base + 15 (expected 215, got 215)"
+        },
+        {
+          "ok": true,
+          "msg": "attack = base + 15 (expected 25, got 25)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Construction: one strike per second (30 strikes span 29.0 s)",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "30 strike ticks recorded (expected 30, got 30)"
+        },
+        {
+          "ok": true,
+          "msg": "seconds between first and 30th strike (expected 29, got 29)"
+        },
+        {
+          "ok": true,
+          "msg": "every gap is exactly 1 s"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Construction: range and ownership validated; strikes only land in range",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "no strike counted from outside interact range (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "cannot place on enemy platform (expected \"outside_own_platform\", got \"outside_own_platform\")"
+        },
+        {
+          "ok": true,
+          "msg": "cannot place on the bridge (expected \"outside_own_platform\", got \"outside_own_platform\")"
+        },
+        {
+          "ok": true,
+          "msg": "cannot strike an enemy site (expected \"not_owner\", got \"not_owner\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Construction: progress persists across movement and hammer switches",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "progress kept while away (expected 10, got 10)"
+        },
+        {
+          "ok": true,
+          "msg": "champion actually left range"
+        },
+        {
+          "ok": true,
+          "msg": "10 health strikes kept (expected 10, got 10)"
+        },
+        {
+          "ok": true,
+          "msg": "20 attack strikes added (expected 20, got 20)"
+        },
+        {
+          "ok": true,
+          "msg": "+10 HP (expected 10, got 10)"
+        },
+        {
+          "ok": true,
+          "msg": "+20 attack (expected 20, got 20)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Construction and repair strikes deal zero damage; repair restores HP for its cost",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "repaired to max (capped) (expected 200, got 200)"
+        },
+        {
+          "ok": true,
+          "msg": "5 repair strikes (+10,+10,+10,+10,+5) (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "1 stone per repair strike (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "no damage recorded from building/repairing (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "Nexus not repairable by default (provisional) (expected \"nothing_to_repair\", got \"nothing_to_repair\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Pause: paused time cannot advance construction, movement, spawning or research; step advances one tick",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "a unit exists to test movement"
+        },
+        {
+          "ok": true,
+          "msg": "state identical after 500 paused ticks (expected \"[[1,200,200,1000,0,0,null,null],[2,265,195,200,null,null,null,11],[3,1200,200,1000,0,0,null,null],[4,1165,195,200,null,null,null,0],[5,100,300,150,300,140,600,null],[6,100,100,150,260,0,null,null],[7,305,205,212,12,0,null,null],[8,146.56675682618987,273.4332431738101,50,null,null,null,null]]260\", got \"[[1,200,200,1000,0,0,null,null],[2,265,195,200,null,null,null,11],[3,1200,200,1000,0,0,null,null],[4,1165,195,200,null,null,null,0],[5,100,300,150,300,140,600,null],[6,100,100,150,260,0,null,null],[7,305,205,212,12,0,null,null],[8,146.56675682618987,273.4332431738101,50,null,null,null,null]]260\")"
+        },
+        {
+          "ok": true,
+          "msg": "no ticks advanced while paused (expected 260, got 260)"
+        },
+        {
+          "ok": true,
+          "msg": "single-step advanced exactly one tick (expected 261, got 261)"
+        },
+        {
+          "ok": true,
+          "msg": "single-step changed state"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Rat Hut: requires no hammer, completes on its own, spawns every 10.0 s and units march at once",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "hut placed by champion with no hammers"
+        },
+        {
+          "ok": true,
+          "msg": "30 straw debited (expected 970, got 970)"
+        },
+        {
+          "ok": true,
+          "msg": "completed after 15 s timed build (no strikes) (expected 300, got 300)"
+        },
+        {
+          "ok": true,
+          "msg": "spawn times after completion (s) (expected \"10,20,30,40\", got \"10,20,30,40\")"
+        },
+        {
+          "ok": true,
+          "msg": "spawned rat immediately marches toward the enemy"
+        },
+        {
+          "ok": true,
+          "msg": "tower cannot be built without a hammer (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "reason recorded (expected \"needs_hammer\", got \"needs_hammer\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Giant Rat: an upgraded hut makes spawn slots 5, 10 and 15 Giant Rats",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "upgrade started"
+        },
+        {
+          "ok": true,
+          "msg": "40 stone debited for upgrade (expected 960, got 960)"
+        },
+        {
+          "ok": true,
+          "msg": "giant slots (expected \"5,10,15\", got \"5,10,15\")"
+        },
+        {
+          "ok": true,
+          "msg": "all other slots 1-16 are regular rats (expected 13, got 13)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Giant Rat: +1 attack per two nearby regular rats (4 rats → +2)",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "base 5 with no rats (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "1 rat → +0 (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "2 rats → +1 (expected 6, got 6)"
+        },
+        {
+          "ok": true,
+          "msg": "3 rats → +1 (expected 6, got 6)"
+        },
+        {
+          "ok": true,
+          "msg": "4 rats → +2 (attack 7) (expected 7, got 7)"
+        },
+        {
+          "ok": true,
+          "msg": "rat 80 du away (outside 60 du pack radius) not counted (expected 7, got 7)"
+        },
+        {
+          "ok": true,
+          "msg": "enemy rats not counted (expected 7, got 7)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Swordsman: Shield raises armor 2 → 5 (existing units too, per provisional rule) and reduces tower damage",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "base armor 2 (expected 2, got 2)"
+        },
+        {
+          "ok": true,
+          "msg": "already-spawned swordsman upgraded (applyToExisting: true) (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "new swordsman armor 5 (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "tower 10 attack vs armor 5 → 5 damage (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "with applyToExisting:false, existing swordsman keeps armor 2 (expected 2, got 2)"
+        },
+        {
+          "ok": true,
+          "msg": "swordsman spawned after research has armor 5"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Roles: normal troops pass enemy troops and ignore towers/production; hostile hits units; siege hits tower → wall → Nexus",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "opposing normal rats passed each other unharmed (expected 100, got 100)"
+        },
+        {
+          "ok": true,
+          "msg": "normal rat ignored production building on its path (expected 150, got 150)"
+        },
+        {
+          "ok": true,
+          "msg": "normal rat reached and damaged the Nexus"
+        },
+        {
+          "ok": true,
+          "msg": "hostile test unit attacked an enemy unit"
+        },
+        {
+          "ok": true,
+          "msg": "siege hit the tower first"
+        },
+        {
+          "ok": true,
+          "msg": "then the wall (before the Nexus)"
+        },
+        {
+          "ok": true,
+          "msg": "then the Nexus"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Routing: troops take an alternative path around walls and never break them",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "route still open via gap (expected \"open\", got \"open\")"
+        },
+        {
+          "ok": true,
+          "msg": "rat reached the Nexus by going around"
+        },
+        {
+          "ok": true,
+          "msg": "no wall damage while an open route exists (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "all walls intact"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Routing: a completely blocked route makes normal troops breach a wall, then continue",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "route blocked → breach mode (expected \"blocked_breach\", got \"blocked_breach\")"
+        },
+        {
+          "ok": true,
+          "msg": "a blocking wall was destroyed"
+        },
+        {
+          "ok": true,
+          "msg": "route open after breach (expected \"open\", got \"open\")"
+        },
+        {
+          "ok": true,
+          "msg": "troops continued to the Nexus"
+        },
+        {
+          "ok": true,
+          "msg": "same wall breached on rerun (expected 1, got 1)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Routing: friendly walls act as gates; buildings may not seal the route",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "own troops pass own walls without breaking them (expected 0, got 0)"
+        },
+        {
+          "ok": true,
+          "msg": "own troops still reached the enemy Nexus"
+        },
+        {
+          "ok": true,
+          "msg": "first tower at bridge mouth allowed"
+        },
+        {
+          "ok": true,
+          "msg": "second tower sealing the bridge rejected (expected \"would_seal_route\", got \"would_seal_route\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Nexus elimination ends the match with the decision recorded",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "match ended"
+        },
+        {
+          "ok": true,
+          "msg": "L wins (expected \"L\", got \"L\")"
+        },
+        {
+          "ok": true,
+          "msg": "decided by (expected \"nexus_destroyed\", got \"nexus_destroyed\")"
+        },
+        {
+          "ok": true,
+          "msg": "R Nexus at 0 (expected true, got true)"
+        },
+        {
+          "ok": true,
+          "msg": "end log records how it was decided"
+        },
+        {
+          "ok": true,
+          "msg": "no further ticks after the end"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Timeout: higher Nexus HP wins, equal HP draws, editable draw rule; stall flagged",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "equal HP → draw (expected \"timeout_equal_nexus_hp_draw\", got \"timeout_equal_nexus_hp_draw\")"
+        },
+        {
+          "ok": true,
+          "msg": "ended at the time limit (expected 20, got 20)"
+        },
+        {
+          "ok": true,
+          "msg": "stall flag for undamaged Nexuses"
+        },
+        {
+          "ok": true,
+          "msg": "higher remaining Nexus HP wins (expected \"L\", got \"L\")"
+        },
+        {
+          "ok": true,
+          "msg": "decided by (expected \"timeout_higher_nexus_hp\", got \"timeout_higher_nexus_hp\")"
+        },
+        {
+          "ok": true,
+          "msg": "draw rule overrides HP (expected \"timeout_draw_rule\", got \"timeout_draw_rule\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Gathering: a rock yields 2 stone per strike (5 strikes), a straw bundle yields 5 at once",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "stone per strike (expected \"2,2,2,2,2\", got \"2,2,2,2,2\")"
+        },
+        {
+          "ok": true,
+          "msg": "work ends when the rock is empty"
+        },
+        {
+          "ok": true,
+          "msg": "bundle yields 5 straw (expected 5, got 5)"
+        },
+        {
+          "ok": true,
+          "msg": "cannot gather on enemy platform (provisional) (expected \"not_your_resource\", got \"not_your_resource\")"
+        },
+        {
+          "ok": true,
+          "msg": "both platforms have the same node count (stone/straw/wood available to both factions) (expected 24, got 24)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Determinism: same seed + config → identical match; different seed → different map",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "identical summaries (expected \"{\\\"seed\\\":42,\\\"mode\\\":\\\"skirmish\\\",\\\"preset\\\":\\\"baseline\\\",\\\"configHash\\\":\\\"268f32d3\\\",\\\"sandboxModified\\\":false,\\\"sandboxOverrides\\\":[],\\\"tick\\\":18000,\\\"time\\\":900,\\\"phase\\\":\\\"over\\\",\\\"result\\\":{\\\"winner\\\":null,\\\"decidedBy\\\":\\\"timeout_equal_nexus_hp_draw\\\",\\\"elapsed\\\":900,\\\"nexusHp\\\":{\\\"L\\\":1000,\\\"R\\\":1000},\\\"winnerFaction\\\":\\\"draw\\\",\\\"stalls\\\":[\\\"both_nexuses_undamaged_until_timeout\\\",\\\"L_never_damaged_enemy_nexus\\\",\\\"R_never_crossed_bridge\\\",\\\"R_never_damaged_enemy_nexus\\\",\\\"no_nexus_milestone_in_last_300s\\\"]},\\\"firstContact\\\":132.1,\\\"nexusDistanceActual\\\":1000,\\\"L\\\":{\\\"side\\\":\\\"L\\\",\\\"champion\\\":\\\"rat_king\\\",\\\"faction\\\":\\\"Rat King\\\",\\\"controller\\\":\\\"ai\\\",\\\"strategy\\\":\\\"balanced\\\",\\\"nexusHp\\\":1000,\\\"nexusPos\\\":{\\\"x\\\":200,\\\"y\\\":200},\\\"resourcesLeft\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"startResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"firsts\\\":{\\\"tower\\\":98.75,\\\"production\\\":36.55,\\\"spawn\\\":46.55,\\\"bridgeCrossing\\\":324.95,\\\"nexusDamage\\\":null,\\\"contact\\\":199.35},\\\"stats\\\":{\\\"spent\\\":{\\\"stone\\\":440,\\\"straw\\\":240,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":640,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":440,\\\"straw\\\":240,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":8,\\\"archer_tower\\\":7},\\\"placed\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":8,\\\"archer_tower\\\":8},\\\"unitsSpawned\\\":{\\\"rat\\\":342,\\\"giant_rat\\\":14},\\\"unitsLost\\\":{\\\"rat\\\":283,\\\"giant_rat\\\":12},\\\"kills\\\":172,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":8600,\\\"towerShots\\\":516,\\\"towerKills\\\":172,\\\"strikes\\\":{\\\"build\\\":218,\\\"gather\\\":268,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0},\\\"unitsAlive\\\":{\\\"rat\\\":59,\\\"giant_rat\\\":2},\\\"upgrades\\\":[]},\\\"R\\\":{\\\"side\\\":\\\"R\\\",\\\"champion\\\":\\\"lancelot\\\",\\\"faction\\\":\\\"Lancelot\\\",\\\"controller\\\":\\\"ai\\\",\\\"strategy\\\":\\\"balanced\\\",\\\"nexusHp\\\":1000,\\\"nexusPos\\\":{\\\"x\\\":1200,\\\"y\\\":200},\\\"resourcesLeft\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"startResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"firsts\\\":{\\\"tower\\\":121.35,\\\"production\\\":66.1,\\\"spawn\\\":78.1,\\\"bridgeCrossing\\\":null,\\\"nexusDamage\\\":null,\\\"contact\\\":132.1},\\\"stats\\\":{\\\"spent\\\":{\\\"stone\\\":340,\\\"straw\\\":280,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":580,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":340,\\\"straw\\\":280,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"barracks\\\":6,\\\"archer_tower\\\":6},\\\"placed\\\":{\\\"nexus\\\":1,\\\"barracks\\\":7,\\\"archer_tower\\\":6},\\\"unitsSpawned\\\":{\\\"swordsman\\\":229},\\\"unitsLost\\\":{\\\"swordsman\\\":172},\\\"kills\\\":295,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":15975,\\\"towerShots\\\":657,\\\"towerKills\\\":295,\\\"strikes\\\":{\\\"build\\\":180,\\\"gather\\\":226,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0},\\\"unitsAlive\\\":{\\\"swordsman\\\":57},\\\"upgrades\\\":[\\\"shield_upgrade\\\"]}}\", got \"{\\\"seed\\\":42,\\\"mode\\\":\\\"skirmish\\\",\\\"preset\\\":\\\"baseline\\\",\\\"configHash\\\":\\\"268f32d3\\\",\\\"sandboxModified\\\":false,\\\"sandboxOverrides\\\":[],\\\"tick\\\":18000,\\\"time\\\":900,\\\"phase\\\":\\\"over\\\",\\\"result\\\":{\\\"winner\\\":null,\\\"decidedBy\\\":\\\"timeout_equal_nexus_hp_draw\\\",\\\"elapsed\\\":900,\\\"nexusHp\\\":{\\\"L\\\":1000,\\\"R\\\":1000},\\\"winnerFaction\\\":\\\"draw\\\",\\\"stalls\\\":[\\\"both_nexuses_undamaged_until_timeout\\\",\\\"L_never_damaged_enemy_nexus\\\",\\\"R_never_crossed_bridge\\\",\\\"R_never_damaged_enemy_nexus\\\",\\\"no_nexus_milestone_in_last_300s\\\"]},\\\"firstContact\\\":132.1,\\\"nexusDistanceActual\\\":1000,\\\"L\\\":{\\\"side\\\":\\\"L\\\",\\\"champion\\\":\\\"rat_king\\\",\\\"faction\\\":\\\"Rat King\\\",\\\"controller\\\":\\\"ai\\\",\\\"strategy\\\":\\\"balanced\\\",\\\"nexusHp\\\":1000,\\\"nexusPos\\\":{\\\"x\\\":200,\\\"y\\\":200},\\\"resourcesLeft\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"startResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"firsts\\\":{\\\"tower\\\":98.75,\\\"production\\\":36.55,\\\"spawn\\\":46.55,\\\"bridgeCrossing\\\":324.95,\\\"nexusDamage\\\":null,\\\"contact\\\":199.35},\\\"stats\\\":{\\\"spent\\\":{\\\"stone\\\":440,\\\"straw\\\":240,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":640,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":440,\\\"straw\\\":240,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":8,\\\"archer_tower\\\":7},\\\"placed\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":8,\\\"archer_tower\\\":8},\\\"unitsSpawned\\\":{\\\"rat\\\":342,\\\"giant_rat\\\":14},\\\"unitsLost\\\":{\\\"rat\\\":283,\\\"giant_rat\\\":12},\\\"kills\\\":172,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":8600,\\\"towerShots\\\":516,\\\"towerKills\\\":172,\\\"strikes\\\":{\\\"build\\\":218,\\\"gather\\\":268,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0},\\\"unitsAlive\\\":{\\\"rat\\\":59,\\\"giant_rat\\\":2},\\\"upgrades\\\":[]},\\\"R\\\":{\\\"side\\\":\\\"R\\\",\\\"champion\\\":\\\"lancelot\\\",\\\"faction\\\":\\\"Lancelot\\\",\\\"controller\\\":\\\"ai\\\",\\\"strategy\\\":\\\"balanced\\\",\\\"nexusHp\\\":1000,\\\"nexusPos\\\":{\\\"x\\\":1200,\\\"y\\\":200},\\\"resourcesLeft\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"startResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"firsts\\\":{\\\"tower\\\":121.35,\\\"production\\\":66.1,\\\"spawn\\\":78.1,\\\"bridgeCrossing\\\":null,\\\"nexusDamage\\\":null,\\\"contact\\\":132.1},\\\"stats\\\":{\\\"spent\\\":{\\\"stone\\\":340,\\\"straw\\\":280,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":580,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":340,\\\"straw\\\":280,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"barracks\\\":6,\\\"archer_tower\\\":6},\\\"placed\\\":{\\\"nexus\\\":1,\\\"barracks\\\":7,\\\"archer_tower\\\":6},\\\"unitsSpawned\\\":{\\\"swordsman\\\":229},\\\"unitsLost\\\":{\\\"swordsman\\\":172},\\\"kills\\\":295,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":15975,\\\"towerShots\\\":657,\\\"towerKills\\\":295,\\\"strikes\\\":{\\\"build\\\":180,\\\"gather\\\":226,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0},\\\"unitsAlive\\\":{\\\"swordsman\\\":57},\\\"upgrades\\\":[\\\"shield_upgrade\\\"]}}\")"
+        },
+        {
+          "ok": true,
+          "msg": "resource layout differs by seed"
+        },
+        {
+          "ok": true,
+          "msg": "resource layout mirrored between sides (expected \"stone1122,346;stone1144,53;stone1204,24;stone1234,35;stone1349,160;stone1361,46;stone1368,198;stone1375,352;straw1070,38;straw1071,334;straw1105,380;straw1110,29;straw1189,325;straw1262,359;straw1283,23;straw1350,129;straw1359,277;straw1377,241;wood1056,72;wood1187,66;wood1262,327;wood1269,74;wood1325,59;wood1366,79\", got \"stone1122,346;stone1144,53;stone1204,24;stone1234,35;stone1349,160;stone1361,46;stone1368,198;stone1375,352;straw1070,38;straw1071,334;straw1105,380;straw1110,29;straw1189,325;straw1262,359;straw1283,23;straw1350,129;straw1359,277;straw1377,241;wood1056,72;wood1187,66;wood1262,327;wood1269,74;wood1325,59;wood1366,79\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Side symmetry: a mirror match with identical AI random streams is an exact mirror (no side bias in rules)",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "rat_king first-event timings identical on both sides (expected \"{\\\"tower\\\":109.5,\\\"production\\\":41.25,\\\"spawn\\\":51.25,\\\"bridgeCrossing\\\":140.05,\\\"nexusDamage\\\":null,\\\"contact\\\":139.4}\", got \"{\\\"tower\\\":109.5,\\\"production\\\":41.25,\\\"spawn\\\":51.25,\\\"bridgeCrossing\\\":140.05,\\\"nexusDamage\\\":null,\\\"contact\\\":139.4}\")"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king Nexus HP identical (expected 1000, got 1000)"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king spawns identical (expected \"{\\\"rat\\\":319,\\\"giant_rat\\\":14}\", got \"{\\\"rat\\\":319,\\\"giant_rat\\\":14}\")"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king result is a draw"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot first-event timings identical on both sides (expected \"{\\\"tower\\\":128.35,\\\"production\\\":67.55,\\\"spawn\\\":79.55,\\\"bridgeCrossing\\\":205,\\\"nexusDamage\\\":null,\\\"contact\\\":203.65}\", got \"{\\\"tower\\\":128.35,\\\"production\\\":67.55,\\\"spawn\\\":79.55,\\\"bridgeCrossing\\\":205,\\\"nexusDamage\\\":null,\\\"contact\\\":203.65}\")"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot Nexus HP identical (expected 1000, got 1000)"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot spawns identical (expected \"{\\\"swordsman\\\":236}\", got \"{\\\"swordsman\\\":236}\")"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot result is a draw"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Each champion plays on each map side (AI, all three starter + experimental champions)",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "rat_king vs lancelot side L (rat_king) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king vs lancelot side R (lancelot) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king vs lancelot finished"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot vs rat_king side L (lancelot) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot vs rat_king side R (rat_king) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "lancelot vs rat_king finished"
+        },
+        {
+          "ok": true,
+          "msg": "x_forgewarden vs rat_king side L (x_forgewarden) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "x_forgewarden vs rat_king side R (rat_king) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "x_forgewarden vs rat_king finished"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king vs x_forgewarden side L (rat_king) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king vs x_forgewarden side R (x_forgewarden) built tower, production and spawned"
+        },
+        {
+          "ok": true,
+          "msg": "rat_king vs x_forgewarden finished"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Replay: recorded human commands reproduce the match exactly",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "human commands recorded (150)"
+        },
+        {
+          "ok": true,
+          "msg": "same result (expected \"{\\\"winner\\\":\\\"R\\\",\\\"decidedBy\\\":\\\"timeout_higher_nexus_hp\\\",\\\"elapsed\\\":900,\\\"nexusHp\\\":{\\\"L\\\":886,\\\"R\\\":1000},\\\"winnerFaction\\\":\\\"Lancelot\\\",\\\"stalls\\\":[\\\"L_never_damaged_enemy_nexus\\\",\\\"no_nexus_milestone_in_last_300s\\\"]}\", got \"{\\\"winner\\\":\\\"R\\\",\\\"decidedBy\\\":\\\"timeout_higher_nexus_hp\\\",\\\"elapsed\\\":900,\\\"nexusHp\\\":{\\\"L\\\":886,\\\"R\\\":1000},\\\"winnerFaction\\\":\\\"Lancelot\\\",\\\"stalls\\\":[\\\"L_never_damaged_enemy_nexus\\\",\\\"no_nexus_milestone_in_last_300s\\\"]}\")"
+        },
+        {
+          "ok": true,
+          "msg": "same L stats (expected \"{\\\"spent\\\":{\\\"stone\\\":290,\\\"straw\\\":450,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":700,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":314,\\\"straw\\\":450,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":14,\\\"archer_tower\\\":5},\\\"placed\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":15,\\\"archer_tower\\\":5},\\\"unitsSpawned\\\":{\\\"rat\\\":659,\\\"giant_rat\\\":15},\\\"unitsLost\\\":{\\\"rat\\\":545,\\\"giant_rat\\\":13},\\\"kills\\\":177,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":8850,\\\"towerShots\\\":355,\\\"towerKills\\\":177,\\\"strikes\\\":{\\\"build\\\":150,\\\"gather\\\":247,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0}\", got \"{\\\"spent\\\":{\\\"stone\\\":290,\\\"straw\\\":450,\\\"wood\\\":0},\\\"spentBy\\\":{\\\"structures\\\":700,\\\"upgrades\\\":40,\\\"repair\\\":0},\\\"gathered\\\":{\\\"stone\\\":314,\\\"straw\\\":450,\\\"wood\\\":0},\\\"built\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":14,\\\"archer_tower\\\":5},\\\"placed\\\":{\\\"nexus\\\":1,\\\"rat_hut\\\":15,\\\"archer_tower\\\":5},\\\"unitsSpawned\\\":{\\\"rat\\\":659,\\\"giant_rat\\\":15},\\\"unitsLost\\\":{\\\"rat\\\":545,\\\"giant_rat\\\":13},\\\"kills\\\":177,\\\"unitDamage\\\":{\\\"nexus\\\":0,\\\"structures\\\":0,\\\"walls\\\":0,\\\"units\\\":0},\\\"towerDamage\\\":8850,\\\"towerShots\\\":355,\\\"towerKills\\\":177,\\\"strikes\\\":{\\\"build\\\":150,\\\"gather\\\":247,\\\"repair\\\":0},\\\"stuckUnitTicks\\\":0}\")"
+        },
+        {
+          "ok": true,
+          "msg": "same length (expected 18000, got 18000)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Editor data: custom champion + unit + building export, re-import and play a match",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "custom roster validates"
+        },
+        {
+          "ok": true,
+          "msg": "export re-imports"
+        },
+        {
+          "ok": true,
+          "msg": "custom unit spawned in a match (274)"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Editor data: invalid imports are rejected and never touch the current roster",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "missing reference rejected (champions.rat_king.productionBuildings: missing building \"missing_building\")"
+        },
+        {
+          "ok": true,
+          "msg": "negative HP rejected (units.rat.hp: must be ≥ 1)"
+        },
+        {
+          "ok": true,
+          "msg": "unsupported passive rejected (champions.rat_king.passives[0]: unsupported passive \"laser_eyes\")"
+        },
+        {
+          "ok": true,
+          "msg": "no schema rejected (Missing schemaVersion)"
+        },
+        {
+          "ok": true,
+          "msg": "duplicate id rejected (units[6].id: duplicate id \"rat\" (also in units))"
+        },
+        {
+          "ok": true,
+          "msg": "not JSON rejected (JSON parse error: Expected property name or '}' in JSON at position 1 (line 1 column 2))"
+        },
+        {
+          "ok": true,
+          "msg": "current roster unchanged (expected \"{\\\"schemaVersion\\\":1,\\\"meta\\\":{\\\"preset\\\":\\\"baseline\\\",\\\"name\\\":\\\"Baseline (source mechanics + provisional fill)\\\",\\\"notes\\\":\\\"\\\"},\\\"match\\\":{\\\"tickRate\\\":20,\\\"platformWidth\\\":400,\\\"platformHeight\\\":400,\\\"nexusDistance\\\":1000,\\\"bridgeWidth\\\":60,\\\"pathCellSize\\\":10,\\\"timeLimit\\\":900,\\\"timeoutRule\\\":\\\"higher_nexus_hp\\\",\\\"armorDamageFloor\\\":1,\\\"strikeInterval\\\":1,\\\"interactRange\\\":25,\\\"startingResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"resources\\\":{\\\"stone\\\":{\\\"nodesPerPlatform\\\":8,\\\"amountPerNode\\\":10,\\\"yieldPerStrike\\\":2,\\\"respawnSeconds\\\":90,\\\"radius\\\":10},\\\"straw\\\":{\\\"nodesPerPlatform\\\":10,\\\"amountPerNode\\\":5,\\\"yieldPerStrike\\\":5,\\\"respawnSeconds\\\":60,\\\"radius\\\":7},\\\"wood\\\":{\\\"nodesPerPlatform\\\":6,\\\"amountPerNode\\\":10,\\\"yieldPerStrike\\\":2,\\\"respawnSeconds\\\":90,\\\"radius\\\":9}},\\\"gatherOwnPlatformOnly\\\":true,\\\"resourceMinNexusDistance\\\":70,\\\"nexusPlacementMargin\\\":40,\\\"repair\\\":{\\\"amountPerStrike\\\":10,\\\"cost\\\":{\\\"stone\\\":1,\\\"straw\\\":0,\\\"wood\\\":0},\\\"nexusRepairable\\\":false},\\\"championRespawnSeconds\\\":15,\\\"towersTargetChampions\\\":true,\\\"hostileAggroRadius\\\":80,\\\"siegeDetectRadius\\\":140,\\\"wallBreachCellCost\\\":30,\\\"commonBuildings\\\":[\\\"archer_tower\\\",\\\"wood_wall\\\",\\\"stone_wall\\\"]},\\\"champions\\\":[{\\\"id\\\":\\\"rat_king\\\",\\\"name\\\":\\\"Rat King\\\",\\\"moveSpeed\\\":20,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"rat_hut\\\"],\\\"unlockableUnits\\\":[\\\"giant_rat\\\"],\\\"passives\\\":[],\\\"custom\\\":false,\\\"experimental\\\":false,\\\"note\\\":\\\"\\\"},{\\\"id\\\":\\\"lancelot\\\",\\\"name\\\":\\\"Lancelot\\\",\\\"moveSpeed\\\":16,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"barracks\\\"],\\\"unlockableUnits\\\":[],\\\"passives\\\":[],\\\"custom\\\":false,\\\"experimental\\\":false,\\\"note\\\":\\\"\\\"},{\\\"id\\\":\\\"x_forgewarden\\\",\\\"name\\\":\\\"Forgewarden (EXPERIMENTAL)\\\",\\\"moveSpeed\\\":18,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"x_golem_forge\\\"],\\\"unlockableUnits\\\":[],\\\"passives\\\":[{\\\"kind\\\":\\\"build_strike_interval_mult\\\",\\\"value\\\":0.75},{\\\"kind\\\":\\\"tower_range_add\\\",\\\"value\\\":30}],\\\"custom\\\":true,\\\"experimental\\\":true,\\\"note\\\":\\\"Tradeoff: towers finish ~25% faster and reach +30 du further, so its base should hold; golem waves are slow (5 du/s, ~200 s to cross) and sparse (1 per 25 s), so it must out-defend rather than out-push and risks timeout draws.\\\"}],\\\"units\\\":[{\\\"id\\\":\\\"rat\\\",\\\"name\\\":\\\"Rat\\\",\\\"hp\\\":50,\\\"moveSpeed\\\":10,\\\"armor\\\":0,\\\"attack\\\":4,\\\"range\\\":8,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":5,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"giant_rat\\\",\\\"name\\\":\\\"Giant Rat\\\",\\\"hp\\\":150,\\\"moveSpeed\\\":10,\\\"armor\\\":1,\\\"attack\\\":5,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":9,\\\"bonuses\\\":[{\\\"kind\\\":\\\"pack_attack\\\",\\\"allyUnit\\\":\\\"rat\\\",\\\"perAllies\\\":2,\\\"amount\\\":1,\\\"radius\\\":60}],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"swordsman\\\",\\\"name\\\":\\\"Swordsman\\\",\\\"hp\\\":50,\\\"moveSpeed\\\":7,\\\"armor\\\":2,\\\"attack\\\":3,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":6,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"test_hostile\\\",\\\"name\\\":\\\"Test Hostile (sandbox)\\\",\\\"hp\\\":60,\\\"moveSpeed\\\":12,\\\"armor\\\":0,\\\"attack\\\":6,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"hostile\\\",\\\"radius\\\":6,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":true,\\\"experimental\\\":false},{\\\"id\\\":\\\"test_siege\\\",\\\"name\\\":\\\"Test Siege (sandbox)\\\",\\\"hp\\\":120,\\\"moveSpeed\\\":6,\\\"armor\\\":2,\\\"attack\\\":8,\\\"range\\\":12,\\\"attackInterval\\\":1.5,\\\"role\\\":\\\"siege\\\",\\\"radius\\\":8,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":true,\\\"experimental\\\":false},{\\\"id\\\":\\\"x_stone_golem\\\",\\\"name\\\":\\\"Stone Golem (EXPERIMENTAL)\\\",\\\"hp\\\":140,\\\"moveSpeed\\\":5,\\\"armor\\\":3,\\\"attack\\\":6,\\\"range\\\":10,\\\"attackInterval\\\":1.5,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":10,\\\"bonuses\\\":[{\\\"kind\\\":\\\"structure_attack_add\\\",\\\"amount\\\":2}],\\\"custom\\\":true,\\\"sandboxOnly\\\":false,\\\"experimental\\\":true}],\\\"buildings\\\":[{\\\"id\\\":\\\"nexus\\\",\\\"name\\\":\\\"Nexus\\\",\\\"category\\\":\\\"nexus\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"instant\\\",\\\"strikes\\\":0,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":1000,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":60,\\\"h\\\":60},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":false,\\\"custom\\\":false},{\\\"id\\\":\\\"archer_tower\\\",\\\"name\\\":\\\"Archer Tower\\\",\\\"category\\\":\\\"tower\\\",\\\"cost\\\":{\\\"stone\\\":50,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"hammer_strikes\\\",\\\"strikes\\\":30,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{\\\"health_hammer\\\":{\\\"stat\\\":\\\"maxHp\\\",\\\"amount\\\":1},\\\"attack_hammer\\\":{\\\"stat\\\":\\\"attack\\\",\\\"amount\\\":1}},\\\"hp\\\":200,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":30,\\\"h\\\":30},\\\"weapon\\\":{\\\"attack\\\":10,\\\"range\\\":120,\\\"interval\\\":1},\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"rat_hut\\\",\\\"name\\\":\\\"Rat Hut\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":30,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":15},\\\"strikeBonuses\\\":{},\\\"hp\\\":150,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":40},\\\"weapon\\\":null,\\\"produces\\\":\\\"rat\\\",\\\"spawnInterval\\\":10,\\\"upgrades\\\":[\\\"giant_rat_upgrade\\\"],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"barracks\\\",\\\"name\\\":\\\"Barracks\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":40,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":25},\\\"strikeBonuses\\\":{},\\\"hp\\\":250,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":50,\\\"h\\\":50},\\\"weapon\\\":null,\\\"produces\\\":\\\"swordsman\\\",\\\"spawnInterval\\\":12,\\\"upgrades\\\":[\\\"shield_upgrade\\\"],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"wood_wall\\\",\\\"name\\\":\\\"Wood Wall\\\",\\\"category\\\":\\\"wall\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":10},\\\"construction\\\":{\\\"method\\\":\\\"strikes\\\",\\\"strikes\\\":5,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":100,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":10},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"stone_wall\\\",\\\"name\\\":\\\"Stone Wall\\\",\\\"category\\\":\\\"wall\\\",\\\"cost\\\":{\\\"stone\\\":20,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"strikes\\\",\\\"strikes\\\":10,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":300,\\\"armor\\\":1,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":10},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":240,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"x_golem_forge\\\",\\\"name\\\":\\\"Golem Forge (EXPERIMENTAL)\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":30},\\\"strikeBonuses\\\":{},\\\"hp\\\":300,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":50,\\\"h\\\":50},\\\"weapon\\\":null,\\\"produces\\\":\\\"x_stone_golem\\\",\\\"spawnInterval\\\":25,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":true,\\\"experimental\\\":true}],\\\"upgrades\\\":[{\\\"id\\\":\\\"giant_rat_upgrade\\\",\\\"name\\\":\\\"Giant Rat\\\",\\\"building\\\":\\\"rat_hut\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"seconds\\\":30,\\\"scope\\\":\\\"building\\\",\\\"effect\\\":{\\\"kind\\\":\\\"periodic_replace\\\",\\\"every\\\":5,\\\"unit\\\":\\\"giant_rat\\\"},\\\"custom\\\":false},{\\\"id\\\":\\\"shield_upgrade\\\",\\\"name\\\":\\\"Shield\\\",\\\"building\\\":\\\"barracks\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"seconds\\\":30,\\\"scope\\\":\\\"player\\\",\\\"effect\\\":{\\\"kind\\\":\\\"unit_armor_set\\\",\\\"unit\\\":\\\"swordsman\\\",\\\"value\\\":5,\\\"applyToExisting\\\":true},\\\"custom\\\":false}]}\", got \"{\\\"schemaVersion\\\":1,\\\"meta\\\":{\\\"preset\\\":\\\"baseline\\\",\\\"name\\\":\\\"Baseline (source mechanics + provisional fill)\\\",\\\"notes\\\":\\\"\\\"},\\\"match\\\":{\\\"tickRate\\\":20,\\\"platformWidth\\\":400,\\\"platformHeight\\\":400,\\\"nexusDistance\\\":1000,\\\"bridgeWidth\\\":60,\\\"pathCellSize\\\":10,\\\"timeLimit\\\":900,\\\"timeoutRule\\\":\\\"higher_nexus_hp\\\",\\\"armorDamageFloor\\\":1,\\\"strikeInterval\\\":1,\\\"interactRange\\\":25,\\\"startingResources\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"resources\\\":{\\\"stone\\\":{\\\"nodesPerPlatform\\\":8,\\\"amountPerNode\\\":10,\\\"yieldPerStrike\\\":2,\\\"respawnSeconds\\\":90,\\\"radius\\\":10},\\\"straw\\\":{\\\"nodesPerPlatform\\\":10,\\\"amountPerNode\\\":5,\\\"yieldPerStrike\\\":5,\\\"respawnSeconds\\\":60,\\\"radius\\\":7},\\\"wood\\\":{\\\"nodesPerPlatform\\\":6,\\\"amountPerNode\\\":10,\\\"yieldPerStrike\\\":2,\\\"respawnSeconds\\\":90,\\\"radius\\\":9}},\\\"gatherOwnPlatformOnly\\\":true,\\\"resourceMinNexusDistance\\\":70,\\\"nexusPlacementMargin\\\":40,\\\"repair\\\":{\\\"amountPerStrike\\\":10,\\\"cost\\\":{\\\"stone\\\":1,\\\"straw\\\":0,\\\"wood\\\":0},\\\"nexusRepairable\\\":false},\\\"championRespawnSeconds\\\":15,\\\"towersTargetChampions\\\":true,\\\"hostileAggroRadius\\\":80,\\\"siegeDetectRadius\\\":140,\\\"wallBreachCellCost\\\":30,\\\"commonBuildings\\\":[\\\"archer_tower\\\",\\\"wood_wall\\\",\\\"stone_wall\\\"]},\\\"champions\\\":[{\\\"id\\\":\\\"rat_king\\\",\\\"name\\\":\\\"Rat King\\\",\\\"moveSpeed\\\":20,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"rat_hut\\\"],\\\"unlockableUnits\\\":[\\\"giant_rat\\\"],\\\"passives\\\":[],\\\"custom\\\":false,\\\"experimental\\\":false,\\\"note\\\":\\\"\\\"},{\\\"id\\\":\\\"lancelot\\\",\\\"name\\\":\\\"Lancelot\\\",\\\"moveSpeed\\\":16,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"barracks\\\"],\\\"unlockableUnits\\\":[],\\\"passives\\\":[],\\\"custom\\\":false,\\\"experimental\\\":false,\\\"note\\\":\\\"\\\"},{\\\"id\\\":\\\"x_forgewarden\\\",\\\"name\\\":\\\"Forgewarden (EXPERIMENTAL)\\\",\\\"moveSpeed\\\":18,\\\"hp\\\":200,\\\"armor\\\":0,\\\"radius\\\":8,\\\"starterTools\\\":[\\\"health_hammer\\\",\\\"attack_hammer\\\"],\\\"productionBuildings\\\":[\\\"x_golem_forge\\\"],\\\"unlockableUnits\\\":[],\\\"passives\\\":[{\\\"kind\\\":\\\"build_strike_interval_mult\\\",\\\"value\\\":0.75},{\\\"kind\\\":\\\"tower_range_add\\\",\\\"value\\\":30}],\\\"custom\\\":true,\\\"experimental\\\":true,\\\"note\\\":\\\"Tradeoff: towers finish ~25% faster and reach +30 du further, so its base should hold; golem waves are slow (5 du/s, ~200 s to cross) and sparse (1 per 25 s), so it must out-defend rather than out-push and risks timeout draws.\\\"}],\\\"units\\\":[{\\\"id\\\":\\\"rat\\\",\\\"name\\\":\\\"Rat\\\",\\\"hp\\\":50,\\\"moveSpeed\\\":10,\\\"armor\\\":0,\\\"attack\\\":4,\\\"range\\\":8,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":5,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"giant_rat\\\",\\\"name\\\":\\\"Giant Rat\\\",\\\"hp\\\":150,\\\"moveSpeed\\\":10,\\\"armor\\\":1,\\\"attack\\\":5,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":9,\\\"bonuses\\\":[{\\\"kind\\\":\\\"pack_attack\\\",\\\"allyUnit\\\":\\\"rat\\\",\\\"perAllies\\\":2,\\\"amount\\\":1,\\\"radius\\\":60}],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"swordsman\\\",\\\"name\\\":\\\"Swordsman\\\",\\\"hp\\\":50,\\\"moveSpeed\\\":7,\\\"armor\\\":2,\\\"attack\\\":3,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":6,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":false,\\\"experimental\\\":false},{\\\"id\\\":\\\"test_hostile\\\",\\\"name\\\":\\\"Test Hostile (sandbox)\\\",\\\"hp\\\":60,\\\"moveSpeed\\\":12,\\\"armor\\\":0,\\\"attack\\\":6,\\\"range\\\":10,\\\"attackInterval\\\":1,\\\"role\\\":\\\"hostile\\\",\\\"radius\\\":6,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":true,\\\"experimental\\\":false},{\\\"id\\\":\\\"test_siege\\\",\\\"name\\\":\\\"Test Siege (sandbox)\\\",\\\"hp\\\":120,\\\"moveSpeed\\\":6,\\\"armor\\\":2,\\\"attack\\\":8,\\\"range\\\":12,\\\"attackInterval\\\":1.5,\\\"role\\\":\\\"siege\\\",\\\"radius\\\":8,\\\"bonuses\\\":[],\\\"custom\\\":false,\\\"sandboxOnly\\\":true,\\\"experimental\\\":false},{\\\"id\\\":\\\"x_stone_golem\\\",\\\"name\\\":\\\"Stone Golem (EXPERIMENTAL)\\\",\\\"hp\\\":140,\\\"moveSpeed\\\":5,\\\"armor\\\":3,\\\"attack\\\":6,\\\"range\\\":10,\\\"attackInterval\\\":1.5,\\\"role\\\":\\\"normal\\\",\\\"radius\\\":10,\\\"bonuses\\\":[{\\\"kind\\\":\\\"structure_attack_add\\\",\\\"amount\\\":2}],\\\"custom\\\":true,\\\"sandboxOnly\\\":false,\\\"experimental\\\":true}],\\\"buildings\\\":[{\\\"id\\\":\\\"nexus\\\",\\\"name\\\":\\\"Nexus\\\",\\\"category\\\":\\\"nexus\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"instant\\\",\\\"strikes\\\":0,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":1000,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":60,\\\"h\\\":60},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":false,\\\"custom\\\":false},{\\\"id\\\":\\\"archer_tower\\\",\\\"name\\\":\\\"Archer Tower\\\",\\\"category\\\":\\\"tower\\\",\\\"cost\\\":{\\\"stone\\\":50,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"hammer_strikes\\\",\\\"strikes\\\":30,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{\\\"health_hammer\\\":{\\\"stat\\\":\\\"maxHp\\\",\\\"amount\\\":1},\\\"attack_hammer\\\":{\\\"stat\\\":\\\"attack\\\",\\\"amount\\\":1}},\\\"hp\\\":200,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":30,\\\"h\\\":30},\\\"weapon\\\":{\\\"attack\\\":10,\\\"range\\\":120,\\\"interval\\\":1},\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"rat_hut\\\",\\\"name\\\":\\\"Rat Hut\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":30,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":15},\\\"strikeBonuses\\\":{},\\\"hp\\\":150,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":40},\\\"weapon\\\":null,\\\"produces\\\":\\\"rat\\\",\\\"spawnInterval\\\":10,\\\"upgrades\\\":[\\\"giant_rat_upgrade\\\"],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"barracks\\\",\\\"name\\\":\\\"Barracks\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":40,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":25},\\\"strikeBonuses\\\":{},\\\"hp\\\":250,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":50,\\\"h\\\":50},\\\"weapon\\\":null,\\\"produces\\\":\\\"swordsman\\\",\\\"spawnInterval\\\":12,\\\"upgrades\\\":[\\\"shield_upgrade\\\"],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"wood_wall\\\",\\\"name\\\":\\\"Wood Wall\\\",\\\"category\\\":\\\"wall\\\",\\\"cost\\\":{\\\"stone\\\":0,\\\"straw\\\":0,\\\"wood\\\":10},\\\"construction\\\":{\\\"method\\\":\\\"strikes\\\",\\\"strikes\\\":5,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":100,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":10},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"stone_wall\\\",\\\"name\\\":\\\"Stone Wall\\\",\\\"category\\\":\\\"wall\\\",\\\"cost\\\":{\\\"stone\\\":20,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"strikes\\\",\\\"strikes\\\":10,\\\"seconds\\\":0},\\\"strikeBonuses\\\":{},\\\"hp\\\":300,\\\"armor\\\":1,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":40,\\\"h\\\":10},\\\"weapon\\\":null,\\\"produces\\\":null,\\\"spawnInterval\\\":0,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":240,\\\"repairable\\\":true,\\\"custom\\\":false},{\\\"id\\\":\\\"x_golem_forge\\\",\\\"name\\\":\\\"Golem Forge (EXPERIMENTAL)\\\",\\\"category\\\":\\\"production\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"construction\\\":{\\\"method\\\":\\\"timed\\\",\\\"strikes\\\":0,\\\"seconds\\\":30},\\\"strikeBonuses\\\":{},\\\"hp\\\":300,\\\"armor\\\":0,\\\"magicResist\\\":0,\\\"footprint\\\":{\\\"w\\\":50,\\\"h\\\":50},\\\"weapon\\\":null,\\\"produces\\\":\\\"x_stone_golem\\\",\\\"spawnInterval\\\":25,\\\"upgrades\\\":[],\\\"unlockAtSeconds\\\":0,\\\"repairable\\\":true,\\\"custom\\\":true,\\\"experimental\\\":true}],\\\"upgrades\\\":[{\\\"id\\\":\\\"giant_rat_upgrade\\\",\\\"name\\\":\\\"Giant Rat\\\",\\\"building\\\":\\\"rat_hut\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"seconds\\\":30,\\\"scope\\\":\\\"building\\\",\\\"effect\\\":{\\\"kind\\\":\\\"periodic_replace\\\",\\\"every\\\":5,\\\"unit\\\":\\\"giant_rat\\\"},\\\"custom\\\":false},{\\\"id\\\":\\\"shield_upgrade\\\",\\\"name\\\":\\\"Shield\\\",\\\"building\\\":\\\"barracks\\\",\\\"cost\\\":{\\\"stone\\\":40,\\\"straw\\\":0,\\\"wood\\\":0},\\\"seconds\\\":30,\\\"scope\\\":\\\"player\\\",\\\"effect\\\":{\\\"kind\\\":\\\"unit_armor_set\\\",\\\"unit\\\":\\\"swordsman\\\",\\\"value\\\":5,\\\"applyToExisting\\\":true},\\\"custom\\\":false}]}\")"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "Sandbox overrides are labelled in summary, CSV and match export",
+      "checks": [
+        {
+          "ok": true,
+          "msg": "summary flags sandbox overrides"
+        },
+        {
+          "ok": true,
+          "msg": "CSV sandbox_modified (expected \"yes\", got \"yes\")"
+        },
+        {
+          "ok": true,
+          "msg": "match export flags sandbox"
+        },
+        {
+          "ok": true,
+          "msg": "sandbox commands refused outside sandbox (expected \"sandbox_only\", got \"sandbox_only\")"
+        }
+      ],
+      "ok": true
+    }
+  ]
+}

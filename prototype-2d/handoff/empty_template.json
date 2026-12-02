@@ -1,0 +1,111 @@
+{
+  "kind": "forge_fire_template",
+  "schemaVersion": 1,
+  "note": "Copy an entry into champions/units/buildings/upgrades of a roster export, give it a unique stable id, then import in the editor.",
+  "templates": {
+    "champion": {
+      "id": "new_champion",
+      "name": "New Champion",
+      "moveSpeed": 18,
+      "hp": 200,
+      "armor": 0,
+      "radius": 8,
+      "starterTools": [
+        "health_hammer",
+        "attack_hammer"
+      ],
+      "productionBuildings": [],
+      "unlockableUnits": [],
+      "passives": [],
+      "custom": true,
+      "experimental": true,
+      "note": ""
+    },
+    "unit": {
+      "id": "new_unit",
+      "name": "New Unit",
+      "hp": 50,
+      "moveSpeed": 10,
+      "armor": 0,
+      "attack": 3,
+      "range": 10,
+      "attackInterval": 1,
+      "role": "normal",
+      "radius": 6,
+      "bonuses": [],
+      "custom": true,
+      "sandboxOnly": false,
+      "experimental": true
+    },
+    "building": {
+      "id": "new_building",
+      "name": "New Building",
+      "category": "production",
+      "cost": {
+        "stone": 0,
+        "straw": 30,
+        "wood": 0
+      },
+      "construction": {
+        "method": "timed",
+        "strikes": 0,
+        "seconds": 20
+      },
+      "strikeBonuses": {},
+      "hp": 150,
+      "armor": 0,
+      "magicResist": 0,
+      "footprint": {
+        "w": 40,
+        "h": 40
+      },
+      "weapon": null,
+      "produces": "rat",
+      "spawnInterval": 10,
+      "upgrades": [],
+      "unlockAtSeconds": 0,
+      "repairable": true,
+      "custom": true,
+      "experimental": true
+    },
+    "upgrade": {
+      "id": "new_upgrade",
+      "name": "New Upgrade",
+      "building": "rat_hut",
+      "cost": {
+        "stone": 20,
+        "straw": 0,
+        "wood": 0
+      },
+      "seconds": 20,
+      "scope": "player",
+      "effect": {
+        "kind": "unit_stat_add",
+        "unit": "rat",
+        "stat": "hp",
+        "amount": 10,
+        "applyToExisting": false
+      },
+      "custom": true
+    }
+  },
+  "supportedPassives": {
+    "build_strike_interval_mult": "Multiplies the interval between construction/repair strikes (<1 = faster building).",
+    "timed_build_mult": "Multiplies the build time of timed buildings (<1 = faster).",
+    "tower_range_add": "Adds du of range to this side's towers.",
+    "tower_attack_add": "Adds flat attack to this side's towers.",
+    "spawn_interval_mult": "Multiplies spawn intervals of this side's production buildings (>1 = slower waves).",
+    "unit_hp_mult": "Multiplies HP of units this side produces.",
+    "unit_speed_mult": "Multiplies move speed of units this side produces.",
+    "gather_yield_add": "Adds resources per harvest strike (capped by what the node holds)."
+  },
+  "supportedBonuses": {
+    "pack_attack": "+amount attack per `perAllies` allied `allyUnit` units within `radius` du (counted at each attack).",
+    "structure_attack_add": "+amount attack when hitting structures (walls, towers, production, Nexus)."
+  },
+  "supportedUpgradeEffects": [
+    "periodic_replace",
+    "unit_armor_set",
+    "unit_stat_add"
+  ]
+}

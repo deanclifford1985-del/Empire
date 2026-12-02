@@ -1,0 +1,3835 @@
+{
+  "kind": "forge_fire_balance",
+  "schemaVersion": 1,
+  "generatedBy": "Forge & Fire 2D prototype (prototype-2d/)",
+  "generatedAt": "2026-12-02T05:05:04.473Z",
+  "units": {
+    "distance": "du (design units). Map, ranges, radii, footprints and speeds use du.",
+    "speed": "du/s",
+    "time": "s (seconds)",
+    "hp": "hit points",
+    "damage": "hit points per hit",
+    "armor": "flat damage reduction per hit",
+    "cost": "integer resource amounts {stone, straw, wood}",
+    "interval": "s between attacks / strikes / spawns",
+    "count": "integer"
+  },
+  "designUnitConversion": {
+    "status": "PROPOSED — not confirmed by design. Pick one before importing distances into Unreal.",
+    "proposal": "1 du = 10 Unreal units (10 cm).",
+    "consequences": [
+      "Nexus distance 1000 du = 100 m; platform 400 du = 40 m; bridge 600 du long × 60 du wide = 60 m × 6 m.",
+      "Rat King 20 du/s = 2.0 m/s (brisk walk); Lancelot 16 du/s = 1.6 m/s; rat 10 du/s = 1.0 m/s; swordsman 7 du/s = 0.7 m/s.",
+      "Archer Tower range 120 du = 12 m; interact range 25 du = 2.5 m.",
+      "If champions feel slow in third-person 3D, scale speeds with the map (keep crossing *times*, which is what balance tested), not speeds alone."
+    ],
+    "alternative": "1 du = 1 Unreal unit (1 cm) keeps numbers literal but makes the 3D map 10 m across — too small for an open world."
+  },
+  "presets": {
+    "baseline": {
+      "schemaVersion": 1,
+      "meta": {
+        "preset": "baseline",
+        "name": "Baseline (source mechanics + provisional fill)",
+        "notes": ""
+      },
+      "match": {
+        "tickRate": 20,
+        "platformWidth": 400,
+        "platformHeight": 400,
+        "nexusDistance": 1000,
+        "bridgeWidth": 60,
+        "pathCellSize": 10,
+        "timeLimit": 900,
+        "timeoutRule": "higher_nexus_hp",
+        "armorDamageFloor": 1,
+        "strikeInterval": 1,
+        "interactRange": 25,
+        "startingResources": {
+          "stone": 0,
+          "straw": 0,
+          "wood": 0
+        },
+        "resources": {
+          "stone": {
+            "nodesPerPlatform": 8,
+            "amountPerNode": 10,
+            "yieldPerStrike": 2,
+            "respawnSeconds": 90,
+            "radius": 10
+          },
+          "straw": {
+            "nodesPerPlatform": 10,
+            "amountPerNode": 5,
+            "yieldPerStrike": 5,
+            "respawnSeconds": 60,
+            "radius": 7
+          },
+          "wood": {
+            "nodesPerPlatform": 6,
+            "amountPerNode": 10,
+            "yieldPerStrike": 2,
+            "respawnSeconds": 90,
+            "radius": 9
+          }
+        },
+        "gatherOwnPlatformOnly": true,
+        "resourceMinNexusDistance": 70,
+        "nexusPlacementMargin": 40,
+        "repair": {
+          "amountPerStrike": 10,
+          "cost": {
+            "stone": 1,
+            "straw": 0,
+            "wood": 0
+          },
+          "nexusRepairable": false
+        },
+        "championRespawnSeconds": 15,
+        "towersTargetChampions": true,
+        "hostileAggroRadius": 80,
+        "siegeDetectRadius": 140,
+        "wallBreachCellCost": 30,
+        "commonBuildings": [
+          "archer_tower",
+          "wood_wall",
+          "stone_wall"
+        ]
+      },
+      "champions": [
+        {
+          "id": "rat_king",
+          "name": "Rat King",
+          "moveSpeed": 20,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "rat_hut"
+          ],
+          "unlockableUnits": [
+            "giant_rat"
+          ],
+          "passives": [],
+          "custom": false,
+          "experimental": false,
+          "note": ""
+        },
+        {
+          "id": "lancelot",
+          "name": "Lancelot",
+          "moveSpeed": 16,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "barracks"
+          ],
+          "unlockableUnits": [],
+          "passives": [],
+          "custom": false,
+          "experimental": false,
+          "note": ""
+        },
+        {
+          "id": "x_forgewarden",
+          "name": "Forgewarden (EXPERIMENTAL)",
+          "moveSpeed": 18,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "x_golem_forge"
+          ],
+          "unlockableUnits": [],
+          "passives": [
+            {
+              "kind": "build_strike_interval_mult",
+              "value": 0.75
+            },
+            {
+              "kind": "tower_range_add",
+              "value": 30
+            }
+          ],
+          "custom": true,
+          "experimental": true,
+          "note": "Tradeoff: towers finish ~25% faster and reach +30 du further, so its base should hold; golem waves are slow (5 du/s, ~200 s to cross) and sparse (1 per 25 s), so it must out-defend rather than out-push and risks timeout draws."
+        }
+      ],
+      "units": [
+        {
+          "id": "rat",
+          "name": "Rat",
+          "hp": 50,
+          "moveSpeed": 10,
+          "armor": 0,
+          "attack": 4,
+          "range": 8,
+          "attackInterval": 1,
+          "role": "normal",
+          "radius": 5,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "giant_rat",
+          "name": "Giant Rat",
+          "hp": 150,
+          "moveSpeed": 10,
+          "armor": 1,
+          "attack": 5,
+          "range": 10,
+          "attackInterval": 1,
+          "role": "normal",
+          "radius": 9,
+          "bonuses": [
+            {
+              "kind": "pack_attack",
+              "allyUnit": "rat",
+              "perAllies": 2,
+              "amount": 1,
+              "radius": 60
+            }
+          ],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "swordsman",
+          "name": "Swordsman",
+          "hp": 50,
+          "moveSpeed": 7,
+          "armor": 2,
+          "attack": 3,
+          "range": 10,
+          "attackInterval": 1,
+          "role": "normal",
+          "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "test_hostile",
+          "name": "Test Hostile (sandbox)",
+          "hp": 60,
+          "moveSpeed": 12,
+          "armor": 0,
+          "attack": 6,
+          "range": 10,
+          "attackInterval": 1,
+          "role": "hostile",
+          "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": true,
+          "experimental": false
+        },
+        {
+          "id": "test_siege",
+          "name": "Test Siege (sandbox)",
+          "hp": 120,
+          "moveSpeed": 6,
+          "armor": 2,
+          "attack": 8,
+          "range": 12,
+          "attackInterval": 1.5,
+          "role": "siege",
+          "radius": 8,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": true,
+          "experimental": false
+        },
+        {
+          "id": "x_stone_golem",
+          "name": "Stone Golem (EXPERIMENTAL)",
+          "hp": 140,
+          "moveSpeed": 5,
+          "armor": 3,
+          "attack": 6,
+          "range": 10,
+          "attackInterval": 1.5,
+          "role": "normal",
+          "radius": 10,
+          "bonuses": [
+            {
+              "kind": "structure_attack_add",
+              "amount": 2
+            }
+          ],
+          "custom": true,
+          "sandboxOnly": false,
+          "experimental": true
+        }
+      ],
+      "buildings": [
+        {
+          "id": "nexus",
+          "name": "Nexus",
+          "category": "nexus",
+          "cost": {
+            "stone": 0,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "instant",
+            "strikes": 0,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 1000,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 60,
+            "h": 60
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": false,
+          "custom": false
+        },
+        {
+          "id": "archer_tower",
+          "name": "Archer Tower",
+          "category": "tower",
+          "cost": {
+            "stone": 50,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "hammer_strikes",
+            "strikes": 30,
+            "seconds": 0
+          },
+          "strikeBonuses": {
+            "health_hammer": {
+              "stat": "maxHp",
+              "amount": 1
+            },
+            "attack_hammer": {
+              "stat": "attack",
+              "amount": 1
+            }
+          },
+          "hp": 200,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 30,
+            "h": 30
+          },
+          "weapon": {
+            "attack": 10,
+            "range": 120,
+            "interval": 1
+          },
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "rat_hut",
+          "name": "Rat Hut",
+          "category": "production",
+          "cost": {
+            "stone": 0,
+            "straw": 30,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 15
+          },
+          "strikeBonuses": {},
+          "hp": 150,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 40
+          },
+          "weapon": null,
+          "produces": "rat",
+          "spawnInterval": 10,
+          "upgrades": [
+            "giant_rat_upgrade"
+          ],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "barracks",
+          "name": "Barracks",
+          "category": "production",
+          "cost": {
+            "stone": 0,
+            "straw": 40,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 25
+          },
+          "strikeBonuses": {},
+          "hp": 250,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "swordsman",
+          "spawnInterval": 12,
+          "upgrades": [
+            "shield_upgrade"
+          ],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "wood_wall",
+          "name": "Wood Wall",
+          "category": "wall",
+          "cost": {
+            "stone": 0,
+            "straw": 0,
+            "wood": 10
+          },
+          "construction": {
+            "method": "strikes",
+            "strikes": 5,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 100,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 10
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "stone_wall",
+          "name": "Stone Wall",
+          "category": "wall",
+          "cost": {
+            "stone": 20,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "strikes",
+            "strikes": 10,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 300,
+          "armor": 1,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 10
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 240,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "x_golem_forge",
+          "name": "Golem Forge (EXPERIMENTAL)",
+          "category": "production",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 30
+          },
+          "strikeBonuses": {},
+          "hp": 300,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "x_stone_golem",
+          "spawnInterval": 25,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": true,
+          "experimental": true
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "giant_rat_upgrade",
+          "name": "Giant Rat",
+          "building": "rat_hut",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "seconds": 30,
+          "scope": "building",
+          "effect": {
+            "kind": "periodic_replace",
+            "every": 5,
+            "unit": "giant_rat"
+          },
+          "custom": false
+        },
+        {
+          "id": "shield_upgrade",
+          "name": "Shield",
+          "building": "barracks",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "seconds": 30,
+          "scope": "player",
+          "effect": {
+            "kind": "unit_armor_set",
+            "unit": "swordsman",
+            "value": 5,
+            "applyToExisting": true
+          },
+          "custom": false
+        }
+      ]
+    },
+    "test": {
+      "schemaVersion": 1,
+      "meta": {
+        "preset": "test",
+        "name": "Test preset (baseline + playtest changes)",
+        "notes": ""
+      },
+      "match": {
+        "tickRate": 20,
+        "platformWidth": 400,
+        "platformHeight": 400,
+        "nexusDistance": 1000,
+        "bridgeWidth": 60,
+        "pathCellSize": 10,
+        "timeLimit": 900,
+        "timeoutRule": "higher_nexus_hp",
+        "armorDamageFloor": 1,
+        "strikeInterval": 1,
+        "interactRange": 25,
+        "startingResources": {
+          "stone": 0,
+          "straw": 0,
+          "wood": 0
+        },
+        "resources": {
+          "stone": {
+            "nodesPerPlatform": 8,
+            "amountPerNode": 10,
+            "yieldPerStrike": 2,
+            "respawnSeconds": 90,
+            "radius": 10
+          },
+          "straw": {
+            "nodesPerPlatform": 10,
+            "amountPerNode": 5,
+            "yieldPerStrike": 5,
+            "respawnSeconds": 60,
+            "radius": 7
+          },
+          "wood": {
+            "nodesPerPlatform": 6,
+            "amountPerNode": 10,
+            "yieldPerStrike": 2,
+            "respawnSeconds": 90,
+            "radius": 9
+          }
+        },
+        "gatherOwnPlatformOnly": true,
+        "resourceMinNexusDistance": 70,
+        "nexusPlacementMargin": 40,
+        "repair": {
+          "amountPerStrike": 10,
+          "cost": {
+            "stone": 1,
+            "straw": 0,
+            "wood": 0
+          },
+          "nexusRepairable": false
+        },
+        "championRespawnSeconds": 15,
+        "towersTargetChampions": true,
+        "hostileAggroRadius": 80,
+        "siegeDetectRadius": 140,
+        "wallBreachCellCost": 30,
+        "commonBuildings": [
+          "archer_tower",
+          "wood_wall",
+          "stone_wall"
+        ]
+      },
+      "champions": [
+        {
+          "id": "rat_king",
+          "name": "Rat King",
+          "moveSpeed": 20,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "rat_hut"
+          ],
+          "unlockableUnits": [
+            "giant_rat"
+          ],
+          "passives": [],
+          "custom": false,
+          "experimental": false,
+          "note": ""
+        },
+        {
+          "id": "lancelot",
+          "name": "Lancelot",
+          "moveSpeed": 16,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "barracks"
+          ],
+          "unlockableUnits": [],
+          "passives": [],
+          "custom": false,
+          "experimental": false,
+          "note": ""
+        },
+        {
+          "id": "x_forgewarden",
+          "name": "Forgewarden (EXPERIMENTAL)",
+          "moveSpeed": 18,
+          "hp": 200,
+          "armor": 0,
+          "radius": 8,
+          "starterTools": [
+            "health_hammer",
+            "attack_hammer"
+          ],
+          "productionBuildings": [
+            "x_golem_forge"
+          ],
+          "unlockableUnits": [],
+          "passives": [
+            {
+              "kind": "build_strike_interval_mult",
+              "value": 0.75
+            },
+            {
+              "kind": "tower_range_add",
+              "value": 30
+            }
+          ],
+          "custom": true,
+          "experimental": true,
+          "note": "Tradeoff: towers finish ~25% faster and reach +30 du further, so its base should hold; golem waves are slow (5 du/s, ~200 s to cross) and sparse (1 per 25 s), so it must out-defend rather than out-push and risks timeout draws."
+        }
+      ],
+      "units": [
+        {
+          "id": "rat",
+          "name": "Rat",
+          "hp": 50,
+          "moveSpeed": 10,
+          "armor": 0,
+          "attack": 4,
+          "range": 8,
+          "attackInterval": 1,
+          "role": "normal",
+          "radius": 5,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "giant_rat",
+          "name": "Giant Rat",
+          "hp": 150,
+          "moveSpeed": 10,
+          "armor": 1,
+          "attack": 5,
+          "range": 10,
+          "attackInterval": 1,
+          "role": "normal",
+          "radius": 9,
+          "bonuses": [
+            {
+              "kind": "pack_attack",
+              "allyUnit": "rat",
+              "perAllies": 2,
+              "amount": 1,
+              "radius": 60
+            }
+          ],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "swordsman",
+          "name": "Swordsman",
+          "hp": 50,
+          "moveSpeed": 7,
+          "armor": 2,
+          "attack": 3,
+          "range": 10,
+          "attackInterval": 0.75,
+          "role": "normal",
+          "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "test_hostile",
+          "name": "Test Hostile (sandbox)",
+          "hp": 60,
+          "moveSpeed": 12,
+          "armor": 0,
+          "attack": 6,
+          "range": 10,
+          "attackInterval": 1,
+          "role": "hostile",
+          "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": true,
+          "experimental": false
+        },
+        {
+          "id": "test_siege",
+          "name": "Test Siege (sandbox)",
+          "hp": 120,
+          "moveSpeed": 6,
+          "armor": 2,
+          "attack": 8,
+          "range": 12,
+          "attackInterval": 1.5,
+          "role": "siege",
+          "radius": 8,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": true,
+          "experimental": false
+        },
+        {
+          "id": "x_stone_golem",
+          "name": "Stone Golem (EXPERIMENTAL)",
+          "hp": 140,
+          "moveSpeed": 5,
+          "armor": 3,
+          "attack": 6,
+          "range": 10,
+          "attackInterval": 1.5,
+          "role": "normal",
+          "radius": 10,
+          "bonuses": [
+            {
+              "kind": "structure_attack_add",
+              "amount": 2
+            }
+          ],
+          "custom": true,
+          "sandboxOnly": false,
+          "experimental": true
+        }
+      ],
+      "buildings": [
+        {
+          "id": "nexus",
+          "name": "Nexus",
+          "category": "nexus",
+          "cost": {
+            "stone": 0,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "instant",
+            "strikes": 0,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 1000,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 60,
+            "h": 60
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": false,
+          "custom": false
+        },
+        {
+          "id": "archer_tower",
+          "name": "Archer Tower",
+          "category": "tower",
+          "cost": {
+            "stone": 50,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "hammer_strikes",
+            "strikes": 30,
+            "seconds": 0
+          },
+          "strikeBonuses": {
+            "health_hammer": {
+              "stat": "maxHp",
+              "amount": 1
+            },
+            "attack_hammer": {
+              "stat": "attack",
+              "amount": 1
+            }
+          },
+          "hp": 200,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 30,
+            "h": 30
+          },
+          "weapon": {
+            "attack": 4,
+            "range": 120,
+            "interval": 3
+          },
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "rat_hut",
+          "name": "Rat Hut",
+          "category": "production",
+          "cost": {
+            "stone": 0,
+            "straw": 30,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 15
+          },
+          "strikeBonuses": {},
+          "hp": 150,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 40
+          },
+          "weapon": null,
+          "produces": "rat",
+          "spawnInterval": 10,
+          "upgrades": [
+            "giant_rat_upgrade"
+          ],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "barracks",
+          "name": "Barracks",
+          "category": "production",
+          "cost": {
+            "stone": 0,
+            "straw": 30,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 15
+          },
+          "strikeBonuses": {},
+          "hp": 250,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "swordsman",
+          "spawnInterval": 7,
+          "upgrades": [
+            "shield_upgrade"
+          ],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "wood_wall",
+          "name": "Wood Wall",
+          "category": "wall",
+          "cost": {
+            "stone": 0,
+            "straw": 0,
+            "wood": 10
+          },
+          "construction": {
+            "method": "strikes",
+            "strikes": 5,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 100,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 10
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "stone_wall",
+          "name": "Stone Wall",
+          "category": "wall",
+          "cost": {
+            "stone": 20,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "strikes",
+            "strikes": 10,
+            "seconds": 0
+          },
+          "strikeBonuses": {},
+          "hp": 300,
+          "armor": 1,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 10
+          },
+          "weapon": null,
+          "produces": null,
+          "spawnInterval": 0,
+          "upgrades": [],
+          "unlockAtSeconds": 240,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "x_golem_forge",
+          "name": "Golem Forge (EXPERIMENTAL)",
+          "category": "production",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 30
+          },
+          "strikeBonuses": {},
+          "hp": 300,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "x_stone_golem",
+          "spawnInterval": 25,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": true,
+          "experimental": true
+        }
+      ],
+      "upgrades": [
+        {
+          "id": "giant_rat_upgrade",
+          "name": "Giant Rat",
+          "building": "rat_hut",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "seconds": 30,
+          "scope": "building",
+          "effect": {
+            "kind": "periodic_replace",
+            "every": 5,
+            "unit": "giant_rat"
+          },
+          "custom": false
+        },
+        {
+          "id": "shield_upgrade",
+          "name": "Shield",
+          "building": "barracks",
+          "cost": {
+            "stone": 40,
+            "straw": 0,
+            "wood": 0
+          },
+          "seconds": 30,
+          "scope": "player",
+          "effect": {
+            "kind": "unit_armor_set",
+            "unit": "swordsman",
+            "value": 5,
+            "applyToExisting": true
+          },
+          "custom": false
+        }
+      ]
+    }
+  },
+  "presetHashes": {
+    "baseline": "268f32d3",
+    "test": "225fd26b"
+  },
+  "testPresetChanges": [
+    {
+      "path": "buildings.archer_tower.weapon.attack",
+      "from": 10,
+      "to": 4,
+      "why": "AI sweep: with base 10 + the confirmed +15 attack-hammer bonus, 0 of 12 AI matches damaged a Nexus. Base attack matters little once hammers add +15, so it drops to 4 and the hammer split carries tower identity.",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    },
+    {
+      "path": "buildings.archer_tower.weapon.interval",
+      "from": 1,
+      "to": 3,
+      "why": "AI sweep: firing interval was the lever that ended stalls (interval 3 s → 17/20 matches decided by Nexus destruction, avg ~8 min). A 15/15 tower now deals 19 every 3 s (~6.3 DPS).",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    },
+    {
+      "path": "buildings.barracks.cost.straw",
+      "from": 40,
+      "to": 30,
+      "why": "Lancelot lost every cross-faction AI match; Barracks matched to Rat Hut cost (30 straw).",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    },
+    {
+      "path": "buildings.barracks.construction.seconds",
+      "from": 25,
+      "to": 15,
+      "why": "Lancelot opened ~25 s behind Rat King; build time matched to Rat Hut (15 s).",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    },
+    {
+      "path": "buildings.barracks.spawnInterval",
+      "from": 12,
+      "to": 7,
+      "why": "Swordsmen are slower (7 vs 10 du/s) so spend longer under tower fire; at 8 s Lancelot still lost 10/10 cross matches, at 7 s it won 5/10 (knife-edge — verify by hand).",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    },
+    {
+      "path": "units.swordsman.attackInterval",
+      "from": 1,
+      "to": 0.75,
+      "why": "Swordsman attack 3 is confirmed; a 0.75 s interval gives 4 DPS vs the rat's 4 so Nexus pressure per surviving unit is equal.",
+      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
+    }
+  ],
+  "fieldStatus": {
+    "legend": {
+      "confirmed": "from the design brief",
+      "proposed": "brief's suggested first pass",
+      "provisional": "temporary default picked to make the game run"
+    },
+    "baseline": [
+      {
+        "path": "match.tickRate",
+        "value": 20,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.platformWidth",
+        "value": 400,
+        "status": "proposed",
+        "rationale": ""
+      },
+      {
+        "path": "match.platformHeight",
+        "value": 400,
+        "status": "proposed",
+        "rationale": ""
+      },
+      {
+        "path": "match.nexusDistance",
+        "value": 1000,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "match.bridgeWidth",
+        "value": 60,
+        "status": "provisional",
+        "rationale": "60 du = room for ~5 rats abreast; wide enough that one wall segment (40 du) cannot seal it."
+      },
+      {
+        "path": "match.pathCellSize",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "10 du grid: fine enough for 40×10 walls, coarse enough to path 1400×400 instantly."
+      },
+      {
+        "path": "match.timeLimit",
+        "value": 900,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "match.timeoutRule",
+        "value": "higher_nexus_hp",
+        "status": "provisional",
+        "rationale": "Brief: provisional timeout — higher remaining Nexus HP wins, equal HP draws."
+      },
+      {
+        "path": "match.armorDamageFloor",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "Floor of 1 so armored units can always be worn down (no invulnerability at armor ≥ attack)."
+      },
+      {
+        "path": "match.strikeInterval",
+        "value": 1,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "match.interactRange",
+        "value": 25,
+        "status": "provisional",
+        "rationale": "25 du strike/gather reach from a footprint edge — about 3 champion radii."
+      },
+      {
+        "path": "match.startingResources.stone",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.startingResources.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.startingResources.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.resources.stone.nodesPerPlatform",
+        "value": 8,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.stone.amountPerNode",
+        "value": 10,
+        "status": "confirmed",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.stone.yieldPerStrike",
+        "value": 2,
+        "status": "confirmed",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.stone.respawnSeconds",
+        "value": 90,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.stone.radius",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.straw.nodesPerPlatform",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.straw.amountPerNode",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.straw.yieldPerStrike",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.straw.respawnSeconds",
+        "value": 60,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.straw.radius",
+        "value": 7,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.wood.nodesPerPlatform",
+        "value": 6,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.wood.amountPerNode",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.wood.yieldPerStrike",
+        "value": 2,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.wood.respawnSeconds",
+        "value": 90,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.resources.wood.radius",
+        "value": 9,
+        "status": "provisional",
+        "rationale": "Stone 8×10 = 80 (one tower + upgrade), straw 10×5 = 50 (one production building plus change), respawning so 15-minute matches stay economic. Wood is an added resource for the wood wall; both platforms get mirrored identical nodes."
+      },
+      {
+        "path": "match.gatherOwnPlatformOnly",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.resourceMinNexusDistance",
+        "value": 70,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.nexusPlacementMargin",
+        "value": 40,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "match.repair.amountPerStrike",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "10 HP for 1 stone per strike: repairing a 200 HP tower from half costs 10 stone, about a fifth of a new tower."
+      },
+      {
+        "path": "match.repair.cost.stone",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "10 HP for 1 stone per strike: repairing a 200 HP tower from half costs 10 stone, about a fifth of a new tower."
+      },
+      {
+        "path": "match.repair.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "10 HP for 1 stone per strike: repairing a 200 HP tower from half costs 10 stone, about a fifth of a new tower."
+      },
+      {
+        "path": "match.repair.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "10 HP for 1 stone per strike: repairing a 200 HP tower from half costs 10 stone, about a fifth of a new tower."
+      },
+      {
+        "path": "match.repair.nexusRepairable",
+        "value": false,
+        "status": "provisional",
+        "rationale": "10 HP for 1 stone per strike: repairing a 200 HP tower from half costs 10 stone, about a fifth of a new tower."
+      },
+      {
+        "path": "match.championRespawnSeconds",
+        "value": 15,
+        "status": "provisional",
+        "rationale": "Champions deal no damage and only hostile test units / towers can hit them; a short respawn avoids dead time."
+      },
+      {
+        "path": "match.towersTargetChampions",
+        "value": true,
+        "status": "provisional",
+        "rationale": "Towers prefer troops; champions only if no troop is in range, so builders entering an enemy base are punished."
+      },
+      {
+        "path": "match.hostileAggroRadius",
+        "value": 80,
+        "status": "provisional",
+        "rationale": "Sandbox hostile test unit acquires enemy units within 80 du."
+      },
+      {
+        "path": "match.siegeDetectRadius",
+        "value": 140,
+        "status": "provisional",
+        "rationale": "Sandbox siege test unit diverts to towers/production within 140 du, then walls, then the Nexus."
+      },
+      {
+        "path": "match.wallBreachCellCost",
+        "value": 30,
+        "status": "provisional",
+        "rationale": "When no open route exists, a wall cell costs as much as 30 open cells, so troops breach the thinnest point."
+      },
+      {
+        "path": "match.commonBuildings",
+        "value": [
+          "archer_tower",
+          "wood_wall",
+          "stone_wall"
+        ],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.name",
+        "value": "Rat King",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.moveSpeed",
+        "value": 20,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.radius",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.starterTools",
+        "value": [
+          "health_hammer",
+          "attack_hammer"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.productionBuildings",
+        "value": [
+          "rat_hut"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.unlockableUnits",
+        "value": [
+          "giant_rat"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.passives",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.rat_king.note",
+        "value": "",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.name",
+        "value": "Lancelot",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.moveSpeed",
+        "value": 16,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.radius",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.starterTools",
+        "value": [
+          "health_hammer",
+          "attack_hammer"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.productionBuildings",
+        "value": [
+          "barracks"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.unlockableUnits",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.passives",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.lancelot.note",
+        "value": "",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.name",
+        "value": "Forgewarden (EXPERIMENTAL)",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.moveSpeed",
+        "value": 18,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.radius",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.starterTools",
+        "value": [
+          "health_hammer",
+          "attack_hammer"
+        ],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.productionBuildings",
+        "value": [
+          "x_golem_forge"
+        ],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.unlockableUnits",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.passives.kind",
+        "value": "build_strike_interval_mult",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.passives.value",
+        "value": 0.75,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.passives.kind",
+        "value": "tower_range_add",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.passives.value",
+        "value": 30,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.custom",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.experimental",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "champions.x_forgewarden.note",
+        "value": "Tradeoff: towers finish ~25% faster and reach +30 du further, so its base should hold; golem waves are slow (5 du/s, ~200 s to cross) and sparse (1 per 25 s), so it must out-defend rather than out-push and risks timeout draws.",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.name",
+        "value": "Rat",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.hp",
+        "value": 50,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.moveSpeed",
+        "value": 10,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.attack",
+        "value": 4,
+        "status": "provisional",
+        "rationale": "4 dmg/1 s, range 8, 0 armor: an unanswered hut drops a Nexus in ~170 s after it completes."
+      },
+      {
+        "path": "units.rat.range",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.attackInterval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.role",
+        "value": "normal",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.radius",
+        "value": 5,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.bonuses",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.rat.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.giant_rat.name",
+        "value": "Giant Rat",
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.hp",
+        "value": 150,
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.moveSpeed",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.armor",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.attack",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.range",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.attackInterval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.role",
+        "value": "normal",
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.radius",
+        "value": 9,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.bonuses.kind",
+        "value": "pack_attack",
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.bonuses.allyUnit",
+        "value": "rat",
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.bonuses.perAllies",
+        "value": 2,
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.bonuses.amount",
+        "value": 1,
+        "status": "confirmed",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.bonuses.radius",
+        "value": 60,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.giant_rat.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du."
+      },
+      {
+        "path": "units.swordsman.name",
+        "value": "Swordsman",
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.hp",
+        "value": 50,
+        "status": "confirmed",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.moveSpeed",
+        "value": 7,
+        "status": "confirmed",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.armor",
+        "value": 2,
+        "status": "confirmed",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.attack",
+        "value": 3,
+        "status": "confirmed",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.range",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.attackInterval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.role",
+        "value": "normal",
+        "status": "confirmed",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.radius",
+        "value": 6,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.bonuses",
+        "value": [],
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.swordsman.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.test_hostile.name",
+        "value": "Test Hostile (sandbox)",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.hp",
+        "value": 60,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.moveSpeed",
+        "value": 12,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.attack",
+        "value": 6,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.range",
+        "value": 10,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.attackInterval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.role",
+        "value": "hostile",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.radius",
+        "value": 6,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.bonuses",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.sandboxOnly",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_hostile.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.name",
+        "value": "Test Siege (sandbox)",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.hp",
+        "value": 120,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.moveSpeed",
+        "value": 6,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.armor",
+        "value": 2,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.attack",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.range",
+        "value": 12,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.attackInterval",
+        "value": 1.5,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.role",
+        "value": "siege",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.radius",
+        "value": 8,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.bonuses",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.sandboxOnly",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.test_siege.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.name",
+        "value": "Stone Golem (EXPERIMENTAL)",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.hp",
+        "value": 140,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.moveSpeed",
+        "value": 5,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.armor",
+        "value": 3,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.attack",
+        "value": 6,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.range",
+        "value": 10,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.attackInterval",
+        "value": 1.5,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.role",
+        "value": "normal",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.radius",
+        "value": 10,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.bonuses.kind",
+        "value": "structure_attack_add",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.bonuses.amount",
+        "value": 2,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.custom",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "units.x_stone_golem.experimental",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.name",
+        "value": "Nexus",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.category",
+        "value": "nexus",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.cost.stone",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.construction.method",
+        "value": "instant",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.construction.seconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.hp",
+        "value": 1000,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.armor",
+        "value": 0,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.magicResist",
+        "value": 0,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.footprint.w",
+        "value": 60,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.footprint.h",
+        "value": 60,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.produces",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.spawnInterval",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.repairable",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.nexus.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.name",
+        "value": "Archer Tower",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.category",
+        "value": "tower",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.cost.stone",
+        "value": 50,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.construction.method",
+        "value": "hammer_strikes",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.construction.strikes",
+        "value": 30,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.construction.seconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.strikeBonuses.health_hammer.stat",
+        "value": "maxHp",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.strikeBonuses.health_hammer.amount",
+        "value": 1,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.strikeBonuses.attack_hammer.stat",
+        "value": "attack",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.strikeBonuses.attack_hammer.amount",
+        "value": 1,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": "200 HP base: only siege/test units hit towers in the starter roster, so this mainly matters for sandbox tests."
+      },
+      {
+        "path": "buildings.archer_tower.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.footprint.w",
+        "value": 30,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.footprint.h",
+        "value": 30,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.weapon.attack",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "10 dmg/1 s, 120 du: kills a 50 HP rat in 5 shots, i.e. one tower roughly cancels two Rat Huts at the Nexus. 15/15 split → 25 dmg (2 shots)."
+      },
+      {
+        "path": "buildings.archer_tower.weapon.range",
+        "value": 120,
+        "status": "provisional",
+        "rationale": "10 dmg/1 s, 120 du: kills a 50 HP rat in 5 shots, i.e. one tower roughly cancels two Rat Huts at the Nexus. 15/15 split → 25 dmg (2 shots)."
+      },
+      {
+        "path": "buildings.archer_tower.weapon.interval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "10 dmg/1 s, 120 du: kills a 50 HP rat in 5 shots, i.e. one tower roughly cancels two Rat Huts at the Nexus. 15/15 split → 25 dmg (2 shots)."
+      },
+      {
+        "path": "buildings.archer_tower.produces",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.spawnInterval",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.archer_tower.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.name",
+        "value": "Rat Hut",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.category",
+        "value": "production",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.cost.stone",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.cost.straw",
+        "value": 30,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.construction.method",
+        "value": "timed",
+        "status": "provisional",
+        "rationale": "Rat Hut \"requires no hammer\": modelled as timed self-construction (15 s) after paying."
+      },
+      {
+        "path": "buildings.rat_hut.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Rat Hut \"requires no hammer\": modelled as timed self-construction (15 s) after paying."
+      },
+      {
+        "path": "buildings.rat_hut.construction.seconds",
+        "value": 15,
+        "status": "provisional",
+        "rationale": "Rat Hut \"requires no hammer\": modelled as timed self-construction (15 s) after paying."
+      },
+      {
+        "path": "buildings.rat_hut.hp",
+        "value": 150,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.footprint.w",
+        "value": 40,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.footprint.h",
+        "value": 40,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.produces",
+        "value": "rat",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.spawnInterval",
+        "value": 10,
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.upgrades",
+        "value": [
+          "giant_rat_upgrade"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.rat_hut.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.name",
+        "value": "Barracks",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.category",
+        "value": "production",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.cost.stone",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "40 straw: swordsmen are tankier than rats so the building costs a third more."
+      },
+      {
+        "path": "buildings.barracks.cost.straw",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "40 straw: swordsmen are tankier than rats so the building costs a third more."
+      },
+      {
+        "path": "buildings.barracks.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "40 straw: swordsmen are tankier than rats so the building costs a third more."
+      },
+      {
+        "path": "buildings.barracks.construction.method",
+        "value": "timed",
+        "status": "provisional",
+        "rationale": "25 s timed: \"construction time\" is the brief's wording, so timed like the Rat Hut but longer."
+      },
+      {
+        "path": "buildings.barracks.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "25 s timed: \"construction time\" is the brief's wording, so timed like the Rat Hut but longer."
+      },
+      {
+        "path": "buildings.barracks.construction.seconds",
+        "value": 25,
+        "status": "provisional",
+        "rationale": "25 s timed: \"construction time\" is the brief's wording, so timed like the Rat Hut but longer."
+      },
+      {
+        "path": "buildings.barracks.hp",
+        "value": 250,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.footprint.w",
+        "value": 50,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.footprint.h",
+        "value": 50,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.produces",
+        "value": "swordsman",
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.spawnInterval",
+        "value": 12,
+        "status": "provisional",
+        "rationale": "12 s: swordsman takes 7 tower shots vs the rat's 5, so the slower cadence keeps tower pressure per second similar (0.58 vs 0.5)."
+      },
+      {
+        "path": "buildings.barracks.upgrades",
+        "value": [
+          "shield_upgrade"
+        ],
+        "status": "confirmed",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.barracks.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.wood_wall.name",
+        "value": "Wood Wall",
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.category",
+        "value": "wall",
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.cost.stone",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.cost.wood",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.construction.method",
+        "value": "strikes",
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.construction.strikes",
+        "value": 5,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.construction.seconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.hp",
+        "value": 100,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.footprint.w",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.footprint.h",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.produces",
+        "value": null,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.spawnInterval",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.wood_wall.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor)."
+      },
+      {
+        "path": "buildings.stone_wall.name",
+        "value": "Stone Wall",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.category",
+        "value": "wall",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.cost.stone",
+        "value": 20,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.construction.method",
+        "value": "strikes",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.construction.strikes",
+        "value": 10,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.construction.seconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.hp",
+        "value": 300,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.armor",
+        "value": 1,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.footprint.w",
+        "value": 40,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.footprint.h",
+        "value": 10,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.produces",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.spawnInterval",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.unlockAtSeconds",
+        "value": 240,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.stone_wall.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.name",
+        "value": "Golem Forge (EXPERIMENTAL)",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.category",
+        "value": "production",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.cost.stone",
+        "value": 40,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.construction.method",
+        "value": "timed",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.construction.seconds",
+        "value": 30,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.hp",
+        "value": 300,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.footprint.w",
+        "value": 50,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.footprint.h",
+        "value": 50,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.produces",
+        "value": "x_stone_golem",
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.spawnInterval",
+        "value": 25,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.custom",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "buildings.x_golem_forge.experimental",
+        "value": true,
+        "status": "provisional",
+        "rationale": ""
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.name",
+        "value": "Giant Rat",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.building",
+        "value": "rat_hut",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.cost.stone",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.seconds",
+        "value": 30,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.scope",
+        "value": "building",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.effect.kind",
+        "value": "periodic_replace",
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.effect.every",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.effect.unit",
+        "value": "giant_rat",
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.giant_rat_upgrade.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.name",
+        "value": "Shield",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.building",
+        "value": "barracks",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.cost.stone",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.cost.straw",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.seconds",
+        "value": 30,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.scope",
+        "value": "player",
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.effect.kind",
+        "value": "unit_armor_set",
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.effect.unit",
+        "value": "swordsman",
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.effect.value",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.effect.applyToExisting",
+        "value": true,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      },
+      {
+        "path": "upgrades.shield_upgrade.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+      }
+    ]
+  },
+  "supportedKinds": {
+    "passives": {
+      "build_strike_interval_mult": "Multiplies the interval between construction/repair strikes (<1 = faster building).",
+      "timed_build_mult": "Multiplies the build time of timed buildings (<1 = faster).",
+      "tower_range_add": "Adds du of range to this side's towers.",
+      "tower_attack_add": "Adds flat attack to this side's towers.",
+      "spawn_interval_mult": "Multiplies spawn intervals of this side's production buildings (>1 = slower waves).",
+      "unit_hp_mult": "Multiplies HP of units this side produces.",
+      "unit_speed_mult": "Multiplies move speed of units this side produces.",
+      "gather_yield_add": "Adds resources per harvest strike (capped by what the node holds)."
+    },
+    "bonuses": {
+      "pack_attack": "+amount attack per `perAllies` allied `allyUnit` units within `radius` du (counted at each attack).",
+      "structure_attack_add": "+amount attack when hitting structures (walls, towers, production, Nexus)."
+    },
+    "upgradeEffects": [
+      "periodic_replace",
+      "unit_armor_set",
+      "unit_stat_add"
+    ],
+    "roles": [
+      "normal",
+      "hostile",
+      "siege"
+    ],
+    "constructionMethods": [
+      "hammer_strikes",
+      "strikes",
+      "timed",
+      "instant"
+    ],
+    "tools": [
+      "health_hammer",
+      "attack_hammer"
+    ],
+    "resources": [
+      "stone",
+      "straw",
+      "wood"
+    ]
+  },
+  "schema": {
+    "match": {
+      "tickRate": "ticks/s (simulation detail; not a balance value)",
+      "platformWidth": "du",
+      "platformHeight": "du",
+      "nexusDistance": "du between default Nexus spots",
+      "bridgeWidth": "du",
+      "pathCellSize": "du (2D pathing grid; see Unreal handoff)",
+      "timeLimit": "s",
+      "timeoutRule": "enum higher_nexus_hp|draw",
+      "armorDamageFloor": "hp",
+      "strikeInterval": "s",
+      "interactRange": "du from footprint/node edge",
+      "startingResources": "cost",
+      "resources": "{stone|straw|wood: {nodesPerPlatform: count, amountPerNode, yieldPerStrike, respawnSeconds: s (0=never), radius: du}}",
+      "gatherOwnPlatformOnly": "bool",
+      "resourceMinNexusDistance": "du",
+      "nexusPlacementMargin": "du",
+      "repair": "{amountPerStrike: hp, cost, nexusRepairable: bool}",
+      "championRespawnSeconds": "s",
+      "towersTargetChampions": "bool",
+      "hostileAggroRadius": "du",
+      "siegeDetectRadius": "du",
+      "wallBreachCellCost": "path cells",
+      "commonBuildings": "building ids every champion can build"
+    },
+    "champion": {
+      "id": "stable id [a-z][a-z0-9_]",
+      "name": "text",
+      "moveSpeed": "du/s",
+      "hp": "hp",
+      "armor": "hp",
+      "radius": "du",
+      "starterTools": "tool ids health_hammer|attack_hammer",
+      "productionBuildings": "building ids (category production)",
+      "unlockableUnits": "unit ids",
+      "passives": "[{kind, value}] kind ∈ build_strike_interval_mult|timed_build_mult|tower_range_add|tower_attack_add|spawn_interval_mult|unit_hp_mult|unit_speed_mult|gather_yield_add"
+    },
+    "unit": {
+      "id": "stable id",
+      "hp": "hp",
+      "moveSpeed": "du/s",
+      "armor": "hp",
+      "attack": "hp/hit",
+      "range": "du edge to edge",
+      "attackInterval": "s",
+      "role": "normal|hostile|siege",
+      "radius": "du (collision/footprint; 2D units may overlap)",
+      "bonuses": "[{kind ∈ pack_attack|structure_attack_add, ...}]",
+      "sandboxOnly": "bool"
+    },
+    "building": {
+      "id": "stable id",
+      "category": "nexus|tower|production|wall",
+      "cost": "cost",
+      "construction": "{method ∈ hammer_strikes|strikes|timed|instant, strikes: count, seconds: s}",
+      "strikeBonuses": "{toolId: {stat ∈ maxHp|attack, amount}}",
+      "hp": "hp",
+      "armor": "hp",
+      "magicResist": "hp (unused: all damage is physical)",
+      "footprint": "{w, h} du",
+      "weapon": "{attack: hp, range: du from centre, interval: s} | null",
+      "produces": "unit id",
+      "spawnInterval": "s",
+      "upgrades": "upgrade ids",
+      "unlockAtSeconds": "s into match",
+      "repairable": "bool"
+    },
+    "upgrade": {
+      "id": "stable id",
+      "building": "building id that researches it",
+      "cost": "cost",
+      "seconds": "s (timed research)",
+      "scope": "building|player",
+      "effect": "{kind ∈ periodic_replace|unit_armor_set|unit_stat_add, unit, every | value | stat+amount, applyToExisting}"
+    },
+    "references": [
+      "champion.productionBuildings → buildings[].id with category production",
+      "champion.unlockableUnits → units[].id",
+      "building.produces → units[].id",
+      "building.upgrades → upgrades[].id whose upgrade.building is this building",
+      "upgrade.effect.unit → units[].id",
+      "unit.bonuses[pack_attack].allyUnit → units[].id",
+      "match.commonBuildings → buildings[].id",
+      "exactly one building with id \"nexus\""
+    ]
+  },
+  "rules": [
+    {
+      "id": "tick",
+      "rule": "Simulation runs at a fixed tick (match.tickRate, default 20/s). All times convert to whole ticks (round(seconds × tickRate)). Pause stops every timer."
+    },
+    {
+      "id": "damage",
+      "rule": "damage = max(match.armorDamageFloor, attack − armor) when attack > 0; zero-attack hits (construction, repair) deal no damage. Damage from all sources in a tick is queued and applied simultaneously."
+    },
+    {
+      "id": "nexus",
+      "rule": "One Nexus per side, placed instantly once at match start inside its own platform (inset by match.nexusPlacementMargin). Destroying it ends the match. Both destroyed on the same tick = draw."
+    },
+    {
+      "id": "timeout",
+      "rule": "At match.timeLimit: \"higher_nexus_hp\" → higher remaining Nexus HP wins, equal HP draws; \"draw\" → always a draw. The result records decidedBy."
+    },
+    {
+      "id": "gather",
+      "rule": "A champion strike on a resource node within match.interactRange of its edge yields yieldPerStrike (capped by what the node holds). Nodes respawn full after respawnSeconds (0 = never). Champions may only gather on their own platform (match.gatherOwnPlatformOnly)."
+    },
+    {
+      "id": "cost",
+      "rule": "Structure cost is charged exactly once, at placement. Invalid placement charges nothing."
+    },
+    {
+      "id": "placement",
+      "rule": "Footprint must lie inside the owner's platform, not overlap structures, resource nodes or units, and (for non-wall structures) must not create any sealed pocket of walkable ground — walls are breakable, buildings are not."
+    },
+    {
+      "id": "construction",
+      "rule": "hammer_strikes: one strike per match.strikeInterval (× build_strike_interval_mult) from within interactRange of the footprint, own structures only, requires a hammer; each strike +1 progress plus the hammer's strikeBonus (Health Hammer +1 max HP, Attack Hammer +1 attack). strikes: same without bonuses, any or no tool. timed: completes after seconds with no champion. instant: complete on placement. Progress lives on the structure, so it persists across champion movement and hammer switches."
+    },
+    {
+      "id": "incomplete",
+      "rule": "Incomplete structures never fire or spawn."
+    },
+    {
+      "id": "repair",
+      "rule": "A strike on an own complete, damaged, repairable structure pays match.repair.cost and restores amountPerStrike HP (capped at max HP). Nexus repair only if match.repair.nexusRepairable."
+    },
+    {
+      "id": "production",
+      "rule": "A complete production building spawns its unit every spawnInterval seconds (first spawn one full interval after completion). Units spawn at the free cell next to the building nearest the enemy and march immediately."
+    },
+    {
+      "id": "periodic_replace",
+      "rule": "Upgrade effect: on a building with the upgrade, spawn slot N (counted from the building's first spawn) is replaced by effect.unit when N % every == 0 → slots 5, 10, 15 for the Giant Rat."
+    },
+    {
+      "id": "unit_armor_set",
+      "rule": "Upgrade effect: units of effect.unit spawned after completion get armor = value; if applyToExisting, living units are changed when research completes."
+    },
+    {
+      "id": "pack_attack",
+      "rule": "Unit bonus: +amount attack per perAllies allied allyUnit units within radius du (centre to centre, self excluded), counted at each attack."
+    },
+    {
+      "id": "role_normal",
+      "rule": "Normal units march to the enemy Nexus along the shortest route, pass enemy troops, and ignore towers and production buildings. They attack only the Nexus — and an enemy wall when no open route to the Nexus exists (breach mode; walls cost match.wallBreachCellCost cells of path, so they breach the cheapest point)."
+    },
+    {
+      "id": "role_hostile",
+      "rule": "Hostile units attack the nearest enemy unit or champion within match.hostileAggroRadius (ties → lowest id), otherwise march like normal units."
+    },
+    {
+      "id": "role_siege",
+      "rule": "Siege units attack the nearest enemy tower or production building within match.siegeDetectRadius, then the nearest enemy wall, then march to the Nexus (ties → lowest id)."
+    },
+    {
+      "id": "walls",
+      "rule": "Walls block enemy movement. Friendly walls act as gates for their owner's troops and champion (provisional)."
+    },
+    {
+      "id": "tower_targeting",
+      "rule": "Towers keep their current target while valid; otherwise pick the nearest enemy troop in range (centre distance − radius ≤ range, ties → lowest id); champions only if no troop is in range and match.towersTargetChampions."
+    },
+    {
+      "id": "champions",
+      "rule": "Champions gather, build and repair. They deal zero combat damage. If killed (towers / hostile test units) they respawn at their Nexus after match.championRespawnSeconds."
+    },
+    {
+      "id": "symmetry",
+      "rule": "Every placement snap and tie-break is side-relative, so identical inputs on mirrored sides give mirrored results (verified by test)."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Tower cost debited once",
+      "setup": "120 stone; place Archer Tower; strike to completion; try two more towers.",
+      "expected": "Stone 70 after placement and after 30 strikes; second tower OK (20 left); third rejected insufficient_resources with no debit."
+    },
+    {
+      "id": "S02",
+      "name": "29 vs 30 strikes",
+      "setup": "Build tower; stop at 29 strikes with an enemy rat in range.",
+      "expected": "Not operational and fires 0 shots at 29; operational exactly at strike 30 and starts firing."
+    },
+    {
+      "id": "S03",
+      "name": "15/15 split",
+      "setup": "15 Health Hammer strikes then 15 Attack Hammer strikes.",
+      "expected": "max HP = base + 15, attack = base + 15."
+    },
+    {
+      "id": "S04",
+      "name": "Strike cadence",
+      "setup": "30 strikes at strikeInterval 1.0 s.",
+      "expected": "Exactly 1.0 s between strikes; strike 1 → strike 30 spans 29.0 s."
+    },
+    {
+      "id": "S05",
+      "name": "Progress persistence",
+      "setup": "10 Health strikes, walk away, switch to Attack Hammer, return and finish.",
+      "expected": "Progress 10 kept; final +10 HP / +20 attack."
+    },
+    {
+      "id": "S06",
+      "name": "Pause",
+      "setup": "Pause with a timed build, a marching unit, a spawn timer and a research timer active; tick 500×; then single-step.",
+      "expected": "No state change while paused; single-step advances exactly one tick."
+    },
+    {
+      "id": "S07",
+      "name": "Rat Hut cadence",
+      "setup": "Champion with no hammers places Rat Hut.",
+      "expected": "Completes after 15 s with no strikes; spawns at +10, +20, +30, +40 s after completion; rats march immediately."
+    },
+    {
+      "id": "S08",
+      "name": "Giant Rat slots",
+      "setup": "Upgraded Rat Hut runs 16 spawns.",
+      "expected": "Slots 5, 10, 15 are Giant Rats; all others regular rats."
+    },
+    {
+      "id": "S09",
+      "name": "Pack bonus",
+      "setup": "Giant Rat with 0–4 allied rats within 60 du, one rat at 80 du, one enemy rat adjacent.",
+      "expected": "Attack 5, 5, 6, 6, 7; far rat and enemy rat not counted."
+    },
+    {
+      "id": "S10",
+      "name": "Shield",
+      "setup": "Swordsman alive, Shield researched; then tower hits a shielded swordsman.",
+      "expected": "Armor 2 → 5 (existing too with applyToExisting:true; stays 2 with false); tower 10 attack deals 5."
+    },
+    {
+      "id": "S11",
+      "name": "Alternative path",
+      "setup": "Enemy wall line with a gap.",
+      "expected": "Route stays open; troops go around; 0 wall damage."
+    },
+    {
+      "id": "S12",
+      "name": "Blocked path",
+      "setup": "Enemy walls seal the bridge mouth.",
+      "expected": "Route status blocked_breach; troops breach the same wall on every rerun, then reach the Nexus."
+    },
+    {
+      "id": "S13",
+      "name": "Sealing with buildings",
+      "setup": "Two towers across the bridge mouth.",
+      "expected": "Second tower rejected would_seal_route."
+    },
+    {
+      "id": "S14",
+      "name": "Nexus elimination",
+      "setup": "30 rats at the enemy Nexus.",
+      "expected": "Match ends nexus_destroyed with the attacker as winner; no further ticks."
+    },
+    {
+      "id": "S15",
+      "name": "Timeout",
+      "setup": "20 s time limit with equal / unequal Nexus HP and with timeoutRule draw.",
+      "expected": "timeout_equal_nexus_hp_draw; timeout_higher_nexus_hp; timeout_draw_rule. Undamaged Nexuses raise a stall flag."
+    },
+    {
+      "id": "S16",
+      "name": "Roles",
+      "setup": "Opposing rats meet; rat passes an enemy hut; hostile test unit meets a rat; siege test unit near tower + wall.",
+      "expected": "Rats pass unharmed; hut untouched; hostile attacks the rat; siege hits tower, then wall, then Nexus."
+    },
+    {
+      "id": "S17",
+      "name": "Mirror symmetry",
+      "setup": "Mirror match with identical AI random streams.",
+      "expected": "Identical first-event timings, spawns and Nexus HP for both sides; draw."
+    },
+    {
+      "id": "S18",
+      "name": "Custom roster round trip",
+      "setup": "Add champion + building + unit from templates; export JSON; import; play.",
+      "expected": "Imports cleanly; custom unit spawns in a full match. Invalid imports (missing ref, negative HP, unknown passive, no schema, duplicate id, bad JSON) rejected, roster untouched."
+    }
+  ],
+  "templates": {
+    "champion": {
+      "id": "new_champion",
+      "name": "New Champion",
+      "moveSpeed": 18,
+      "hp": 200,
+      "armor": 0,
+      "radius": 8,
+      "starterTools": [
+        "health_hammer",
+        "attack_hammer"
+      ],
+      "productionBuildings": [],
+      "unlockableUnits": [],
+      "passives": [],
+      "custom": true,
+      "experimental": true,
+      "note": ""
+    },
+    "unit": {
+      "id": "new_unit",
+      "name": "New Unit",
+      "hp": 50,
+      "moveSpeed": 10,
+      "armor": 0,
+      "attack": 3,
+      "range": 10,
+      "attackInterval": 1,
+      "role": "normal",
+      "radius": 6,
+      "bonuses": [],
+      "custom": true,
+      "sandboxOnly": false,
+      "experimental": true
+    },
+    "building": {
+      "id": "new_building",
+      "name": "New Building",
+      "category": "production",
+      "cost": {
+        "stone": 0,
+        "straw": 30,
+        "wood": 0
+      },
+      "construction": {
+        "method": "timed",
+        "strikes": 0,
+        "seconds": 20
+      },
+      "strikeBonuses": {},
+      "hp": 150,
+      "armor": 0,
+      "magicResist": 0,
+      "footprint": {
+        "w": 40,
+        "h": 40
+      },
+      "weapon": null,
+      "produces": "rat",
+      "spawnInterval": 10,
+      "upgrades": [],
+      "unlockAtSeconds": 0,
+      "repairable": true,
+      "custom": true,
+      "experimental": true
+    },
+    "upgrade": {
+      "id": "new_upgrade",
+      "name": "New Upgrade",
+      "building": "rat_hut",
+      "cost": {
+        "stone": 20,
+        "straw": 0,
+        "wood": 0
+      },
+      "seconds": 20,
+      "scope": "player",
+      "effect": {
+        "kind": "unit_stat_add",
+        "unit": "rat",
+        "stat": "hp",
+        "amount": 10,
+        "applyToExisting": false
+      },
+      "custom": true
+    }
+  },
+  "notInGameplayData": "Colors, screen sizes, camera, zoom and input bindings are presentation-only (src/render.js, src/ui.js) and deliberately excluded.",
+  "aiObservations": {
+    "baseline": {
+      "configHash": "268f32d3",
+      "seeds": "1-12",
+      "strategy": "balanced vs balanced",
+      "aggregate": {
+        "rat_king (L) vs rat_king (R)": {
+          "kind": "mirror",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 0,
+          "draws": 12,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 140.72083333333333,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 161.79000000000002,
+          "avgFirstCrossingR": 153.90833333333333,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 12,
+            "L_never_damaged_enemy_nexus": 12,
+            "R_never_damaged_enemy_nexus": 12,
+            "no_nexus_milestone_in_last_300s": 12,
+            "L_never_crossed_bridge": 2
+          }
+        },
+        "lancelot (L) vs lancelot (R)": {
+          "kind": "mirror",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 0,
+          "draws": 12,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 206.23749999999998,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 209.66111111111113,
+          "avgFirstCrossingR": 209.8090909090909,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 12,
+            "L_never_damaged_enemy_nexus": 12,
+            "R_never_damaged_enemy_nexus": 12,
+            "no_nexus_milestone_in_last_300s": 12,
+            "L_never_crossed_bridge": 3,
+            "R_never_crossed_bridge": 1
+          }
+        },
+        "rat_king (L) vs lancelot (R)": {
+          "kind": "cross",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 0,
+          "draws": 12,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 141.59583333333333,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 190.25,
+          "avgFirstCrossingR": 209.8090909090909,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 12,
+            "L_never_damaged_enemy_nexus": 12,
+            "R_never_damaged_enemy_nexus": 12,
+            "no_nexus_milestone_in_last_300s": 12,
+            "R_never_crossed_bridge": 1
+          }
+        },
+        "lancelot (L) vs rat_king (R)": {
+          "kind": "cross (side-swapped)",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 0,
+          "draws": 12,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 141.35833333333332,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 209.66111111111113,
+          "avgFirstCrossingR": 153.90833333333333,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 12,
+            "L_never_damaged_enemy_nexus": 12,
+            "R_never_damaged_enemy_nexus": 12,
+            "no_nexus_milestone_in_last_300s": 12,
+            "L_never_crossed_bridge": 3
+          }
+        },
+        "x_forgewarden (L) vs rat_king (R)": {
+          "kind": "experimental",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 1,
+          "draws": 11,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 147.15833333333333,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": 146.2,
+          "avgFirstCrossingL": 298.27,
+          "avgFirstCrossingR": 154.79090909090908,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 11,
+            "L_never_damaged_enemy_nexus": 12,
+            "R_never_damaged_enemy_nexus": 11,
+            "no_nexus_milestone_in_last_300s": 12,
+            "L_never_crossed_bridge": 2,
+            "R_never_crossed_bridge": 1
+          }
+        },
+        "rat_king (L) vs x_forgewarden (R)": {
+          "kind": "experimental (side-swapped)",
+          "matches": 12,
+          "winsL": 1,
+          "winsR": 0,
+          "draws": 11,
+          "byNexusDestroyed": 0,
+          "byTimeout": 12,
+          "avgLength": 900,
+          "avgFirstContact": 147.0875,
+          "avgFirstNexusDamageL": 148.25,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 171.8272727272727,
+          "avgFirstCrossingR": 267.44545454545454,
+          "stalls": {
+            "both_nexuses_undamaged_until_timeout": 11,
+            "L_never_damaged_enemy_nexus": 11,
+            "R_never_damaged_enemy_nexus": 12,
+            "no_nexus_milestone_in_last_300s": 12,
+            "L_never_crossed_bridge": 1,
+            "R_never_crossed_bridge": 1
+          }
+        }
+      }
+    },
+    "test": {
+      "configHash": "225fd26b",
+      "seeds": "1-12",
+      "strategy": "balanced vs balanced",
+      "aggregate": {
+        "rat_king (L) vs rat_king (R)": {
+          "kind": "mirror",
+          "matches": 12,
+          "winsL": 3,
+          "winsR": 9,
+          "draws": 0,
+          "byNexusDestroyed": 7,
+          "byTimeout": 5,
+          "avgLength": 646.6666666666666,
+          "avgFirstContact": 140.72083333333333,
+          "avgFirstNexusDamageL": 282.6666666666667,
+          "avgFirstNexusDamageR": 275.4375,
+          "avgFirstCrossingL": 142.71666666666667,
+          "avgFirstCrossingR": 142.24166666666667,
+          "stalls": {
+            "no_nexus_milestone_in_last_300s": 5
+          }
+        },
+        "lancelot (L) vs lancelot (R)": {
+          "kind": "mirror",
+          "matches": 12,
+          "winsL": 7,
+          "winsR": 5,
+          "draws": 0,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 332.3,
+          "avgFirstContact": 180.70000000000002,
+          "avgFirstNexusDamageL": 245.82083333333333,
+          "avgFirstNexusDamageR": 245.53750000000005,
+          "avgFirstCrossingL": 182.92500000000004,
+          "avgFirstCrossingR": 182.58749999999998,
+          "stalls": {}
+        },
+        "rat_king (L) vs lancelot (R)": {
+          "kind": "cross",
+          "matches": 12,
+          "winsL": 5,
+          "winsR": 7,
+          "draws": 0,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 348.4416666666666,
+          "avgFirstContact": 141.97916666666669,
+          "avgFirstNexusDamageL": 276.3541666666667,
+          "avgFirstNexusDamageR": 246.7416666666667,
+          "avgFirstCrossingL": 142.71666666666667,
+          "avgFirstCrossingR": 182.58749999999998,
+          "stalls": {}
+        },
+        "lancelot (L) vs rat_king (R)": {
+          "kind": "cross (side-swapped)",
+          "matches": 12,
+          "winsL": 7,
+          "winsR": 5,
+          "draws": 0,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 347.46666666666664,
+          "avgFirstContact": 141.75000000000003,
+          "avgFirstNexusDamageL": 246.42916666666667,
+          "avgFirstNexusDamageR": 275.12083333333334,
+          "avgFirstCrossingL": 182.92083333333335,
+          "avgFirstCrossingR": 142.24166666666667,
+          "stalls": {}
+        },
+        "x_forgewarden (L) vs rat_king (R)": {
+          "kind": "experimental",
+          "matches": 12,
+          "winsL": 0,
+          "winsR": 12,
+          "draws": 0,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 399.65416666666664,
+          "avgFirstContact": 147.15833333333333,
+          "avgFirstNexusDamageL": null,
+          "avgFirstNexusDamageR": 252.7708333333334,
+          "avgFirstCrossingL": 268.3,
+          "avgFirstCrossingR": 142.24166666666667,
+          "stalls": {
+            "L_never_damaged_enemy_nexus": 12
+          }
+        },
+        "rat_king (L) vs x_forgewarden (R)": {
+          "kind": "experimental (side-swapped)",
+          "matches": 12,
+          "winsL": 12,
+          "winsR": 0,
+          "draws": 0,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 401.08333333333326,
+          "avgFirstContact": 147.0875,
+          "avgFirstNexusDamageL": 253.77916666666667,
+          "avgFirstNexusDamageR": null,
+          "avgFirstCrossingL": 142.71666666666667,
+          "avgFirstCrossingR": 267.6166666666667,
+          "stalls": {
+            "R_never_damaged_enemy_nexus": 12
+          }
+        }
+      }
+    }
+  }
+}

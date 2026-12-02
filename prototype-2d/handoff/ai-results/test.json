@@ -1,0 +1,2621 @@
+{
+  "kind": "forge_fire_ai_batch",
+  "preset": "test",
+  "configHash": "225fd26b",
+  "seeds": "1-12",
+  "strategy": "balanced vs balanced",
+  "ranAt": "2026-12-02T05:03:22.238Z",
+  "runtimeSeconds": 14.967,
+  "aggregate": {
+    "rat_king (L) vs rat_king (R)": {
+      "kind": "mirror",
+      "matches": 12,
+      "winsL": 3,
+      "winsR": 9,
+      "draws": 0,
+      "byNexusDestroyed": 7,
+      "byTimeout": 5,
+      "avgLength": 646.6666666666666,
+      "avgFirstContact": 140.72083333333333,
+      "avgFirstNexusDamageL": 282.6666666666667,
+      "avgFirstNexusDamageR": 275.4375,
+      "avgFirstCrossingL": 142.71666666666667,
+      "avgFirstCrossingR": 142.24166666666667,
+      "stalls": {
+        "no_nexus_milestone_in_last_300s": 5
+      }
+    },
+    "lancelot (L) vs lancelot (R)": {
+      "kind": "mirror",
+      "matches": 12,
+      "winsL": 7,
+      "winsR": 5,
+      "draws": 0,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 332.3,
+      "avgFirstContact": 180.70000000000002,
+      "avgFirstNexusDamageL": 245.82083333333333,
+      "avgFirstNexusDamageR": 245.53750000000005,
+      "avgFirstCrossingL": 182.92500000000004,
+      "avgFirstCrossingR": 182.58749999999998,
+      "stalls": {}
+    },
+    "rat_king (L) vs lancelot (R)": {
+      "kind": "cross",
+      "matches": 12,
+      "winsL": 5,
+      "winsR": 7,
+      "draws": 0,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 348.4416666666666,
+      "avgFirstContact": 141.97916666666669,
+      "avgFirstNexusDamageL": 276.3541666666667,
+      "avgFirstNexusDamageR": 246.7416666666667,
+      "avgFirstCrossingL": 142.71666666666667,
+      "avgFirstCrossingR": 182.58749999999998,
+      "stalls": {}
+    },
+    "lancelot (L) vs rat_king (R)": {
+      "kind": "cross (side-swapped)",
+      "matches": 12,
+      "winsL": 7,
+      "winsR": 5,
+      "draws": 0,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 347.46666666666664,
+      "avgFirstContact": 141.75000000000003,
+      "avgFirstNexusDamageL": 246.42916666666667,
+      "avgFirstNexusDamageR": 275.12083333333334,
+      "avgFirstCrossingL": 182.92083333333335,
+      "avgFirstCrossingR": 142.24166666666667,
+      "stalls": {}
+    },
+    "x_forgewarden (L) vs rat_king (R)": {
+      "kind": "experimental",
+      "matches": 12,
+      "winsL": 0,
+      "winsR": 12,
+      "draws": 0,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 399.65416666666664,
+      "avgFirstContact": 147.15833333333333,
+      "avgFirstNexusDamageL": null,
+      "avgFirstNexusDamageR": 252.7708333333334,
+      "avgFirstCrossingL": 268.3,
+      "avgFirstCrossingR": 142.24166666666667,
+      "stalls": {
+        "L_never_damaged_enemy_nexus": 12
+      }
+    },
+    "rat_king (L) vs x_forgewarden (R)": {
+      "kind": "experimental (side-swapped)",
+      "matches": 12,
+      "winsL": 12,
+      "winsR": 0,
+      "draws": 0,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 401.08333333333326,
+      "avgFirstContact": 147.0875,
+      "avgFirstNexusDamageL": 253.77916666666667,
+      "avgFirstNexusDamageR": null,
+      "avgFirstCrossingL": 142.71666666666667,
+      "avgFirstCrossingR": 267.6166666666667,
+      "stalls": {
+        "R_never_damaged_enemy_nexus": 12
+      }
+    }
+  },
+  "matches": [
+    {
+      "matchId": "test-s1-rat_king-vs-rat_king",
+      "seed": 1,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 465.75,
+        "nexusHp": {
+          "L": 0,
+          "R": 266
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 145,
+      "firstsL": {
+        "tower": 108.35,
+        "production": 48.2,
+        "spawn": 58.2,
+        "bridgeCrossing": 146.6,
+        "nexusDamage": 277.05,
+        "contact": 145
+      },
+      "firstsR": {
+        "tower": 107.6,
+        "production": 47.45,
+        "spawn": 57.45,
+        "bridgeCrossing": 145.85,
+        "nexusDamage": 275.75,
+        "contact": 145.75
+      }
+    },
+    {
+      "matchId": "test-s1-lancelot-vs-lancelot",
+      "seed": 1,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 337.7,
+        "nexusHp": {
+          "L": 97,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 185.1,
+      "firstsL": {
+        "tower": 122.15,
+        "production": 55.9,
+        "spawn": 62.9,
+        "bridgeCrossing": 187.15,
+        "nexusDamage": 251.2,
+        "contact": 185.1
+      },
+      "firstsR": {
+        "tower": 121.4,
+        "production": 55.15,
+        "spawn": 62.15,
+        "bridgeCrossing": 186.4,
+        "nexusDamage": 250.45,
+        "contact": 185.85
+      }
+    },
+    {
+      "matchId": "test-s1-rat_king-vs-lancelot",
+      "seed": 1,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 349.2,
+        "nexusHp": {
+          "L": 0,
+          "R": 208
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 145.75,
+      "firstsL": {
+        "tower": 108.35,
+        "production": 48.2,
+        "spawn": 58.2,
+        "bridgeCrossing": 146.6,
+        "nexusDamage": 277.05,
+        "contact": 185.1
+      },
+      "firstsR": {
+        "tower": 121.4,
+        "production": 55.15,
+        "spawn": 62.15,
+        "bridgeCrossing": 186.4,
+        "nexusDamage": 250.45,
+        "contact": 145.75
+      }
+    },
+    {
+      "matchId": "test-s1-lancelot-vs-rat_king",
+      "seed": 1,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 351.35,
+        "nexusHp": {
+          "L": 334,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 145,
+      "firstsL": {
+        "tower": 122.15,
+        "production": 55.9,
+        "spawn": 62.9,
+        "bridgeCrossing": 187.15,
+        "nexusDamage": 251.2,
+        "contact": 145
+      },
+      "firstsR": {
+        "tower": 107.6,
+        "production": 47.45,
+        "spawn": 57.45,
+        "bridgeCrossing": 145.85,
+        "nexusDamage": 275.75,
+        "contact": 185.85
+      }
+    },
+    {
+      "matchId": "test-s1-x_forgewarden-vs-rat_king",
+      "seed": 1,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 421.75,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 149.75,
+      "firstsL": {
+        "tower": 149.75,
+        "production": 63.45,
+        "spawn": 88.45,
+        "bridgeCrossing": 262.45,
+        "nexusDamage": null,
+        "contact": 149.75
+      },
+      "firstsR": {
+        "tower": 107.6,
+        "production": 47.45,
+        "spawn": 57.45,
+        "bridgeCrossing": 145.85,
+        "nexusDamage": 275.75,
+        "contact": 259.75
+      }
+    },
+    {
+      "matchId": "test-s1-rat_king-vs-x_forgewarden",
+      "seed": 1,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 442.05,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 148.75,
+      "firstsL": {
+        "tower": 108.35,
+        "production": 48.2,
+        "spawn": 58.2,
+        "bridgeCrossing": 146.6,
+        "nexusDamage": 277.05,
+        "contact": 259.35
+      },
+      "firstsR": {
+        "tower": 148.75,
+        "production": 63.05,
+        "spawn": 88.05,
+        "bridgeCrossing": 262.05,
+        "nexusDamage": null,
+        "contact": 148.75
+      }
+    },
+    {
+      "matchId": "test-s2-rat_king-vs-rat_king",
+      "seed": 2,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "timeout_higher_nexus_hp",
+        "elapsed": 900,
+        "nexusHp": {
+          "L": 284,
+          "R": 229
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "no_nexus_milestone_in_last_300s"
+        ]
+      },
+      "firstContact": 137.4,
+      "firstsL": {
+        "tower": 109.5,
+        "production": 41.25,
+        "spawn": 51.25,
+        "bridgeCrossing": 140.05,
+        "nexusDamage": 285.8,
+        "contact": 139.5
+      },
+      "firstsR": {
+        "tower": 109.5,
+        "production": 41.35,
+        "spawn": 51.35,
+        "bridgeCrossing": 140.15,
+        "nexusDamage": 281.75,
+        "contact": 137.4
+      }
+    },
+    {
+      "matchId": "test-s2-lancelot-vs-lancelot",
+      "seed": 2,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 334.05,
+        "nexusHp": {
+          "L": 0,
+          "R": 229
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 176.4,
+      "firstsL": {
+        "tower": 123.15,
+        "production": 47.45,
+        "spawn": 54.45,
+        "bridgeCrossing": 179.9,
+        "nexusDamage": 257.95,
+        "contact": 181.5
+      },
+      "firstsR": {
+        "tower": 122.45,
+        "production": 47.55,
+        "spawn": 54.55,
+        "bridgeCrossing": 180,
+        "nexusDamage": 244.05,
+        "contact": 176.4
+      }
+    },
+    {
+      "matchId": "test-s2-rat_king-vs-lancelot",
+      "seed": 2,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 358.2,
+        "nexusHp": {
+          "L": 76,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 137.1,
+      "firstsL": {
+        "tower": 109.5,
+        "production": 41.25,
+        "spawn": 51.25,
+        "bridgeCrossing": 140.05,
+        "nexusDamage": 286.2,
+        "contact": 178.65
+      },
+      "firstsR": {
+        "tower": 122.45,
+        "production": 47.55,
+        "spawn": 54.55,
+        "bridgeCrossing": 180,
+        "nexusDamage": 258.05,
+        "contact": 137.1
+      }
+    },
+    {
+      "matchId": "test-s2-lancelot-vs-rat_king",
+      "seed": 2,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 351.25,
+        "nexusHp": {
+          "L": 0,
+          "R": 292
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 141.5,
+      "firstsL": {
+        "tower": 123.15,
+        "production": 47.45,
+        "spawn": 54.45,
+        "bridgeCrossing": 179.9,
+        "nexusDamage": 257.95,
+        "contact": 141.5
+      },
+      "firstsR": {
+        "tower": 109.5,
+        "production": 41.35,
+        "spawn": 51.35,
+        "bridgeCrossing": 140.15,
+        "nexusDamage": 281.75,
+        "contact": 175.7
+      }
+    },
+    {
+      "matchId": "test-s2-x_forgewarden-vs-rat_king",
+      "seed": 2,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 415.9,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 153.65,
+      "firstsL": {
+        "tower": 153.65,
+        "production": 70.9,
+        "spawn": 95.9,
+        "bridgeCrossing": 271.55,
+        "nexusDamage": null,
+        "contact": 153.65
+      },
+      "firstsR": {
+        "tower": 109.5,
+        "production": 41.35,
+        "spawn": 51.35,
+        "bridgeCrossing": 140.15,
+        "nexusDamage": 155.9,
+        "contact": 155.9
+      }
+    },
+    {
+      "matchId": "test-s2-rat_king-vs-x_forgewarden",
+      "seed": 2,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 421.8,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 151.85,
+      "firstsL": {
+        "tower": 109.5,
+        "production": 41.25,
+        "spawn": 51.25,
+        "bridgeCrossing": 140.05,
+        "nexusDamage": 155.8,
+        "contact": 155.8
+      },
+      "firstsR": {
+        "tower": 151.85,
+        "production": 70.95,
+        "spawn": 95.95,
+        "bridgeCrossing": 271.6,
+        "nexusDamage": null,
+        "contact": 151.85
+      }
+    },
+    {
+      "matchId": "test-s3-rat_king-vs-rat_king",
+      "seed": 3,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "timeout_higher_nexus_hp",
+        "elapsed": 900,
+        "nexusHp": {
+          "L": 683,
+          "R": 759
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "no_nexus_milestone_in_last_300s"
+        ]
+      },
+      "firstContact": 142.85,
+      "firstsL": {
+        "tower": 110.35,
+        "production": 45.5,
+        "spawn": 55.5,
+        "bridgeCrossing": 143.5,
+        "nexusDamage": 279.25,
+        "contact": 143.8
+      },
+      "firstsR": {
+        "tower": 110.6,
+        "production": 45.65,
+        "spawn": 55.65,
+        "bridgeCrossing": 144.45,
+        "nexusDamage": 280.2,
+        "contact": 142.85
+      }
+    },
+    {
+      "matchId": "test-s3-lancelot-vs-lancelot",
+      "seed": 3,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 334.15,
+        "nexusHp": {
+          "L": 103,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 183.55,
+      "firstsL": {
+        "tower": 124.9,
+        "production": 52.75,
+        "spawn": 59.75,
+        "bridgeCrossing": 184.6,
+        "nexusDamage": 248.65,
+        "contact": 184
+      },
+      "firstsR": {
+        "tower": 125.15,
+        "production": 52.9,
+        "spawn": 59.9,
+        "bridgeCrossing": 185.35,
+        "nexusDamage": 249.4,
+        "contact": 183.55
+      }
+    },
+    {
+      "matchId": "test-s3-rat_king-vs-lancelot",
+      "seed": 3,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 357.65,
+        "nexusHp": {
+          "L": 112,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 142.85,
+      "firstsL": {
+        "tower": 110.35,
+        "production": 45.5,
+        "spawn": 55.5,
+        "bridgeCrossing": 143.5,
+        "nexusDamage": 279.25,
+        "contact": 184
+      },
+      "firstsR": {
+        "tower": 125.15,
+        "production": 52.9,
+        "spawn": 59.9,
+        "bridgeCrossing": 185.35,
+        "nexusDamage": 249.4,
+        "contact": 142.85
+      }
+    },
+    {
+      "matchId": "test-s3-lancelot-vs-rat_king",
+      "seed": 3,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 357.65,
+        "nexusHp": {
+          "L": 14,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 143.8,
+      "firstsL": {
+        "tower": 124.9,
+        "production": 52.75,
+        "spawn": 59.75,
+        "bridgeCrossing": 184.6,
+        "nexusDamage": 248.65,
+        "contact": 143.8
+      },
+      "firstsR": {
+        "tower": 110.6,
+        "production": 45.65,
+        "spawn": 55.65,
+        "bridgeCrossing": 144.45,
+        "nexusDamage": 280.2,
+        "contact": 183.55
+      }
+    },
+    {
+      "matchId": "test-s3-x_forgewarden-vs-rat_king",
+      "seed": 3,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 469.55,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 140.75,
+      "firstsL": {
+        "tower": 136.8,
+        "production": 66.4,
+        "spawn": 91.4,
+        "bridgeCrossing": 266.2,
+        "nexusDamage": null,
+        "contact": 140.75
+      },
+      "firstsR": {
+        "tower": 110.6,
+        "production": 45.65,
+        "spawn": 55.65,
+        "bridgeCrossing": 144.45,
+        "nexusDamage": 280.2,
+        "contact": 263.9
+      }
+    },
+    {
+      "matchId": "test-s3-rat_king-vs-x_forgewarden",
+      "seed": 3,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 468.25,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 139.8,
+      "firstsL": {
+        "tower": 110.35,
+        "production": 45.5,
+        "spawn": 55.5,
+        "bridgeCrossing": 143.5,
+        "nexusDamage": 279.25,
+        "contact": 264.2
+      },
+      "firstsR": {
+        "tower": 133.2,
+        "production": 66.25,
+        "spawn": 91.25,
+        "bridgeCrossing": 266.9,
+        "nexusDamage": null,
+        "contact": 139.8
+      }
+    },
+    {
+      "matchId": "test-s4-rat_king-vs-rat_king",
+      "seed": 4,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "timeout_higher_nexus_hp",
+        "elapsed": 900,
+        "nexusHp": {
+          "L": 354,
+          "R": 578
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "no_nexus_milestone_in_last_300s"
+        ]
+      },
+      "firstContact": 151.15,
+      "firstsL": {
+        "tower": 115.55,
+        "production": 54.6,
+        "spawn": 64.6,
+        "bridgeCrossing": 152.6,
+        "nexusDamage": 292.65,
+        "contact": 151.15
+      },
+      "firstsR": {
+        "tower": 114.75,
+        "production": 53.8,
+        "spawn": 63.8,
+        "bridgeCrossing": 151.8,
+        "nexusDamage": 292.2,
+        "contact": 151.95
+      }
+    },
+    {
+      "matchId": "test-s4-lancelot-vs-lancelot",
+      "seed": 4,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 349.05,
+        "nexusHp": {
+          "L": 0,
+          "R": 16
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 193.95,
+      "firstsL": {
+        "tower": 130.9,
+        "production": 63.95,
+        "spawn": 70.95,
+        "bridgeCrossing": 195.8,
+        "nexusDamage": 259.85,
+        "contact": 193.95
+      },
+      "firstsR": {
+        "tower": 130.1,
+        "production": 63.15,
+        "spawn": 70.15,
+        "bridgeCrossing": 195,
+        "nexusDamage": 259.05,
+        "contact": 194.75
+      }
+    },
+    {
+      "matchId": "test-s4-rat_king-vs-lancelot",
+      "seed": 4,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 369.55,
+        "nexusHp": {
+          "L": 0,
+          "R": 1
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 151.95,
+      "firstsL": {
+        "tower": 115.55,
+        "production": 54.6,
+        "spawn": 64.6,
+        "bridgeCrossing": 152.6,
+        "nexusDamage": 292.65,
+        "contact": 193.95
+      },
+      "firstsR": {
+        "tower": 130.1,
+        "production": 63.15,
+        "spawn": 70.15,
+        "bridgeCrossing": 195,
+        "nexusDamage": 259.05,
+        "contact": 151.95
+      }
+    },
+    {
+      "matchId": "test-s4-lancelot-vs-rat_king",
+      "seed": 4,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 369.2,
+        "nexusHp": {
+          "L": 0,
+          "R": 16
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 151.15,
+      "firstsL": {
+        "tower": 130.9,
+        "production": 63.95,
+        "spawn": 70.95,
+        "bridgeCrossing": 195.8,
+        "nexusDamage": 259.85,
+        "contact": 151.15
+      },
+      "firstsR": {
+        "tower": 114.75,
+        "production": 53.8,
+        "spawn": 63.8,
+        "bridgeCrossing": 151.8,
+        "nexusDamage": 292.2,
+        "contact": 194.75
+      }
+    },
+    {
+      "matchId": "test-s4-x_forgewarden-vs-rat_king",
+      "seed": 4,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 494.1,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 151.75,
+      "firstsL": {
+        "tower": 151.75,
+        "production": 65.75,
+        "spawn": 90.75,
+        "bridgeCrossing": 265.55,
+        "nexusDamage": null,
+        "contact": 151.75
+      },
+      "firstsR": {
+        "tower": 114.75,
+        "production": 53.8,
+        "spawn": 63.8,
+        "bridgeCrossing": 151.8,
+        "nexusDamage": 356.95,
+        "contact": 263.25
+      }
+    },
+    {
+      "matchId": "test-s4-rat_king-vs-x_forgewarden",
+      "seed": 4,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 496.35,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 150.95,
+      "firstsL": {
+        "tower": 115.55,
+        "production": 54.6,
+        "spawn": 64.6,
+        "bridgeCrossing": 152.6,
+        "nexusDamage": 362.65,
+        "contact": 262.75
+      },
+      "firstsR": {
+        "tower": 150.95,
+        "production": 65.25,
+        "spawn": 90.25,
+        "bridgeCrossing": 265.05,
+        "nexusDamage": null,
+        "contact": 150.95
+      }
+    },
+    {
+      "matchId": "test-s5-rat_king-vs-rat_king",
+      "seed": 5,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 805,
+        "nexusHp": {
+          "L": 0,
+          "R": 69
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 139,
+      "firstsL": {
+        "tower": 101.45,
+        "production": 41.65,
+        "spawn": 51.65,
+        "bridgeCrossing": 139.65,
+        "nexusDamage": 275.4,
+        "contact": 139.65
+      },
+      "firstsR": {
+        "tower": 102.4,
+        "production": 42.3,
+        "spawn": 52.3,
+        "bridgeCrossing": 140.3,
+        "nexusDamage": 276.05,
+        "contact": 139
+      }
+    },
+    {
+      "matchId": "test-s5-lancelot-vs-lancelot",
+      "seed": 5,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 331.3,
+        "nexusHp": {
+          "L": 19,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 178.95,
+      "firstsL": {
+        "tower": 113.95,
+        "production": 48.15,
+        "spawn": 55.15,
+        "bridgeCrossing": 180,
+        "nexusDamage": 244.05,
+        "contact": 179.6
+      },
+      "firstsR": {
+        "tower": 114.9,
+        "production": 48.8,
+        "spawn": 55.8,
+        "bridgeCrossing": 180.65,
+        "nexusDamage": 244.7,
+        "contact": 178.95
+      }
+    },
+    {
+      "matchId": "test-s5-rat_king-vs-lancelot",
+      "seed": 5,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 346.8,
+        "nexusHp": {
+          "L": 79,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 139,
+      "firstsL": {
+        "tower": 101.45,
+        "production": 41.65,
+        "spawn": 51.65,
+        "bridgeCrossing": 139.65,
+        "nexusDamage": 275.4,
+        "contact": 179.6
+      },
+      "firstsR": {
+        "tower": 114.9,
+        "production": 48.8,
+        "spawn": 55.8,
+        "bridgeCrossing": 180.65,
+        "nexusDamage": 244.7,
+        "contact": 139
+      }
+    },
+    {
+      "matchId": "test-s5-lancelot-vs-rat_king",
+      "seed": 5,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 350.3,
+        "nexusHp": {
+          "L": 196,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 139.65,
+      "firstsL": {
+        "tower": 113.95,
+        "production": 48.15,
+        "spawn": 55.15,
+        "bridgeCrossing": 180,
+        "nexusDamage": 244.05,
+        "contact": 139.65
+      },
+      "firstsR": {
+        "tower": 102.4,
+        "production": 42.3,
+        "spawn": 52.3,
+        "bridgeCrossing": 140.3,
+        "nexusDamage": 276.05,
+        "contact": 178.95
+      }
+    },
+    {
+      "matchId": "test-s5-x_forgewarden-vs-rat_king",
+      "seed": 5,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 364.35,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 142.35,
+      "firstsL": {
+        "tower": 142.35,
+        "production": 72.25,
+        "spawn": 97.25,
+        "bridgeCrossing": 272.05,
+        "nexusDamage": null,
+        "contact": 142.35
+      },
+      "firstsR": {
+        "tower": 102.4,
+        "production": 42.3,
+        "spawn": 52.3,
+        "bridgeCrossing": 140.3,
+        "nexusDamage": 276.35,
+        "contact": 269.75
+      }
+    },
+    {
+      "matchId": "test-s5-rat_king-vs-x_forgewarden",
+      "seed": 5,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 366.45,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 143,
+      "firstsL": {
+        "tower": 101.45,
+        "production": 41.65,
+        "spawn": 51.65,
+        "bridgeCrossing": 139.65,
+        "nexusDamage": 275.7,
+        "contact": 270.1
+      },
+      "firstsR": {
+        "tower": 143,
+        "production": 72.6,
+        "spawn": 97.6,
+        "bridgeCrossing": 272.4,
+        "nexusDamage": null,
+        "contact": 143
+      }
+    },
+    {
+      "matchId": "test-s6-rat_king-vs-rat_king",
+      "seed": 6,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 390.2,
+        "nexusHp": {
+          "L": 0,
+          "R": 130
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 127.8,
+      "firstsL": {
+        "tower": 97.25,
+        "production": 34.1,
+        "spawn": 44.1,
+        "bridgeCrossing": 132.5,
+        "nexusDamage": 255.75,
+        "contact": 127.8
+      },
+      "firstsR": {
+        "tower": 97.2,
+        "production": 33.3,
+        "spawn": 43.3,
+        "bridgeCrossing": 130.45,
+        "nexusDamage": 256.2,
+        "contact": 133.65
+      }
+    },
+    {
+      "matchId": "test-s6-lancelot-vs-lancelot",
+      "seed": 6,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 314.05,
+        "nexusHp": {
+          "L": 49,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 167.05,
+      "firstsL": {
+        "tower": 108.75,
+        "production": 38.25,
+        "spawn": 45.25,
+        "bridgeCrossing": 169.5,
+        "nexusDamage": 226.55,
+        "contact": 167.05
+      },
+      "firstsR": {
+        "tower": 107.6,
+        "production": 37.65,
+        "spawn": 44.65,
+        "bridgeCrossing": 168.4,
+        "nexusDamage": 232.45,
+        "contact": 171.75
+      }
+    },
+    {
+      "matchId": "test-s6-rat_king-vs-lancelot",
+      "seed": 6,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 330.25,
+        "nexusHp": {
+          "L": 85,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 134.15,
+      "firstsL": {
+        "tower": 97.25,
+        "production": 34.1,
+        "spawn": 44.1,
+        "bridgeCrossing": 132.5,
+        "nexusDamage": 256.05,
+        "contact": 164.2
+      },
+      "firstsR": {
+        "tower": 107.6,
+        "production": 37.65,
+        "spawn": 44.65,
+        "bridgeCrossing": 168.4,
+        "nexusDamage": 232.45,
+        "contact": 134.15
+      }
+    },
+    {
+      "matchId": "test-s6-lancelot-vs-rat_king",
+      "seed": 6,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 331.25,
+        "nexusHp": {
+          "L": 111,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 129.8,
+      "firstsL": {
+        "tower": 108.75,
+        "production": 38.25,
+        "spawn": 45.25,
+        "bridgeCrossing": 169.5,
+        "nexusDamage": 226.55,
+        "contact": 129.8
+      },
+      "firstsR": {
+        "tower": 97.2,
+        "production": 33.3,
+        "spawn": 43.3,
+        "bridgeCrossing": 130.45,
+        "nexusDamage": 252.65,
+        "contact": 171.05
+      }
+    },
+    {
+      "matchId": "test-s6-x_forgewarden-vs-rat_king",
+      "seed": 6,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 300.2,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 146.2,
+      "firstsL": {
+        "tower": 148.5,
+        "production": 72.1,
+        "spawn": 97.1,
+        "bridgeCrossing": 271.1,
+        "nexusDamage": null,
+        "contact": 148.5
+      },
+      "firstsR": {
+        "tower": 97.2,
+        "production": 33.3,
+        "spawn": 43.3,
+        "bridgeCrossing": 130.45,
+        "nexusDamage": 146.2,
+        "contact": 146.2
+      }
+    },
+    {
+      "matchId": "test-s6-rat_king-vs-x_forgewarden",
+      "seed": 6,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 309.25,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 148.25,
+      "firstsL": {
+        "tower": 97.25,
+        "production": 34.1,
+        "spawn": 44.1,
+        "bridgeCrossing": 132.5,
+        "nexusDamage": 148.25,
+        "contact": 148.25
+      },
+      "firstsR": {
+        "tower": 150,
+        "production": 71.25,
+        "spawn": 96.25,
+        "bridgeCrossing": 269.5,
+        "nexusDamage": null,
+        "contact": 150
+      }
+    },
+    {
+      "matchId": "test-s7-rat_king-vs-rat_king",
+      "seed": 7,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "timeout_higher_nexus_hp",
+        "elapsed": 900,
+        "nexusHp": {
+          "L": 900,
+          "R": 990
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "no_nexus_milestone_in_last_300s"
+        ]
+      },
+      "firstContact": 142.8,
+      "firstsL": {
+        "tower": 107.7,
+        "production": 46.95,
+        "spawn": 56.95,
+        "bridgeCrossing": 145.75,
+        "nexusDamage": 351.3,
+        "contact": 143.7
+      },
+      "firstsR": {
+        "tower": 107.95,
+        "production": 46.35,
+        "spawn": 56.35,
+        "bridgeCrossing": 144.35,
+        "nexusDamage": 280.1,
+        "contact": 142.8
+      }
+    },
+    {
+      "matchId": "test-s7-lancelot-vs-lancelot",
+      "seed": 7,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 337.5,
+        "nexusHp": {
+          "L": 0,
+          "R": 25
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 183.4,
+      "firstsL": {
+        "tower": 121.4,
+        "production": 54.45,
+        "spawn": 61.45,
+        "bridgeCrossing": 186.9,
+        "nexusDamage": 250.95,
+        "contact": 185.1
+      },
+      "firstsR": {
+        "tower": 121.8,
+        "production": 53.85,
+        "spawn": 60.85,
+        "bridgeCrossing": 186.15,
+        "nexusDamage": 249.75,
+        "contact": 183.4
+      }
+    },
+    {
+      "matchId": "test-s7-rat_king-vs-lancelot",
+      "seed": 7,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 367,
+        "nexusHp": {
+          "L": 0,
+          "R": 2
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 142.8,
+      "firstsL": {
+        "tower": 107.7,
+        "production": 46.95,
+        "spawn": 56.95,
+        "bridgeCrossing": 145.75,
+        "nexusDamage": 281.9,
+        "contact": 185.1
+      },
+      "firstsR": {
+        "tower": 121.8,
+        "production": 53.85,
+        "spawn": 60.85,
+        "bridgeCrossing": 186.15,
+        "nexusDamage": 249.75,
+        "contact": 142.8
+      }
+    },
+    {
+      "matchId": "test-s7-lancelot-vs-rat_king",
+      "seed": 7,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 358.7,
+        "nexusHp": {
+          "L": 190,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 143.7,
+      "firstsL": {
+        "tower": 121.4,
+        "production": 54.45,
+        "spawn": 61.45,
+        "bridgeCrossing": 186.9,
+        "nexusDamage": 250.95,
+        "contact": 143.7
+      },
+      "firstsR": {
+        "tower": 107.95,
+        "production": 46.35,
+        "spawn": 56.35,
+        "bridgeCrossing": 144.35,
+        "nexusDamage": 280.1,
+        "contact": 183.4
+      }
+    },
+    {
+      "matchId": "test-s7-x_forgewarden-vs-rat_king",
+      "seed": 7,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 436.1,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 148.35,
+      "firstsL": {
+        "tower": 148.35,
+        "production": 70.1,
+        "spawn": 95.1,
+        "bridgeCrossing": 270.75,
+        "nexusDamage": null,
+        "contact": 148.35
+      },
+      "firstsR": {
+        "tower": 107.95,
+        "production": 46.35,
+        "spawn": 56.35,
+        "bridgeCrossing": 144.35,
+        "nexusDamage": 280.1,
+        "contact": 265
+      }
+    },
+    {
+      "matchId": "test-s7-rat_king-vs-x_forgewarden",
+      "seed": 7,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 420.7,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 149.9,
+      "firstsL": {
+        "tower": 107.7,
+        "production": 46.95,
+        "spawn": 56.95,
+        "bridgeCrossing": 145.75,
+        "nexusDamage": 281.9,
+        "contact": 268.2
+      },
+      "firstsR": {
+        "tower": 149.9,
+        "production": 69.85,
+        "spawn": 94.85,
+        "bridgeCrossing": 270.5,
+        "nexusDamage": null,
+        "contact": 149.9
+      }
+    },
+    {
+      "matchId": "test-s8-rat_king-vs-rat_king",
+      "seed": 8,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 432.25,
+        "nexusHp": {
+          "L": 18,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 139.15,
+      "firstsL": {
+        "tower": 103.3,
+        "production": 43.25,
+        "spawn": 53.25,
+        "bridgeCrossing": 139.8,
+        "nexusDamage": 269.55,
+        "contact": 140.55
+      },
+      "firstsR": {
+        "tower": 103.7,
+        "production": 43.55,
+        "spawn": 53.55,
+        "bridgeCrossing": 141.55,
+        "nexusDamage": 269.7,
+        "contact": 139.15
+      }
+    },
+    {
+      "matchId": "test-s8-lancelot-vs-lancelot",
+      "seed": 8,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 329.15,
+        "nexusHp": {
+          "L": 76,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 178.05,
+      "firstsL": {
+        "tower": 115.25,
+        "production": 49.65,
+        "spawn": 56.65,
+        "bridgeCrossing": 179.1,
+        "nexusDamage": 243.15,
+        "contact": 180.8
+      },
+      "firstsR": {
+        "tower": 116.15,
+        "production": 50,
+        "spawn": 57,
+        "bridgeCrossing": 181.85,
+        "nexusDamage": 245.9,
+        "contact": 178.05
+      }
+    },
+    {
+      "matchId": "test-s8-rat_king-vs-lancelot",
+      "seed": 8,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 334.55,
+        "nexusHp": {
+          "L": 361,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 139.15,
+      "firstsL": {
+        "tower": 103.3,
+        "production": 43.25,
+        "spawn": 53.25,
+        "bridgeCrossing": 139.8,
+        "nexusDamage": 269.55,
+        "contact": 180.35
+      },
+      "firstsR": {
+        "tower": 116.15,
+        "production": 50,
+        "spawn": 57,
+        "bridgeCrossing": 181.85,
+        "nexusDamage": 246.35,
+        "contact": 139.15
+      }
+    },
+    {
+      "matchId": "test-s8-lancelot-vs-rat_king",
+      "seed": 8,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 336.3,
+        "nexusHp": {
+          "L": 0,
+          "R": 322
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 140.9,
+      "firstsL": {
+        "tower": 115.25,
+        "production": 49.65,
+        "spawn": 56.65,
+        "bridgeCrossing": 179.1,
+        "nexusDamage": 243.15,
+        "contact": 140.9
+      },
+      "firstsR": {
+        "tower": 103.7,
+        "production": 43.55,
+        "spawn": 53.55,
+        "bridgeCrossing": 141.55,
+        "nexusDamage": 269.7,
+        "contact": 178.05
+      }
+    },
+    {
+      "matchId": "test-s8-x_forgewarden-vs-rat_king",
+      "seed": 8,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 366.7,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 144.9,
+      "firstsL": {
+        "tower": 144.9,
+        "production": 65.55,
+        "spawn": 90.55,
+        "bridgeCrossing": 262,
+        "nexusDamage": null,
+        "contact": 144.9
+      },
+      "firstsR": {
+        "tower": 103.7,
+        "production": 43.55,
+        "spawn": 53.55,
+        "bridgeCrossing": 141.55,
+        "nexusDamage": 269.7,
+        "contact": 259.7
+      }
+    },
+    {
+      "matchId": "test-s8-rat_king-vs-x_forgewarden",
+      "seed": 8,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 361,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 145.65,
+      "firstsL": {
+        "tower": 103.3,
+        "production": 43.25,
+        "spawn": 53.25,
+        "bridgeCrossing": 139.8,
+        "nexusDamage": 275,
+        "contact": 263
+      },
+      "firstsR": {
+        "tower": 145.65,
+        "production": 66.1,
+        "spawn": 91.1,
+        "bridgeCrossing": 265.9,
+        "nexusDamage": null,
+        "contact": 145.65
+      }
+    },
+    {
+      "matchId": "test-s9-rat_king-vs-rat_king",
+      "seed": 9,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 381,
+        "nexusHp": {
+          "L": 0,
+          "R": 366
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 140.85,
+      "firstsL": {
+        "tower": 108.55,
+        "production": 43.5,
+        "spawn": 53.5,
+        "bridgeCrossing": 141.5,
+        "nexusDamage": 267.25,
+        "contact": 141.4
+      },
+      "firstsR": {
+        "tower": 107.2,
+        "production": 43.85,
+        "spawn": 53.85,
+        "bridgeCrossing": 142.25,
+        "nexusDamage": 263.85,
+        "contact": 140.85
+      }
+    },
+    {
+      "matchId": "test-s9-lancelot-vs-lancelot",
+      "seed": 9,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 322,
+        "nexusHp": {
+          "L": 22,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 180.5,
+      "firstsL": {
+        "tower": 122.95,
+        "production": 50.2,
+        "spawn": 57.2,
+        "bridgeCrossing": 182.05,
+        "nexusDamage": 232.1,
+        "contact": 180.5
+      },
+      "firstsR": {
+        "tower": 121.1,
+        "production": 50.55,
+        "spawn": 57.55,
+        "bridgeCrossing": 181.8,
+        "nexusDamage": 238.85,
+        "contact": 183.85
+      }
+    },
+    {
+      "matchId": "test-s9-rat_king-vs-lancelot",
+      "seed": 9,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 328.6,
+        "nexusHp": {
+          "L": 0,
+          "R": 424
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 142.85,
+      "firstsL": {
+        "tower": 108.55,
+        "production": 43.5,
+        "spawn": 53.5,
+        "bridgeCrossing": 141.5,
+        "nexusDamage": 265.45,
+        "contact": 180.5
+      },
+      "firstsR": {
+        "tower": 121.1,
+        "production": 50.55,
+        "spawn": 57.55,
+        "bridgeCrossing": 181.8,
+        "nexusDamage": 238.85,
+        "contact": 142.85
+      }
+    },
+    {
+      "matchId": "test-s9-lancelot-vs-rat_king",
+      "seed": 9,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 333.1,
+        "nexusHp": {
+          "L": 312,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 141.4,
+      "firstsL": {
+        "tower": 122.95,
+        "production": 50.2,
+        "spawn": 57.2,
+        "bridgeCrossing": 182.05,
+        "nexusDamage": 239.1,
+        "contact": 141.4
+      },
+      "firstsR": {
+        "tower": 107.2,
+        "production": 43.85,
+        "spawn": 53.85,
+        "bridgeCrossing": 142.25,
+        "nexusDamage": 263.85,
+        "contact": 181
+      }
+    },
+    {
+      "matchId": "test-s9-x_forgewarden-vs-rat_king",
+      "seed": 9,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 367,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 153.05,
+      "firstsL": {
+        "tower": 153.05,
+        "production": 74.4,
+        "spawn": 99.4,
+        "bridgeCrossing": 274.2,
+        "nexusDamage": null,
+        "contact": 153.05
+      },
+      "firstsR": {
+        "tower": 107.2,
+        "production": 43.85,
+        "spawn": 53.85,
+        "bridgeCrossing": 142.25,
+        "nexusDamage": 158,
+        "contact": 158
+      }
+    },
+    {
+      "matchId": "test-s9-rat_king-vs-x_forgewarden",
+      "seed": 9,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 385.25,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 152.75,
+      "firstsL": {
+        "tower": 108.55,
+        "production": 43.5,
+        "spawn": 53.5,
+        "bridgeCrossing": 141.5,
+        "nexusDamage": 157.25,
+        "contact": 157.25
+      },
+      "firstsR": {
+        "tower": 152.75,
+        "production": 74.35,
+        "spawn": 99.35,
+        "bridgeCrossing": 269.35,
+        "nexusDamage": null,
+        "contact": 152.75
+      }
+    },
+    {
+      "matchId": "test-s10-rat_king-vs-rat_king",
+      "seed": 10,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "timeout_higher_nexus_hp",
+        "elapsed": 900,
+        "nexusHp": {
+          "L": 583,
+          "R": 655
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "no_nexus_milestone_in_last_300s"
+        ]
+      },
+      "firstContact": 135.9,
+      "firstsL": {
+        "tower": 99.15,
+        "production": 39.9,
+        "spawn": 49.9,
+        "bridgeCrossing": 138.3,
+        "nexusDamage": 274.05,
+        "contact": 135.9
+      },
+      "firstsR": {
+        "tower": 99.65,
+        "production": 40.35,
+        "spawn": 50.35,
+        "bridgeCrossing": 136.75,
+        "nexusDamage": 272.5,
+        "contact": 137.45
+      }
+    },
+    {
+      "matchId": "test-s10-lancelot-vs-lancelot",
+      "seed": 10,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 327.05,
+        "nexusHp": {
+          "L": 0,
+          "R": 61
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 172.9,
+      "firstsL": {
+        "tower": 110.8,
+        "production": 45.4,
+        "spawn": 52.4,
+        "bridgeCrossing": 176.65,
+        "nexusDamage": 240.7,
+        "contact": 172.9
+      },
+      "firstsR": {
+        "tower": 111.3,
+        "production": 45.85,
+        "spawn": 52.85,
+        "bridgeCrossing": 174.25,
+        "nexusDamage": 238.3,
+        "contact": 175.35
+      }
+    },
+    {
+      "matchId": "test-s10-rat_king-vs-lancelot",
+      "seed": 10,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 345.45,
+        "nexusHp": {
+          "L": 0,
+          "R": 99
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 137.45,
+      "firstsL": {
+        "tower": 99.15,
+        "production": 39.9,
+        "spawn": 49.9,
+        "bridgeCrossing": 138.3,
+        "nexusDamage": 274.05,
+        "contact": 172.9
+      },
+      "firstsR": {
+        "tower": 111.3,
+        "production": 45.85,
+        "spawn": 52.85,
+        "bridgeCrossing": 174.25,
+        "nexusDamage": 238.3,
+        "contact": 137.45
+      }
+    },
+    {
+      "matchId": "test-s10-lancelot-vs-rat_king",
+      "seed": 10,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 347.35,
+        "nexusHp": {
+          "L": 0,
+          "R": 88
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 135.9,
+      "firstsL": {
+        "tower": 110.8,
+        "production": 45.4,
+        "spawn": 52.4,
+        "bridgeCrossing": 176.65,
+        "nexusDamage": 240.7,
+        "contact": 135.9
+      },
+      "firstsR": {
+        "tower": 99.65,
+        "production": 40.35,
+        "spawn": 50.35,
+        "bridgeCrossing": 136.75,
+        "nexusDamage": 272.5,
+        "contact": 175.35
+      }
+    },
+    {
+      "matchId": "test-s10-x_forgewarden-vs-rat_king",
+      "seed": 10,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 379.35,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 141.15,
+      "firstsL": {
+        "tower": 141.15,
+        "production": 67.5,
+        "spawn": 92.5,
+        "bridgeCrossing": 266.5,
+        "nexusDamage": null,
+        "contact": 141.15
+      },
+      "firstsR": {
+        "tower": 99.65,
+        "production": 40.35,
+        "spawn": 50.35,
+        "bridgeCrossing": 136.75,
+        "nexusDamage": 272.5,
+        "contact": 263.8
+      }
+    },
+    {
+      "matchId": "test-s10-rat_king-vs-x_forgewarden",
+      "seed": 10,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 393.2,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 137.95,
+      "firstsL": {
+        "tower": 99.15,
+        "production": 39.9,
+        "spawn": 49.9,
+        "bridgeCrossing": 138.3,
+        "nexusDamage": 274.05,
+        "contact": 260.3
+      },
+      "firstsR": {
+        "tower": 137.95,
+        "production": 68,
+        "spawn": 93,
+        "bridgeCrossing": 263,
+        "nexusDamage": null,
+        "contact": 137.95
+      }
+    },
+    {
+      "matchId": "test-s11-rat_king-vs-rat_king",
+      "seed": 11,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 416.65,
+        "nexusHp": {
+          "L": 393,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 136.15,
+      "firstsL": {
+        "tower": 108.05,
+        "production": 39.85,
+        "spawn": 49.85,
+        "bridgeCrossing": 138.95,
+        "nexusDamage": 274.7,
+        "contact": 137.6
+      },
+      "firstsR": {
+        "tower": 108.75,
+        "production": 40.05,
+        "spawn": 50.05,
+        "bridgeCrossing": 138.45,
+        "nexusDamage": 270.4,
+        "contact": 136.15
+      }
+    },
+    {
+      "matchId": "test-s11-lancelot-vs-lancelot",
+      "seed": 11,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 331.95,
+        "nexusHp": {
+          "L": 64,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 175.55,
+      "firstsL": {
+        "tower": 121.6,
+        "production": 45.4,
+        "spawn": 52.4,
+        "bridgeCrossing": 177.7,
+        "nexusDamage": 241.7,
+        "contact": 175.55
+      },
+      "firstsR": {
+        "tower": 121,
+        "production": 45.6,
+        "spawn": 52.6,
+        "bridgeCrossing": 176.85,
+        "nexusDamage": 242.15,
+        "contact": 176.4
+      }
+    },
+    {
+      "matchId": "test-s11-rat_king-vs-lancelot",
+      "seed": 11,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 341.9,
+        "nexusHp": {
+          "L": 0,
+          "R": 484
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 138.15,
+      "firstsL": {
+        "tower": 108.05,
+        "production": 39.85,
+        "spawn": 49.85,
+        "bridgeCrossing": 138.95,
+        "nexusDamage": 269.45,
+        "contact": 175.55
+      },
+      "firstsR": {
+        "tower": 121,
+        "production": 45.6,
+        "spawn": 52.6,
+        "bridgeCrossing": 176.85,
+        "nexusDamage": 242.15,
+        "contact": 138.15
+      }
+    },
+    {
+      "matchId": "test-s11-lancelot-vs-rat_king",
+      "seed": 11,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 339,
+        "nexusHp": {
+          "L": 536,
+          "R": 0
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 137.6,
+      "firstsL": {
+        "tower": 120.7,
+        "production": 45.4,
+        "spawn": 52.4,
+        "bridgeCrossing": 177.65,
+        "nexusDamage": 242,
+        "contact": 137.6
+      },
+      "firstsR": {
+        "tower": 108.75,
+        "production": 40.05,
+        "spawn": 50.05,
+        "bridgeCrossing": 138.45,
+        "nexusDamage": 270.4,
+        "contact": 173.45
+      }
+    },
+    {
+      "matchId": "test-s11-x_forgewarden-vs-rat_king",
+      "seed": 11,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 407.4,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 145.85,
+      "firstsL": {
+        "tower": 145.85,
+        "production": 70.55,
+        "spawn": 95.55,
+        "bridgeCrossing": 270.9,
+        "nexusDamage": null,
+        "contact": 145.85
+      },
+      "firstsR": {
+        "tower": 108.75,
+        "production": 40.05,
+        "spawn": 50.05,
+        "bridgeCrossing": 138.45,
+        "nexusDamage": 275.05,
+        "contact": 264.25
+      }
+    },
+    {
+      "matchId": "test-s11-rat_king-vs-x_forgewarden",
+      "seed": 11,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 366.45,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 146.3,
+      "firstsL": {
+        "tower": 108.05,
+        "production": 39.85,
+        "spawn": 49.85,
+        "bridgeCrossing": 138.95,
+        "nexusDamage": 269.2,
+        "contact": 268.6
+      },
+      "firstsR": {
+        "tower": 146.3,
+        "production": 70.9,
+        "spawn": 95.9,
+        "bridgeCrossing": 271.3,
+        "nexusDamage": null,
+        "contact": 146.3
+      }
+    },
+    {
+      "matchId": "test-s12-rat_king-vs-rat_king",
+      "seed": 12,
+      "L": "rat_king",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 369.15,
+        "nexusHp": {
+          "L": 0,
+          "R": 253
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 150.6,
+      "firstsL": {
+        "tower": 110.85,
+        "production": 54.25,
+        "spawn": 64.25,
+        "bridgeCrossing": 153.4,
+        "nexusDamage": 289.25,
+        "contact": 150.6
+      },
+      "firstsR": {
+        "tower": 109.85,
+        "production": 53.4,
+        "spawn": 63.4,
+        "bridgeCrossing": 150.55,
+        "nexusDamage": 286.55,
+        "contact": 152.55
+      }
+    },
+    {
+      "matchId": "test-s12-lancelot-vs-lancelot",
+      "seed": 12,
+      "L": "lancelot",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 339.65,
+        "nexusHp": {
+          "L": 0,
+          "R": 46
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 193,
+      "firstsL": {
+        "tower": 125.5,
+        "production": 63.45,
+        "spawn": 70.45,
+        "bridgeCrossing": 195.75,
+        "nexusDamage": 253,
+        "contact": 193
+      },
+      "firstsR": {
+        "tower": 124.05,
+        "production": 62.6,
+        "spawn": 69.6,
+        "bridgeCrossing": 194.35,
+        "nexusDamage": 251.4,
+        "contact": 194.45
+      }
+    },
+    {
+      "matchId": "test-s12-rat_king-vs-lancelot",
+      "seed": 12,
+      "L": "rat_king",
+      "R": "lancelot",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 352.15,
+        "nexusHp": {
+          "L": 0,
+          "R": 76
+        },
+        "winnerFaction": "Lancelot",
+        "stalls": []
+      },
+      "firstContact": 152.55,
+      "firstsL": {
+        "tower": 110.85,
+        "production": 54.25,
+        "spawn": 64.25,
+        "bridgeCrossing": 153.4,
+        "nexusDamage": 289.25,
+        "contact": 193
+      },
+      "firstsR": {
+        "tower": 124.05,
+        "production": 62.6,
+        "spawn": 69.6,
+        "bridgeCrossing": 194.35,
+        "nexusDamage": 251.4,
+        "contact": 152.55
+      }
+    },
+    {
+      "matchId": "test-s12-lancelot-vs-rat_king",
+      "seed": 12,
+      "L": "lancelot",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 344.15,
+        "nexusHp": {
+          "L": 0,
+          "R": 247
+        },
+        "winnerFaction": "Rat King",
+        "stalls": []
+      },
+      "firstContact": 150.6,
+      "firstsL": {
+        "tower": 125.5,
+        "production": 63.45,
+        "spawn": 70.45,
+        "bridgeCrossing": 195.75,
+        "nexusDamage": 253,
+        "contact": 150.6
+      },
+      "firstsR": {
+        "tower": 109.85,
+        "production": 53.4,
+        "spawn": 63.4,
+        "bridgeCrossing": 150.55,
+        "nexusDamage": 286.3,
+        "contact": 194.45
+      }
+    },
+    {
+      "matchId": "test-s12-x_forgewarden-vs-rat_king",
+      "seed": 12,
+      "L": "x_forgewarden",
+      "R": "rat_king",
+      "result": {
+        "winner": "R",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 373.45,
+        "nexusHp": {
+          "L": 0,
+          "R": 1000
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 148.15,
+      "firstsL": {
+        "tower": 148.15,
+        "production": 64.25,
+        "spawn": 89.25,
+        "bridgeCrossing": 266.35,
+        "nexusDamage": null,
+        "contact": 148.15
+      },
+      "firstsR": {
+        "tower": 109.85,
+        "production": 53.4,
+        "spawn": 63.4,
+        "bridgeCrossing": 150.55,
+        "nexusDamage": 286.55,
+        "contact": 263.7
+      }
+    },
+    {
+      "matchId": "test-s12-rat_king-vs-x_forgewarden",
+      "seed": 12,
+      "L": "rat_king",
+      "R": "x_forgewarden",
+      "result": {
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 382.25,
+        "nexusHp": {
+          "L": 1000,
+          "R": 0
+        },
+        "winnerFaction": "Rat King",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
+      },
+      "firstContact": 149.9,
+      "firstsL": {
+        "tower": 110.85,
+        "production": 54.25,
+        "spawn": 64.25,
+        "bridgeCrossing": 153.4,
+        "nexusDamage": 289.25,
+        "contact": 261.15
+      },
+      "firstsR": {
+        "tower": 144.1,
+        "production": 63.75,
+        "spawn": 88.75,
+        "bridgeCrossing": 263.85,
+        "nexusDamage": null,
+        "contact": 149.9
+      }
+    }
+  ]
+}
