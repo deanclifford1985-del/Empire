@@ -1,11 +1,11 @@
 {
   "kind": "forge_fire_ai_batch",
   "preset": "baseline",
-  "configHash": "268f32d3",
+  "configHash": "17bc408b",
   "seeds": "1-12",
   "strategy": "balanced vs balanced",
-  "ranAt": "2026-12-02T05:03:07.265Z",
-  "runtimeSeconds": 61.245,
+  "ranAt": "2026-12-02T06:39:05.959Z",
+  "runtimeSeconds": 112.721,
   "aggregate": {
     "rat_king (L) vs rat_king (R)": {
       "kind": "mirror",
@@ -19,14 +19,14 @@
       "avgFirstContact": 140.72083333333333,
       "avgFirstNexusDamageL": null,
       "avgFirstNexusDamageR": null,
-      "avgFirstCrossingL": 161.79000000000002,
-      "avgFirstCrossingR": 153.90833333333333,
+      "avgFirstCrossingL": 174.15,
+      "avgFirstCrossingR": 162.24166666666665,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 12,
         "L_never_damaged_enemy_nexus": 12,
         "R_never_damaged_enemy_nexus": 12,
         "no_nexus_milestone_in_last_300s": 12,
-        "L_never_crossed_bridge": 2
+        "L_never_crossed_bridge": 1
       }
     },
     "lancelot (L) vs lancelot (R)": {
@@ -38,18 +38,16 @@
       "byNexusDestroyed": 0,
       "byTimeout": 12,
       "avgLength": 900,
-      "avgFirstContact": 206.23749999999998,
+      "avgFirstContact": 201.07083333333335,
       "avgFirstNexusDamageL": null,
       "avgFirstNexusDamageR": null,
-      "avgFirstCrossingL": 209.66111111111113,
-      "avgFirstCrossingR": 209.8090909090909,
+      "avgFirstCrossingL": 294.4083333333333,
+      "avgFirstCrossingR": 226.4958333333333,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 12,
         "L_never_damaged_enemy_nexus": 12,
         "R_never_damaged_enemy_nexus": 12,
-        "no_nexus_milestone_in_last_300s": 12,
-        "L_never_crossed_bridge": 3,
-        "R_never_crossed_bridge": 1
+        "no_nexus_milestone_in_last_300s": 12
       }
     },
     "rat_king (L) vs lancelot (R)": {
@@ -61,17 +59,17 @@
       "byNexusDestroyed": 0,
       "byTimeout": 12,
       "avgLength": 900,
-      "avgFirstContact": 141.59583333333333,
+      "avgFirstContact": 141.42916666666665,
       "avgFirstNexusDamageL": null,
       "avgFirstNexusDamageR": null,
-      "avgFirstCrossingL": 190.25,
-      "avgFirstCrossingR": 209.8090909090909,
+      "avgFirstCrossingL": 195.96818181818182,
+      "avgFirstCrossingR": 226.46666666666667,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 12,
         "L_never_damaged_enemy_nexus": 12,
         "R_never_damaged_enemy_nexus": 12,
         "no_nexus_milestone_in_last_300s": 12,
-        "R_never_crossed_bridge": 1
+        "L_never_crossed_bridge": 1
       }
     },
     "lancelot (L) vs rat_king (R)": {
@@ -86,14 +84,14 @@
       "avgFirstContact": 141.35833333333332,
       "avgFirstNexusDamageL": null,
       "avgFirstNexusDamageR": null,
-      "avgFirstCrossingL": 209.66111111111113,
-      "avgFirstCrossingR": 153.90833333333333,
+      "avgFirstCrossingL": 250.06363636363633,
+      "avgFirstCrossingR": 162.24166666666665,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 12,
         "L_never_damaged_enemy_nexus": 12,
         "R_never_damaged_enemy_nexus": 12,
         "no_nexus_milestone_in_last_300s": 12,
-        "L_never_crossed_bridge": 3
+        "L_never_crossed_bridge": 1
       }
     },
     "x_forgewarden (L) vs rat_king (R)": {
@@ -108,15 +106,15 @@
       "avgFirstContact": 147.15833333333333,
       "avgFirstNexusDamageL": null,
       "avgFirstNexusDamageR": 146.2,
-      "avgFirstCrossingL": 298.27,
-      "avgFirstCrossingR": 154.79090909090908,
+      "avgFirstCrossingL": 267.715,
+      "avgFirstCrossingR": 141.19,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 11,
         "L_never_damaged_enemy_nexus": 12,
         "R_never_damaged_enemy_nexus": 11,
         "no_nexus_milestone_in_last_300s": 12,
         "L_never_crossed_bridge": 2,
-        "R_never_crossed_bridge": 1
+        "R_never_crossed_bridge": 2
       }
     },
     "rat_king (L) vs x_forgewarden (R)": {
@@ -131,14 +129,14 @@
       "avgFirstContact": 147.0875,
       "avgFirstNexusDamageL": 148.25,
       "avgFirstNexusDamageR": null,
-      "avgFirstCrossingL": 171.8272727272727,
+      "avgFirstCrossingL": 140.34444444444443,
       "avgFirstCrossingR": 267.44545454545454,
       "stalls": {
         "both_nexuses_undamaged_until_timeout": 11,
         "L_never_damaged_enemy_nexus": 11,
         "R_never_damaged_enemy_nexus": 12,
         "no_nexus_milestone_in_last_300s": 12,
-        "L_never_crossed_bridge": 1,
+        "L_never_crossed_bridge": 3,
         "R_never_crossed_bridge": 1
       }
     }
@@ -204,22 +202,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 215.35,
+      "firstContact": 210.35,
       "firstsL": {
         "tower": 142.7,
         "production": 80.95,
-        "spawn": 92.95,
-        "bridgeCrossing": 217.2,
+        "spawn": 87.95,
+        "bridgeCrossing": 212.2,
         "nexusDamage": null,
-        "contact": 215.35
+        "contact": 210.35
       },
       "firstsR": {
         "tower": 141.85,
         "production": 80.4,
-        "spawn": 92.4,
-        "bridgeCrossing": 216.65,
+        "spawn": 87.4,
+        "bridgeCrossing": 211.65,
         "nexusDamage": null,
-        "contact": 215.9
+        "contact": 210.9
       }
     },
     {
@@ -250,13 +248,13 @@
         "spawn": 58.2,
         "bridgeCrossing": 146.6,
         "nexusDamage": null,
-        "contact": 215.35
+        "contact": 210.35
       },
       "firstsR": {
         "tower": 141.85,
         "production": 80.4,
-        "spawn": 92.4,
-        "bridgeCrossing": 216.65,
+        "spawn": 87.4,
+        "bridgeCrossing": 211.65,
         "nexusDamage": null,
         "contact": 145.75
       }
@@ -286,8 +284,8 @@
       "firstsL": {
         "tower": 142.7,
         "production": 80.95,
-        "spawn": 92.95,
-        "bridgeCrossing": 217.2,
+        "spawn": 87.95,
+        "bridgeCrossing": 212.2,
         "nexusDamage": null,
         "contact": 145
       },
@@ -297,7 +295,7 @@
         "spawn": 57.45,
         "bridgeCrossing": 145.85,
         "nexusDamage": null,
-        "contact": 215.9
+        "contact": 210.9
       }
     },
     {
@@ -404,7 +402,7 @@
         "tower": 109.5,
         "production": 41.25,
         "spawn": 51.25,
-        "bridgeCrossing": 330.05,
+        "bridgeCrossing": 380.05,
         "nexusDamage": null,
         "contact": 139.5
       },
@@ -433,28 +431,27 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 200.8,
+      "firstContact": 195.8,
       "firstsL": {
         "tower": 128.35,
         "production": 67.55,
-        "spawn": 79.55,
-        "bridgeCrossing": null,
+        "spawn": 74.55,
+        "bridgeCrossing": 487,
         "nexusDamage": null,
-        "contact": 203.8
+        "contact": 198.8
       },
       "firstsR": {
         "tower": 129.1,
         "production": 67.7,
-        "spawn": 79.7,
-        "bridgeCrossing": 205.15,
+        "spawn": 74.7,
+        "bridgeCrossing": 200.15,
         "nexusDamage": null,
-        "contact": 200.8
+        "contact": 195.8
       }
     },
     {
@@ -483,15 +480,15 @@
         "tower": 109.5,
         "production": 41.25,
         "spawn": 51.25,
-        "bridgeCrossing": 330.05,
+        "bridgeCrossing": 380.05,
         "nexusDamage": null,
-        "contact": 203.8
+        "contact": 198.8
       },
       "firstsR": {
         "tower": 129.1,
         "production": 67.7,
-        "spawn": 79.7,
-        "bridgeCrossing": 205.15,
+        "spawn": 74.7,
+        "bridgeCrossing": 200.15,
         "nexusDamage": null,
         "contact": 137.4
       }
@@ -512,7 +509,6 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -522,8 +518,8 @@
       "firstsL": {
         "tower": 128.35,
         "production": 67.55,
-        "spawn": 79.55,
-        "bridgeCrossing": null,
+        "spawn": 74.55,
+        "bridgeCrossing": 487,
         "nexusDamage": null,
         "contact": 139.5
       },
@@ -533,7 +529,7 @@
         "spawn": 51.35,
         "bridgeCrossing": 140.15,
         "nexusDamage": null,
-        "contact": 200.8
+        "contact": 195.8
       }
     },
     {
@@ -675,22 +671,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 204.1,
+      "firstContact": 199.1,
       "firstsL": {
         "tower": 135.05,
         "production": 68.3,
-        "spawn": 80.3,
-        "bridgeCrossing": 205.15,
+        "spawn": 75.3,
+        "bridgeCrossing": 200.15,
         "nexusDamage": null,
-        "contact": 204.25
+        "contact": 199.25
       },
       "firstsR": {
         "tower": 135,
         "production": 68.15,
-        "spawn": 80.15,
-        "bridgeCrossing": 205.6,
+        "spawn": 75.15,
+        "bridgeCrossing": 200.6,
         "nexusDamage": null,
-        "contact": 204.1
+        "contact": 199.1
       }
     },
     {
@@ -721,13 +717,13 @@
         "spawn": 55.5,
         "bridgeCrossing": 143.5,
         "nexusDamage": null,
-        "contact": 204.25
+        "contact": 199.25
       },
       "firstsR": {
         "tower": 135,
         "production": 68.15,
-        "spawn": 80.15,
-        "bridgeCrossing": 205.6,
+        "spawn": 75.15,
+        "bridgeCrossing": 200.6,
         "nexusDamage": null,
         "contact": 142.85
       }
@@ -757,8 +753,8 @@
       "firstsL": {
         "tower": 135.05,
         "production": 68.3,
-        "spawn": 80.3,
-        "bridgeCrossing": 205.15,
+        "spawn": 75.3,
+        "bridgeCrossing": 200.15,
         "nexusDamage": null,
         "contact": 143.8
       },
@@ -768,7 +764,7 @@
         "spawn": 55.65,
         "bridgeCrossing": 144.45,
         "nexusDamage": null,
-        "contact": 204.1
+        "contact": 199.1
       }
     },
     {
@@ -827,6 +823,7 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
+          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -837,7 +834,7 @@
         "tower": 110.35,
         "production": 45.5,
         "spawn": 55.5,
-        "bridgeCrossing": 333.5,
+        "bridgeCrossing": null,
         "nexusDamage": null,
         "contact": 264.2
       },
@@ -910,22 +907,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 215.25,
+      "firstContact": 210.25,
       "firstsL": {
         "tower": 142.7,
         "production": 80.1,
-        "spawn": 92.1,
-        "bridgeCrossing": 216.95,
+        "spawn": 87.1,
+        "bridgeCrossing": 211.95,
         "nexusDamage": null,
-        "contact": 215.25
+        "contact": 210.25
       },
       "firstsR": {
         "tower": 142,
         "production": 79.45,
-        "spawn": 91.45,
-        "bridgeCrossing": 216.3,
+        "spawn": 86.45,
+        "bridgeCrossing": 211.3,
         "nexusDamage": null,
-        "contact": 215.9
+        "contact": 210.9
       }
     },
     {
@@ -956,13 +953,13 @@
         "spawn": 64.6,
         "bridgeCrossing": 152.6,
         "nexusDamage": null,
-        "contact": 215.25
+        "contact": 210.25
       },
       "firstsR": {
         "tower": 142,
         "production": 79.45,
-        "spawn": 91.45,
-        "bridgeCrossing": 216.3,
+        "spawn": 86.45,
+        "bridgeCrossing": 211.3,
         "nexusDamage": null,
         "contact": 151.95
       }
@@ -992,8 +989,8 @@
       "firstsL": {
         "tower": 142.7,
         "production": 80.1,
-        "spawn": 92.1,
-        "bridgeCrossing": 216.95,
+        "spawn": 87.1,
+        "bridgeCrossing": 211.95,
         "nexusDamage": null,
         "contact": 151.15
       },
@@ -1003,7 +1000,7 @@
         "spawn": 63.8,
         "bridgeCrossing": 151.8,
         "nexusDamage": null,
-        "contact": 215.9
+        "contact": 210.9
       }
     },
     {
@@ -1145,22 +1142,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 206,
+      "firstContact": 201,
       "firstsL": {
         "tower": 131.1,
         "production": 70.65,
-        "spawn": 82.65,
-        "bridgeCrossing": 207.5,
+        "spawn": 77.65,
+        "bridgeCrossing": 202.5,
         "nexusDamage": null,
-        "contact": 206.85
+        "contact": 201.85
       },
       "firstsR": {
         "tower": 132,
         "production": 71.5,
-        "spawn": 83.5,
-        "bridgeCrossing": 208.35,
+        "spawn": 78.5,
+        "bridgeCrossing": 203.35,
         "nexusDamage": null,
-        "contact": 206
+        "contact": 201
       }
     },
     {
@@ -1191,13 +1188,13 @@
         "spawn": 51.65,
         "bridgeCrossing": 139.65,
         "nexusDamage": null,
-        "contact": 207.3
+        "contact": 202.3
       },
       "firstsR": {
         "tower": 132,
         "production": 71.5,
-        "spawn": 83.5,
-        "bridgeCrossing": 208.35,
+        "spawn": 78.5,
+        "bridgeCrossing": 203.35,
         "nexusDamage": null,
         "contact": 138.65
       }
@@ -1227,8 +1224,8 @@
       "firstsL": {
         "tower": 131.1,
         "production": 70.65,
-        "spawn": 82.65,
-        "bridgeCrossing": 207.5,
+        "spawn": 77.65,
+        "bridgeCrossing": 202.5,
         "nexusDamage": null,
         "contact": 139.3
       },
@@ -1238,7 +1235,7 @@
         "spawn": 52.3,
         "bridgeCrossing": 140.3,
         "nexusDamage": null,
-        "contact": 206.45
+        "contact": 201.45
       }
     },
     {
@@ -1353,7 +1350,7 @@
         "tower": 97.2,
         "production": 33.3,
         "spawn": 43.3,
-        "bridgeCrossing": 270.45,
+        "bridgeCrossing": 370.45,
         "nexusDamage": null,
         "contact": 133.65
       }
@@ -1375,27 +1372,26 @@
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
           "L_never_damaged_enemy_nexus",
-          "R_never_crossed_bridge",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 191.4,
+      "firstContact": 186.4,
       "firstsL": {
         "tower": 123.75,
         "production": 60.45,
-        "spawn": 72.45,
-        "bridgeCrossing": 196.7,
+        "spawn": 67.45,
+        "bridgeCrossing": 191.7,
         "nexusDamage": null,
-        "contact": 191.4
+        "contact": 186.4
       },
       "firstsR": {
         "tower": 120.75,
         "production": 59.85,
-        "spawn": 71.85,
-        "bridgeCrossing": null,
+        "spawn": 66.85,
+        "bridgeCrossing": 463.6,
         "nexusDamage": null,
-        "contact": 198.25
+        "contact": 193.25
       }
     },
     {
@@ -1415,7 +1411,6 @@
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
           "L_never_damaged_enemy_nexus",
-          "R_never_crossed_bridge",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
@@ -1427,13 +1422,13 @@
         "spawn": 44.1,
         "bridgeCrossing": 132.5,
         "nexusDamage": null,
-        "contact": 191.4
+        "contact": 186.4
       },
       "firstsR": {
         "tower": 120.75,
         "production": 59.85,
-        "spawn": 71.85,
-        "bridgeCrossing": null,
+        "spawn": 66.85,
+        "bridgeCrossing": 463.6,
         "nexusDamage": null,
         "contact": 133.65
       }
@@ -1463,8 +1458,8 @@
       "firstsL": {
         "tower": 123.75,
         "production": 60.45,
-        "spawn": 72.45,
-        "bridgeCrossing": 196.7,
+        "spawn": 67.45,
+        "bridgeCrossing": 191.7,
         "nexusDamage": null,
         "contact": 127.8
       },
@@ -1472,9 +1467,9 @@
         "tower": 97.2,
         "production": 33.3,
         "spawn": 43.3,
-        "bridgeCrossing": 270.45,
+        "bridgeCrossing": 370.45,
         "nexusDamage": null,
-        "contact": 198.25
+        "contact": 193.25
       }
     },
     {
@@ -1501,7 +1496,7 @@
         "tower": 148.5,
         "production": 72.1,
         "spawn": 97.1,
-        "bridgeCrossing": 576.65,
+        "bridgeCrossing": 271.1,
         "nexusDamage": null,
         "contact": 148.5
       },
@@ -1608,28 +1603,27 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 203.7,
+      "firstContact": 198.7,
       "firstsL": {
         "tower": 135.25,
         "production": 69.75,
-        "spawn": 81.75,
-        "bridgeCrossing": null,
+        "spawn": 76.75,
+        "bridgeCrossing": 447.2,
         "nexusDamage": null,
-        "contact": 205.1
+        "contact": 200.25
       },
       "firstsR": {
         "tower": 135.8,
         "production": 69.3,
-        "spawn": 81.3,
-        "bridgeCrossing": 206.15,
+        "spawn": 76.3,
+        "bridgeCrossing": 201.3,
         "nexusDamage": null,
-        "contact": 203.7
+        "contact": 198.7
       }
     },
     {
@@ -1648,6 +1642,7 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
+          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -1658,15 +1653,15 @@
         "tower": 107.7,
         "production": 46.95,
         "spawn": 56.95,
-        "bridgeCrossing": 336.15,
+        "bridgeCrossing": null,
         "nexusDamage": null,
-        "contact": 205.1
+        "contact": 200.25
       },
       "firstsR": {
         "tower": 135.8,
         "production": 69.3,
-        "spawn": 81.3,
-        "bridgeCrossing": 206.15,
+        "spawn": 76.3,
+        "bridgeCrossing": 201.3,
         "nexusDamage": null,
         "contact": 142.8
       }
@@ -1697,7 +1692,7 @@
       "firstsL": {
         "tower": 135.25,
         "production": 69.75,
-        "spawn": 81.75,
+        "spawn": 76.75,
         "bridgeCrossing": null,
         "nexusDamage": null,
         "contact": 143.7
@@ -1708,7 +1703,7 @@
         "spawn": 56.35,
         "bridgeCrossing": 144.35,
         "nexusDamage": null,
-        "contact": 203.7
+        "contact": 198.7
       }
     },
     {
@@ -1849,22 +1844,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 208.2,
+      "firstContact": 203.2,
       "firstsL": {
         "tower": 134.2,
         "production": 74.8,
-        "spawn": 86.8,
-        "bridgeCrossing": 209.25,
+        "spawn": 81.8,
+        "bridgeCrossing": 204.25,
         "nexusDamage": null,
-        "contact": 210.3
+        "contact": 205.3
       },
       "firstsR": {
         "tower": 135.8,
         "production": 74.95,
-        "spawn": 86.95,
-        "bridgeCrossing": 211.8,
+        "spawn": 81.95,
+        "bridgeCrossing": 206.8,
         "nexusDamage": null,
-        "contact": 208.2
+        "contact": 203.2
       }
     },
     {
@@ -1895,13 +1890,13 @@
         "spawn": 53.25,
         "bridgeCrossing": 139.8,
         "nexusDamage": null,
-        "contact": 210.3
+        "contact": 205.3
       },
       "firstsR": {
         "tower": 135.8,
         "production": 74.95,
-        "spawn": 86.95,
-        "bridgeCrossing": 211.8,
+        "spawn": 81.95,
+        "bridgeCrossing": 206.8,
         "nexusDamage": null,
         "contact": 139.15
       }
@@ -1931,8 +1926,8 @@
       "firstsL": {
         "tower": 134.2,
         "production": 74.8,
-        "spawn": 86.8,
-        "bridgeCrossing": 209.25,
+        "spawn": 81.8,
+        "bridgeCrossing": 204.25,
         "nexusDamage": null,
         "contact": 140.55
       },
@@ -1942,7 +1937,7 @@
         "spawn": 53.55,
         "bridgeCrossing": 141.55,
         "nexusDamage": null,
-        "contact": 208.2
+        "contact": 203.2
       }
     },
     {
@@ -2083,22 +2078,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 200.45,
+      "firstContact": 193.35,
       "firstsL": {
         "tower": 130.5,
         "production": 65.4,
-        "spawn": 77.4,
-        "bridgeCrossing": 202.25,
+        "spawn": 72.4,
+        "bridgeCrossing": 421.25,
         "nexusDamage": null,
-        "contact": 200.45
+        "contact": 195.45
       },
       "firstsR": {
-        "tower": 128.65,
+        "tower": 129.2,
         "production": 65.5,
-        "spawn": 77.5,
-        "bridgeCrossing": 201.75,
+        "spawn": 72.5,
+        "bridgeCrossing": 196.75,
         "nexusDamage": null,
-        "contact": 201.2
+        "contact": 193.35
       }
     },
     {
@@ -2122,22 +2117,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 140.85,
+      "firstContact": 138.85,
       "firstsL": {
         "tower": 108.55,
         "production": 43.5,
         "spawn": 53.5,
-        "bridgeCrossing": 141.5,
+        "bridgeCrossing": 381.5,
         "nexusDamage": null,
-        "contact": 200.45
+        "contact": 195.45
       },
       "firstsR": {
-        "tower": 128.65,
+        "tower": 129.2,
         "production": 65.5,
-        "spawn": 77.5,
-        "bridgeCrossing": 201.75,
+        "spawn": 72.5,
+        "bridgeCrossing": 196.75,
         "nexusDamage": null,
-        "contact": 140.85
+        "contact": 138.85
       }
     },
     {
@@ -2165,8 +2160,8 @@
       "firstsL": {
         "tower": 130.5,
         "production": 65.4,
-        "spawn": 77.4,
-        "bridgeCrossing": 202.25,
+        "spawn": 72.4,
+        "bridgeCrossing": 197.25,
         "nexusDamage": null,
         "contact": 141.4
       },
@@ -2176,7 +2171,7 @@
         "spawn": 53.85,
         "bridgeCrossing": 142.25,
         "nexusDamage": null,
-        "contact": 201.2
+        "contact": 196.2
       }
     },
     {
@@ -2317,22 +2312,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 207.4,
+      "firstContact": 202.4,
       "firstsL": {
         "tower": 130.25,
         "production": 75.2,
-        "spawn": 87.2,
-        "bridgeCrossing": 211.45,
+        "spawn": 82.2,
+        "bridgeCrossing": 206.45,
         "nexusDamage": null,
-        "contact": 207.4
+        "contact": 202.4
       },
       "firstsR": {
         "tower": 130.55,
         "production": 75.35,
-        "spawn": 87.35,
-        "bridgeCrossing": 208.75,
+        "spawn": 82.35,
+        "bridgeCrossing": 203.75,
         "nexusDamage": null,
-        "contact": 210.15
+        "contact": 205.15
       }
     },
     {
@@ -2363,13 +2358,13 @@
         "spawn": 49.9,
         "bridgeCrossing": 138.3,
         "nexusDamage": null,
-        "contact": 207.4
+        "contact": 202.4
       },
       "firstsR": {
         "tower": 130.55,
         "production": 75.35,
-        "spawn": 87.35,
-        "bridgeCrossing": 208.75,
+        "spawn": 82.35,
+        "bridgeCrossing": 203.75,
         "nexusDamage": null,
         "contact": 137.45
       }
@@ -2399,8 +2394,8 @@
       "firstsL": {
         "tower": 130.25,
         "production": 75.2,
-        "spawn": 87.2,
-        "bridgeCrossing": 211.45,
+        "spawn": 82.2,
+        "bridgeCrossing": 206.45,
         "nexusDamage": null,
         "contact": 135.9
       },
@@ -2410,7 +2405,7 @@
         "spawn": 50.35,
         "bridgeCrossing": 136.75,
         "nexusDamage": null,
-        "contact": 210.15
+        "contact": 205.15
       }
     },
     {
@@ -2507,7 +2502,6 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -2518,7 +2512,7 @@
         "tower": 108.05,
         "production": 39.85,
         "spawn": 49.85,
-        "bridgeCrossing": null,
+        "bridgeCrossing": 247.75,
         "nexusDamage": null,
         "contact": 137.6
       },
@@ -2547,28 +2541,27 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 204.7,
+      "firstContact": 199.8,
       "firstsL": {
         "tower": 134.3,
         "production": 71.65,
-        "spawn": 83.65,
-        "bridgeCrossing": null,
+        "spawn": 78.65,
+        "bridgeCrossing": 532.9,
         "nexusDamage": null,
-        "contact": 207.2
+        "contact": 203.5
       },
       "firstsR": {
         "tower": 134.7,
         "production": 71.3,
-        "spawn": 83.3,
-        "bridgeCrossing": 208.55,
+        "spawn": 78.3,
+        "bridgeCrossing": 204.85,
         "nexusDamage": null,
-        "contact": 204.7
+        "contact": 199.8
       }
     },
     {
@@ -2597,15 +2590,15 @@
         "tower": 108.05,
         "production": 39.85,
         "spawn": 49.85,
-        "bridgeCrossing": 328.95,
+        "bridgeCrossing": 247.75,
         "nexusDamage": null,
-        "contact": 207.2
+        "contact": 203.15
       },
       "firstsR": {
         "tower": 134.7,
         "production": 71.3,
-        "spawn": 83.3,
-        "bridgeCrossing": 208.55,
+        "spawn": 78.3,
+        "bridgeCrossing": 204.5,
         "nexusDamage": null,
         "contact": 136.1
       }
@@ -2626,7 +2619,6 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
-          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -2636,8 +2628,8 @@
       "firstsL": {
         "tower": 134.3,
         "production": 71.65,
-        "spawn": 83.65,
-        "bridgeCrossing": null,
+        "spawn": 78.65,
+        "bridgeCrossing": 421.9,
         "nexusDamage": null,
         "contact": 137.6
       },
@@ -2647,7 +2639,7 @@
         "spawn": 50.05,
         "bridgeCrossing": 138.45,
         "nexusDamage": null,
-        "contact": 204.7
+        "contact": 200.65
       }
     },
     {
@@ -2789,22 +2781,22 @@
           "no_nexus_milestone_in_last_300s"
         ]
       },
-      "firstContact": 217.5,
+      "firstContact": 212.5,
       "firstsL": {
         "tower": 138,
         "production": 83,
-        "spawn": 95,
-        "bridgeCrossing": 220.5,
+        "spawn": 90,
+        "bridgeCrossing": 215.35,
         "nexusDamage": null,
-        "contact": 217.5
+        "contact": 212.5
       },
       "firstsR": {
         "tower": 135.6,
         "production": 82.1,
-        "spawn": 94.1,
-        "bridgeCrossing": 218.85,
+        "spawn": 89.1,
+        "bridgeCrossing": 213.85,
         "nexusDamage": null,
-        "contact": 219.15
+        "contact": 214.05
       }
     },
     {
@@ -2835,13 +2827,13 @@
         "spawn": 64.25,
         "bridgeCrossing": 153.4,
         "nexusDamage": null,
-        "contact": 217.5
+        "contact": 212.5
       },
       "firstsR": {
         "tower": 135.6,
         "production": 82.1,
-        "spawn": 94.1,
-        "bridgeCrossing": 218.85,
+        "spawn": 89.1,
+        "bridgeCrossing": 213.85,
         "nexusDamage": null,
         "contact": 152.55
       }
@@ -2871,8 +2863,8 @@
       "firstsL": {
         "tower": 138,
         "production": 83,
-        "spawn": 95,
-        "bridgeCrossing": 220.5,
+        "spawn": 90,
+        "bridgeCrossing": 215.35,
         "nexusDamage": null,
         "contact": 150.6
       },
@@ -2882,7 +2874,7 @@
         "spawn": 63.4,
         "bridgeCrossing": 150.55,
         "nexusDamage": null,
-        "contact": 219.15
+        "contact": 214.05
       }
     },
     {
@@ -2902,6 +2894,7 @@
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
           "L_never_damaged_enemy_nexus",
+          "R_never_crossed_bridge",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
         ]
@@ -2919,7 +2912,7 @@
         "tower": 109.85,
         "production": 53.4,
         "spawn": 63.4,
-        "bridgeCrossing": 290.8,
+        "bridgeCrossing": null,
         "nexusDamage": null,
         "contact": 263.7
       }
@@ -2940,6 +2933,7 @@
         "winnerFaction": "draw",
         "stalls": [
           "both_nexuses_undamaged_until_timeout",
+          "L_never_crossed_bridge",
           "L_never_damaged_enemy_nexus",
           "R_never_damaged_enemy_nexus",
           "no_nexus_milestone_in_last_300s"
@@ -2950,7 +2944,7 @@
         "tower": 110.85,
         "production": 54.25,
         "spawn": 64.25,
-        "bridgeCrossing": 293.5,
+        "bridgeCrossing": null,
         "nexusDamage": null,
         "contact": 261.15
       },

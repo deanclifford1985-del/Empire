@@ -101,6 +101,7 @@
   },
   "supportedBonuses": {
     "pack_attack": "+amount attack per `perAllies` allied `allyUnit` units within `radius` du (counted at each attack).",
+    "self_destruct": "The unit dies with its first hit (bomb carrier): attack lands once, then the unit is removed.",
     "structure_attack_add": "+amount attack when hitting structures (walls, towers, production, Nexus)."
   },
   "supportedUpgradeEffects": [

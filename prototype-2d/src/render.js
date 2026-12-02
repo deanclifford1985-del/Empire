@@ -196,6 +196,13 @@
     const ox = ((e.id * 37) % 7 - 3) * 0.6, oy = ((e.id * 53) % 7 - 3) * 0.6;
     const x = e.x + ox, y = e.y + oy, r = e.r;
     ctx.fillStyle = col; ctx.strokeStyle = SIDE_RING[e.side]; ctx.lineWidth = 1.2 * px;
+    if (e.def === 'bomb_rat') { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(x + r * 0.6, y - r * 0.6, r * 0.7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffb347'; ctx.fillRect(x + r * 0.9, y - r * 1.6, 1.2, 1.2);
+      if (e.hp < e.maxHp) bar(ctx, x - r, y - r - 3.5 * px, r * 2, 2 * px, e.hp / e.maxHp, '#6ee06e'); return; }
+    if (e.def === 'battering_ram') { const f = e.side === 'L' ? 1 : -1; ctx.beginPath(); ctx.rect(x - r * 1.3, y - r * 0.6, r * 2.6, r * 1.2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6b4a2a'; ctx.fillRect(f > 0 ? x + r * 0.6 : x - r * 1.9, y - r * 0.25, r * 1.3, r * 0.5);
+      if (e.hp < e.maxHp) bar(ctx, x - r, y - r - 3.5 * px, r * 2, 2 * px, e.hp / e.maxHp, '#6ee06e'); return; }
     if (e.role === 'hostile') { poly(ctx, x, y, r * 1.2, 3, -Math.PI / 2); }
     else if (e.role === 'siege') { poly(ctx, x, y, r * 1.2, 4, 0); }
     else if (e.def === 'swordsman' || e.def.indexOf('golem') >= 0) { ctx.beginPath(); ctx.rect(x - r, y - r, r * 2, r * 2); }

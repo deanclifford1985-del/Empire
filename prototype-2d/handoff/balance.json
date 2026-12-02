@@ -2,7 +2,7 @@
   "kind": "forge_fire_balance",
   "schemaVersion": 1,
   "generatedBy": "Forge & Fire 2D prototype (prototype-2d/)",
-  "generatedAt": "2026-12-02T05:05:04.473Z",
+  "generatedAt": "2026-12-02T06:40:07.427Z",
   "units": {
     "distance": "du (design units). Map, ranges, radii, footprints and speeds use du.",
     "speed": "du/s",
@@ -109,7 +109,8 @@
             "attack_hammer"
           ],
           "productionBuildings": [
-            "rat_hut"
+            "rat_hut",
+            "firework_stand"
           ],
           "unlockableUnits": [
             "giant_rat"
@@ -131,7 +132,8 @@
             "attack_hammer"
           ],
           "productionBuildings": [
-            "barracks"
+            "barracks",
+            "siege_workshop"
           ],
           "unlockableUnits": [],
           "passives": [],
@@ -221,6 +223,42 @@
           "attackInterval": 1,
           "role": "normal",
           "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "bomb_rat",
+          "name": "Bomb Rat",
+          "hp": 20,
+          "moveSpeed": 14,
+          "armor": 0,
+          "attack": 50,
+          "range": 6,
+          "attackInterval": 1,
+          "role": "siege",
+          "radius": 4,
+          "bonuses": [
+            {
+              "kind": "self_destruct"
+            }
+          ],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "battering_ram",
+          "name": "Battering Ram",
+          "hp": 200,
+          "moveSpeed": 4,
+          "armor": 3,
+          "attack": 10,
+          "range": 8,
+          "attackInterval": 5,
+          "role": "siege",
+          "radius": 10,
           "bonuses": [],
           "custom": false,
           "sandboxOnly": false,
@@ -410,10 +448,70 @@
           },
           "weapon": null,
           "produces": "swordsman",
-          "spawnInterval": 12,
+          "spawnInterval": 7,
           "upgrades": [
             "shield_upgrade"
           ],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "firework_stand",
+          "name": "Firework Stand",
+          "category": "production",
+          "cost": {
+            "stone": 30,
+            "straw": 20,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 20
+          },
+          "strikeBonuses": {},
+          "hp": 150,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 40
+          },
+          "weapon": null,
+          "produces": "bomb_rat",
+          "spawnInterval": 15,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "siege_workshop",
+          "name": "Siege Workshop",
+          "category": "production",
+          "cost": {
+            "stone": 30,
+            "straw": 20,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 20
+          },
+          "strikeBonuses": {},
+          "hp": 200,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "battering_ram",
+          "spawnInterval": 10,
+          "upgrades": [],
           "unlockAtSeconds": 0,
           "repairable": true,
           "custom": false
@@ -516,12 +614,12 @@
           "name": "Giant Rat",
           "building": "rat_hut",
           "cost": {
-            "stone": 40,
-            "straw": 0,
+            "stone": 0,
+            "straw": 75,
             "wood": 0
           },
           "seconds": 30,
-          "scope": "building",
+          "scope": "player",
           "effect": {
             "kind": "periodic_replace",
             "every": 5,
@@ -633,7 +731,8 @@
             "attack_hammer"
           ],
           "productionBuildings": [
-            "rat_hut"
+            "rat_hut",
+            "firework_stand"
           ],
           "unlockableUnits": [
             "giant_rat"
@@ -655,7 +754,8 @@
             "attack_hammer"
           ],
           "productionBuildings": [
-            "barracks"
+            "barracks",
+            "siege_workshop"
           ],
           "unlockableUnits": [],
           "passives": [],
@@ -745,6 +845,42 @@
           "attackInterval": 0.75,
           "role": "normal",
           "radius": 6,
+          "bonuses": [],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "bomb_rat",
+          "name": "Bomb Rat",
+          "hp": 20,
+          "moveSpeed": 14,
+          "armor": 0,
+          "attack": 50,
+          "range": 6,
+          "attackInterval": 1,
+          "role": "siege",
+          "radius": 4,
+          "bonuses": [
+            {
+              "kind": "self_destruct"
+            }
+          ],
+          "custom": false,
+          "sandboxOnly": false,
+          "experimental": false
+        },
+        {
+          "id": "battering_ram",
+          "name": "Battering Ram",
+          "hp": 200,
+          "moveSpeed": 4,
+          "armor": 3,
+          "attack": 10,
+          "range": 8,
+          "attackInterval": 5,
+          "role": "siege",
+          "radius": 10,
           "bonuses": [],
           "custom": false,
           "sandboxOnly": false,
@@ -943,6 +1079,66 @@
           "custom": false
         },
         {
+          "id": "firework_stand",
+          "name": "Firework Stand",
+          "category": "production",
+          "cost": {
+            "stone": 30,
+            "straw": 20,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 20
+          },
+          "strikeBonuses": {},
+          "hp": 150,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 40,
+            "h": 40
+          },
+          "weapon": null,
+          "produces": "bomb_rat",
+          "spawnInterval": 15,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
+          "id": "siege_workshop",
+          "name": "Siege Workshop",
+          "category": "production",
+          "cost": {
+            "stone": 30,
+            "straw": 20,
+            "wood": 0
+          },
+          "construction": {
+            "method": "timed",
+            "strikes": 0,
+            "seconds": 20
+          },
+          "strikeBonuses": {},
+          "hp": 200,
+          "armor": 0,
+          "magicResist": 0,
+          "footprint": {
+            "w": 50,
+            "h": 50
+          },
+          "weapon": null,
+          "produces": "battering_ram",
+          "spawnInterval": 10,
+          "upgrades": [],
+          "unlockAtSeconds": 0,
+          "repairable": true,
+          "custom": false
+        },
+        {
           "id": "wood_wall",
           "name": "Wood Wall",
           "category": "wall",
@@ -1040,12 +1236,12 @@
           "name": "Giant Rat",
           "building": "rat_hut",
           "cost": {
-            "stone": 40,
-            "straw": 0,
+            "stone": 0,
+            "straw": 75,
             "wood": 0
           },
           "seconds": 30,
-          "scope": "building",
+          "scope": "player",
           "effect": {
             "kind": "periodic_replace",
             "every": 5,
@@ -1076,8 +1272,8 @@
     }
   },
   "presetHashes": {
-    "baseline": "268f32d3",
-    "test": "225fd26b"
+    "baseline": "17bc408b",
+    "test": "dbebd339"
   },
   "testPresetChanges": [
     {
@@ -1106,13 +1302,6 @@
       "from": 25,
       "to": 15,
       "why": "Lancelot opened ~25 s behind Rat King; build time matched to Rat Hut (15 s).",
-      "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
-    },
-    {
-      "path": "buildings.barracks.spawnInterval",
-      "from": 12,
-      "to": 7,
-      "why": "Swordsmen are slower (7 vs 10 du/s) so spend longer under tower fire; at 8 s Lancelot still lost 10/10 cross matches, at 7 s it won 5/10 (knife-edge — verify by hand).",
       "source": "AI-vs-AI sweep (tools/batch.js) — confirm by human playtest"
     },
     {
@@ -1434,7 +1623,8 @@
       {
         "path": "champions.rat_king.productionBuildings",
         "value": [
-          "rat_hut"
+          "rat_hut",
+          "firework_stand"
         ],
         "status": "confirmed",
         "rationale": ""
@@ -1513,7 +1703,8 @@
       {
         "path": "champions.lancelot.productionBuildings",
         "value": [
-          "barracks"
+          "barracks",
+          "siege_workshop"
         ],
         "status": "confirmed",
         "rationale": ""
@@ -1900,6 +2091,162 @@
         "value": false,
         "status": "provisional",
         "rationale": "Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable."
+      },
+      {
+        "path": "units.bomb_rat.name",
+        "value": "Bomb Rat",
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.hp",
+        "value": 20,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.moveSpeed",
+        "value": 14,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.attack",
+        "value": 50,
+        "status": "confirmed",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.range",
+        "value": 6,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.attackInterval",
+        "value": 1,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.role",
+        "value": "siege",
+        "status": "confirmed",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.radius",
+        "value": 4,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.bonuses.kind",
+        "value": "self_destruct",
+        "status": "confirmed",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.bomb_rat.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range."
+      },
+      {
+        "path": "units.battering_ram.name",
+        "value": "Battering Ram",
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.moveSpeed",
+        "value": 4,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.armor",
+        "value": 3,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.attack",
+        "value": 10,
+        "status": "confirmed",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.range",
+        "value": 8,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.attackInterval",
+        "value": 5,
+        "status": "confirmed",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.role",
+        "value": "siege",
+        "status": "confirmed",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.radius",
+        "value": 10,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.bonuses",
+        "value": [],
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.sandboxOnly",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
+      },
+      {
+        "path": "units.battering_ram.experimental",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers."
       },
       {
         "path": "units.test_hostile.name",
@@ -2631,9 +2978,9 @@
       },
       {
         "path": "buildings.barracks.spawnInterval",
-        "value": 12,
-        "status": "provisional",
-        "rationale": "12 s: swordsman takes 7 tower shots vs the rat's 5, so the slower cadence keeps tower pressure per second similar (0.58 vs 0.5)."
+        "value": 7,
+        "status": "confirmed",
+        "rationale": ""
       },
       {
         "path": "buildings.barracks.upgrades",
@@ -2660,6 +3007,246 @@
         "value": false,
         "status": "provisional",
         "rationale": ""
+      },
+      {
+        "path": "buildings.firework_stand.name",
+        "value": "Firework Stand",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.category",
+        "value": "production",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.cost.stone",
+        "value": 30,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.cost.straw",
+        "value": 20,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.construction.method",
+        "value": "timed",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.construction.seconds",
+        "value": 20,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.hp",
+        "value": 150,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.footprint.w",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.footprint.h",
+        "value": 40,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.produces",
+        "value": "bomb_rat",
+        "status": "confirmed",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.spawnInterval",
+        "value": 15,
+        "status": "confirmed",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.firework_stand.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers."
+      },
+      {
+        "path": "buildings.siege_workshop.name",
+        "value": "Siege Workshop",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.category",
+        "value": "production",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.cost.stone",
+        "value": 30,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.cost.straw",
+        "value": 20,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.cost.wood",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.construction.method",
+        "value": "timed",
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.construction.strikes",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.construction.seconds",
+        "value": 20,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.hp",
+        "value": 200,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.armor",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.magicResist",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.footprint.w",
+        "value": 50,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.footprint.h",
+        "value": 50,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.weapon",
+        "value": null,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.produces",
+        "value": "battering_ram",
+        "status": "confirmed",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.spawnInterval",
+        "value": 10,
+        "status": "confirmed",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.upgrades",
+        "value": [],
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.unlockAtSeconds",
+        "value": 0,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.repairable",
+        "value": true,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
+      },
+      {
+        "path": "buildings.siege_workshop.custom",
+        "value": false,
+        "status": "provisional",
+        "rationale": "Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand."
       },
       {
         "path": "buildings.wood_wall.name",
@@ -3031,139 +3618,139 @@
         "path": "upgrades.giant_rat_upgrade.name",
         "value": "Giant Rat",
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.building",
         "value": "rat_hut",
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.cost.stone",
-        "value": 40,
-        "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "value": 0,
+        "status": "confirmed",
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.cost.straw",
-        "value": 0,
-        "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "value": 75,
+        "status": "confirmed",
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.cost.wood",
         "value": 0,
-        "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "status": "confirmed",
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.seconds",
         "value": 30,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.scope",
-        "value": "building",
-        "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "value": "player",
+        "status": "confirmed",
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.effect.kind",
         "value": "periodic_replace",
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.effect.every",
         "value": 5,
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.effect.unit",
         "value": "giant_rat",
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.giant_rat_upgrade.custom",
         "value": false,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.name",
         "value": "Shield",
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.building",
         "value": "barracks",
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.cost.stone",
         "value": 40,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.cost.straw",
         "value": 0,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.cost.wood",
         "value": 0,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.seconds",
         "value": 30,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.scope",
         "value": "player",
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.effect.kind",
         "value": "unit_armor_set",
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.effect.unit",
         "value": "swordsman",
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.effect.value",
         "value": 5,
         "status": "confirmed",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.effect.applyToExisting",
         "value": true,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       },
       {
         "path": "upgrades.shield_upgrade.custom",
         "value": false,
         "status": "provisional",
-        "rationale": "Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete."
+        "rationale": "Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional."
       }
     ]
   },
@@ -3180,6 +3767,7 @@
     },
     "bonuses": {
       "pack_attack": "+amount attack per `perAllies` allied `allyUnit` units within `radius` du (counted at each attack).",
+      "self_destruct": "The unit dies with its first hit (bomb carrier): attack lands once, then the unit is removed.",
       "structure_attack_add": "+amount attack when hitting structures (walls, towers, production, Nexus)."
     },
     "upgradeEffects": [
@@ -3256,7 +3844,7 @@
       "attackInterval": "s",
       "role": "normal|hostile|siege",
       "radius": "du (collision/footprint; 2D units may overlap)",
-      "bonuses": "[{kind ∈ pack_attack|structure_attack_add, ...}]",
+      "bonuses": "[{kind ∈ pack_attack|self_destruct|structure_attack_add, ...}]",
       "sandboxOnly": "bool"
     },
     "building": {
@@ -3342,7 +3930,11 @@
     },
     {
       "id": "periodic_replace",
-      "rule": "Upgrade effect: on a building with the upgrade, spawn slot N (counted from the building's first spawn) is replaced by effect.unit when N % every == 0 → slots 5, 10, 15 for the Giant Rat."
+      "rule": "Upgrade effect: spawn slot N of a covered building (counted per building from its first spawn) is replaced by effect.unit when N % every == 0 → slots 5, 10, 15. Scope \"player\" covers every building of upgrade.building the side owns, including ones built later (Giant Rat); scope \"building\" covers only the researching building."
+    },
+    {
+      "id": "self_destruct",
+      "rule": "Unit bonus: the unit's first hit lands (attack − armor, floor applies) and the unit dies on that same tick (Bomb Rat). Counted as a detonation, not a tower kill."
     },
     {
       "id": "unit_armor_set",
@@ -3485,6 +4077,24 @@
       "expected": "Identical first-event timings, spawns and Nexus HP for both sides; draw."
     },
     {
+      "id": "S19",
+      "name": "Side-wide Giant Rat",
+      "setup": "Research Giant Rat (75 straw) at one hut, then build a second hut.",
+      "expected": "Straw −75, no stone; slots 5, 10, 15 are Giant Rats at both huts; a second purchase is rejected."
+    },
+    {
+      "id": "S20",
+      "name": "Bomb Rat",
+      "setup": "Bomb Rat reaches a tower that cannot shoot; then 4 bombs vs a base tower and vs a +15 HP tower.",
+      "expected": "50 damage, bomber dies with the bomb (counted as a detonation); 4 bombs kill 200 HP, not 215 HP."
+    },
+    {
+      "id": "S21",
+      "name": "Battering Ram and siege cadence",
+      "setup": "Ram at an enemy tower; Firework Stand and Siege Workshop complete.",
+      "expected": "Ram hits for 10 every 5.0 s and survives; Bomb Rats every 15 s, Rams every 10 s; each champion can only build its own siege building."
+    },
+    {
       "id": "S18",
       "name": "Custom roster round trip",
       "setup": "Add champion + building + unit from templates; export JSON; import; play.",
@@ -3581,7 +4191,7 @@
   "notInGameplayData": "Colors, screen sizes, camera, zoom and input bindings are presentation-only (src/render.js, src/ui.js) and deliberately excluded.",
   "aiObservations": {
     "baseline": {
-      "configHash": "268f32d3",
+      "configHash": "17bc408b",
       "seeds": "1-12",
       "strategy": "balanced vs balanced",
       "aggregate": {
@@ -3597,14 +4207,14 @@
           "avgFirstContact": 140.72083333333333,
           "avgFirstNexusDamageL": null,
           "avgFirstNexusDamageR": null,
-          "avgFirstCrossingL": 161.79000000000002,
-          "avgFirstCrossingR": 153.90833333333333,
+          "avgFirstCrossingL": 174.15,
+          "avgFirstCrossingR": 162.24166666666665,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 12,
             "L_never_damaged_enemy_nexus": 12,
             "R_never_damaged_enemy_nexus": 12,
             "no_nexus_milestone_in_last_300s": 12,
-            "L_never_crossed_bridge": 2
+            "L_never_crossed_bridge": 1
           }
         },
         "lancelot (L) vs lancelot (R)": {
@@ -3616,18 +4226,16 @@
           "byNexusDestroyed": 0,
           "byTimeout": 12,
           "avgLength": 900,
-          "avgFirstContact": 206.23749999999998,
+          "avgFirstContact": 201.07083333333335,
           "avgFirstNexusDamageL": null,
           "avgFirstNexusDamageR": null,
-          "avgFirstCrossingL": 209.66111111111113,
-          "avgFirstCrossingR": 209.8090909090909,
+          "avgFirstCrossingL": 294.4083333333333,
+          "avgFirstCrossingR": 226.4958333333333,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 12,
             "L_never_damaged_enemy_nexus": 12,
             "R_never_damaged_enemy_nexus": 12,
-            "no_nexus_milestone_in_last_300s": 12,
-            "L_never_crossed_bridge": 3,
-            "R_never_crossed_bridge": 1
+            "no_nexus_milestone_in_last_300s": 12
           }
         },
         "rat_king (L) vs lancelot (R)": {
@@ -3639,17 +4247,17 @@
           "byNexusDestroyed": 0,
           "byTimeout": 12,
           "avgLength": 900,
-          "avgFirstContact": 141.59583333333333,
+          "avgFirstContact": 141.42916666666665,
           "avgFirstNexusDamageL": null,
           "avgFirstNexusDamageR": null,
-          "avgFirstCrossingL": 190.25,
-          "avgFirstCrossingR": 209.8090909090909,
+          "avgFirstCrossingL": 195.96818181818182,
+          "avgFirstCrossingR": 226.46666666666667,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 12,
             "L_never_damaged_enemy_nexus": 12,
             "R_never_damaged_enemy_nexus": 12,
             "no_nexus_milestone_in_last_300s": 12,
-            "R_never_crossed_bridge": 1
+            "L_never_crossed_bridge": 1
           }
         },
         "lancelot (L) vs rat_king (R)": {
@@ -3664,14 +4272,14 @@
           "avgFirstContact": 141.35833333333332,
           "avgFirstNexusDamageL": null,
           "avgFirstNexusDamageR": null,
-          "avgFirstCrossingL": 209.66111111111113,
-          "avgFirstCrossingR": 153.90833333333333,
+          "avgFirstCrossingL": 250.06363636363633,
+          "avgFirstCrossingR": 162.24166666666665,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 12,
             "L_never_damaged_enemy_nexus": 12,
             "R_never_damaged_enemy_nexus": 12,
             "no_nexus_milestone_in_last_300s": 12,
-            "L_never_crossed_bridge": 3
+            "L_never_crossed_bridge": 1
           }
         },
         "x_forgewarden (L) vs rat_king (R)": {
@@ -3686,15 +4294,15 @@
           "avgFirstContact": 147.15833333333333,
           "avgFirstNexusDamageL": null,
           "avgFirstNexusDamageR": 146.2,
-          "avgFirstCrossingL": 298.27,
-          "avgFirstCrossingR": 154.79090909090908,
+          "avgFirstCrossingL": 267.715,
+          "avgFirstCrossingR": 141.19,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 11,
             "L_never_damaged_enemy_nexus": 12,
             "R_never_damaged_enemy_nexus": 11,
             "no_nexus_milestone_in_last_300s": 12,
             "L_never_crossed_bridge": 2,
-            "R_never_crossed_bridge": 1
+            "R_never_crossed_bridge": 2
           }
         },
         "rat_king (L) vs x_forgewarden (R)": {
@@ -3709,40 +4317,41 @@
           "avgFirstContact": 147.0875,
           "avgFirstNexusDamageL": 148.25,
           "avgFirstNexusDamageR": null,
-          "avgFirstCrossingL": 171.8272727272727,
+          "avgFirstCrossingL": 140.34444444444443,
           "avgFirstCrossingR": 267.44545454545454,
           "stalls": {
             "both_nexuses_undamaged_until_timeout": 11,
             "L_never_damaged_enemy_nexus": 11,
             "R_never_damaged_enemy_nexus": 12,
             "no_nexus_milestone_in_last_300s": 12,
-            "L_never_crossed_bridge": 1,
+            "L_never_crossed_bridge": 3,
             "R_never_crossed_bridge": 1
           }
         }
       }
     },
     "test": {
-      "configHash": "225fd26b",
+      "configHash": "dbebd339",
       "seeds": "1-12",
       "strategy": "balanced vs balanced",
       "aggregate": {
         "rat_king (L) vs rat_king (R)": {
           "kind": "mirror",
           "matches": 12,
-          "winsL": 3,
-          "winsR": 9,
+          "winsL": 9,
+          "winsR": 3,
           "draws": 0,
-          "byNexusDestroyed": 7,
-          "byTimeout": 5,
-          "avgLength": 646.6666666666666,
+          "byNexusDestroyed": 12,
+          "byTimeout": 0,
+          "avgLength": 582.9,
           "avgFirstContact": 140.72083333333333,
-          "avgFirstNexusDamageL": 282.6666666666667,
-          "avgFirstNexusDamageR": 275.4375,
+          "avgFirstNexusDamageL": 474.5,
+          "avgFirstNexusDamageR": 505.03888888888895,
           "avgFirstCrossingL": 142.71666666666667,
           "avgFirstCrossingR": 142.24166666666667,
           "stalls": {
-            "no_nexus_milestone_in_last_300s": 5
+            "R_never_damaged_enemy_nexus": 3,
+            "L_never_damaged_enemy_nexus": 2
           }
         },
         "lancelot (L) vs lancelot (R)": {
@@ -3753,10 +4362,10 @@
           "draws": 0,
           "byNexusDestroyed": 12,
           "byTimeout": 0,
-          "avgLength": 332.3,
+          "avgLength": 341.79999999999995,
           "avgFirstContact": 180.70000000000002,
-          "avgFirstNexusDamageL": 245.82083333333333,
-          "avgFirstNexusDamageR": 245.53750000000005,
+          "avgFirstNexusDamageL": 255.73749999999995,
+          "avgFirstNexusDamageR": 255.45416666666674,
           "avgFirstCrossingL": 182.92500000000004,
           "avgFirstCrossingR": 182.58749999999998,
           "stalls": {}
@@ -3764,34 +4373,38 @@
         "rat_king (L) vs lancelot (R)": {
           "kind": "cross",
           "matches": 12,
-          "winsL": 5,
-          "winsR": 7,
+          "winsL": 1,
+          "winsR": 11,
           "draws": 0,
           "byNexusDestroyed": 12,
           "byTimeout": 0,
-          "avgLength": 348.4416666666666,
+          "avgLength": 364.66249999999997,
           "avgFirstContact": 141.97916666666669,
-          "avgFirstNexusDamageL": 276.3541666666667,
-          "avgFirstNexusDamageR": 246.7416666666667,
+          "avgFirstNexusDamageL": 395.6,
+          "avgFirstNexusDamageR": 256.65833333333336,
           "avgFirstCrossingL": 142.71666666666667,
           "avgFirstCrossingR": 182.58749999999998,
-          "stalls": {}
+          "stalls": {
+            "L_never_damaged_enemy_nexus": 11
+          }
         },
         "lancelot (L) vs rat_king (R)": {
           "kind": "cross (side-swapped)",
           "matches": 12,
-          "winsL": 7,
-          "winsR": 5,
+          "winsL": 10,
+          "winsR": 2,
           "draws": 0,
           "byNexusDestroyed": 12,
           "byTimeout": 0,
-          "avgLength": 347.46666666666664,
+          "avgLength": 376.87083333333334,
           "avgFirstContact": 141.75000000000003,
-          "avgFirstNexusDamageL": 246.42916666666667,
-          "avgFirstNexusDamageR": 275.12083333333334,
+          "avgFirstNexusDamageL": 257.5125,
+          "avgFirstNexusDamageR": 422.725,
           "avgFirstCrossingL": 182.92083333333335,
           "avgFirstCrossingR": 142.24166666666667,
-          "stalls": {}
+          "stalls": {
+            "R_never_damaged_enemy_nexus": 10
+          }
         },
         "x_forgewarden (L) vs rat_king (R)": {
           "kind": "experimental",
@@ -3801,10 +4414,10 @@
           "draws": 0,
           "byNexusDestroyed": 12,
           "byTimeout": 0,
-          "avgLength": 399.65416666666664,
+          "avgLength": 632.7666666666667,
           "avgFirstContact": 147.15833333333333,
           "avgFirstNexusDamageL": null,
-          "avgFirstNexusDamageR": 252.7708333333334,
+          "avgFirstNexusDamageR": 476.50833333333327,
           "avgFirstCrossingL": 268.3,
           "avgFirstCrossingR": 142.24166666666667,
           "stalls": {
@@ -3819,9 +4432,9 @@
           "draws": 0,
           "byNexusDestroyed": 12,
           "byTimeout": 0,
-          "avgLength": 401.08333333333326,
+          "avgLength": 651.3791666666666,
           "avgFirstContact": 147.0875,
-          "avgFirstNexusDamageL": 253.77916666666667,
+          "avgFirstNexusDamageL": 505.92499999999995,
           "avgFirstNexusDamageR": null,
           "avgFirstCrossingL": 142.71666666666667,
           "avgFirstCrossingR": 267.6166666666667,

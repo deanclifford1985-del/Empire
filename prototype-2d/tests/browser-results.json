@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-02T05:45:04.473Z",
+  "ranAt": "2026-12-02T06:40:48.631Z",
   "url": "file:///home/user/Empire/prototype-2d/index.html",
   "passed": 40,
   "total": 40,
@@ -55,7 +55,7 @@
       "detail": ""
     },
     {
-      "name": "Giant Rat upgrade started with U",
+      "name": "Giant Rat upgrade (75 straw) started with U",
       "ok": true,
       "detail": ""
     },
@@ -72,7 +72,7 @@
     {
       "name": "full human-vs-AI match finished",
       "ok": true,
-      "detail": "{\"winner\":\"R\",\"decidedBy\":\"nexus_destroyed\",\"elapsed\":349.9}"
+      "detail": "{\"winner\":\"R\",\"decidedBy\":\"nexus_destroyed\",\"elapsed\":352.15}"
     },
     {
       "name": "end-of-match card shown",
@@ -87,12 +87,12 @@
     {
       "name": "replayable match config downloaded (seed, sides, config, human commands)",
       "ok": true,
-      "detail": "50 commands"
+      "detail": "49 commands"
     },
     {
       "name": "loaded match config replays to the identical result",
       "ok": true,
-      "detail": "[\"R\",\"nexus_destroyed\",349.9]"
+      "detail": "[\"R\",\"nexus_destroyed\",352.15]"
     },
     {
       "name": "side swap: Lancelot human on the right, Rat King AI left; Enter places default Nexus",
@@ -102,7 +102,7 @@
     {
       "name": "Lancelot (right) built Barracks and researched Shield in a full match",
       "ok": true,
-      "detail": "{\"winner\":\"R\",\"built\":{\"nexus\":1,\"barracks\":3,\"archer_tower\":2},\"upgrades\":{\"shield_upgrade\":true}}"
+      "detail": "{\"winner\":\"R\",\"built\":{\"nexus\":1,\"barracks\":1,\"archer_tower\":1,\"siege_workshop\":1},\"upgrades\":{\"shield_upgrade\":true}}"
     },
     {
       "name": "sandbox: placed two walls (rotated) sealing the bridge → route blocked, breach mode",
@@ -177,12 +177,12 @@
     {
       "name": "custom champion + unit playable in a full match (passive unit_hp_mult 1.2 applied)",
       "ok": true,
-      "detail": "{\"spawned\":{\"qa_ogre\":161},\"hp\":144,\"res\":\"nexus_destroyed\"}"
+      "detail": "{\"spawned\":{\"bomb_rat\":75,\"qa_ogre\":40},\"hp\":144,\"res\":\"nexus_destroyed\"}"
     },
     {
       "name": "AI vs AI batch ran headless and shows aggregate",
       "ok": true,
-      "detail": "Aggregate (6 matches)Decided by Nexus destruction5Draws0Wins by sideleft 3 · right 3Wins by faction (wins/games)rat_king 4/8 · lancelot 2/4Decided bynexus_destr"
+      "detail": "Aggregate (6 matches)Decided by Nexus destruction6Draws0Wins by sideleft 3 · right 3Wins by faction (wins/games)rat_king 4/8 · lancelot 2/4Decided bynexus_destr"
     },
     {
       "name": "AI vs AI CSV downloaded",

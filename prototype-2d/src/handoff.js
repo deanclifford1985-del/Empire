@@ -34,7 +34,8 @@
     { id: 'incomplete', rule: 'Incomplete structures never fire or spawn.' },
     { id: 'repair', rule: 'A strike on an own complete, damaged, repairable structure pays match.repair.cost and restores amountPerStrike HP (capped at max HP). Nexus repair only if match.repair.nexusRepairable.' },
     { id: 'production', rule: 'A complete production building spawns its unit every spawnInterval seconds (first spawn one full interval after completion). Units spawn at the free cell next to the building nearest the enemy and march immediately.' },
-    { id: 'periodic_replace', rule: 'Upgrade effect: on a building with the upgrade, spawn slot N (counted from the building\'s first spawn) is replaced by effect.unit when N % every == 0 → slots 5, 10, 15 for the Giant Rat.' },
+    { id: 'periodic_replace', rule: 'Upgrade effect: spawn slot N of a covered building (counted per building from its first spawn) is replaced by effect.unit when N % every == 0 → slots 5, 10, 15. Scope "player" covers every building of upgrade.building the side owns, including ones built later (Giant Rat); scope "building" covers only the researching building.' },
+    { id: 'self_destruct', rule: 'Unit bonus: the unit\'s first hit lands (attack − armor, floor applies) and the unit dies on that same tick (Bomb Rat). Counted as a detonation, not a tower kill.' },
     { id: 'unit_armor_set', rule: 'Upgrade effect: units of effect.unit spawned after completion get armor = value; if applyToExisting, living units are changed when research completes.' },
     { id: 'pack_attack', rule: 'Unit bonus: +amount attack per perAllies allied allyUnit units within radius du (centre to centre, self excluded), counted at each attack.' },
     { id: 'role_normal', rule: 'Normal units march to the enemy Nexus along the shortest route, pass enemy troops, and ignore towers and production buildings. They attack only the Nexus — and an enemy wall when no open route to the Nexus exists (breach mode; walls cost match.wallBreachCellCost cells of path, so they breach the cheapest point).' },
@@ -64,6 +65,9 @@
     { id: 'S15', name: 'Timeout', setup: '20 s time limit with equal / unequal Nexus HP and with timeoutRule draw.', expected: 'timeout_equal_nexus_hp_draw; timeout_higher_nexus_hp; timeout_draw_rule. Undamaged Nexuses raise a stall flag.' },
     { id: 'S16', name: 'Roles', setup: 'Opposing rats meet; rat passes an enemy hut; hostile test unit meets a rat; siege test unit near tower + wall.', expected: 'Rats pass unharmed; hut untouched; hostile attacks the rat; siege hits tower, then wall, then Nexus.' },
     { id: 'S17', name: 'Mirror symmetry', setup: 'Mirror match with identical AI random streams.', expected: 'Identical first-event timings, spawns and Nexus HP for both sides; draw.' },
+    { id: 'S19', name: 'Side-wide Giant Rat', setup: 'Research Giant Rat (75 straw) at one hut, then build a second hut.', expected: 'Straw −75, no stone; slots 5, 10, 15 are Giant Rats at both huts; a second purchase is rejected.' },
+    { id: 'S20', name: 'Bomb Rat', setup: 'Bomb Rat reaches a tower that cannot shoot; then 4 bombs vs a base tower and vs a +15 HP tower.', expected: '50 damage, bomber dies with the bomb (counted as a detonation); 4 bombs kill 200 HP, not 215 HP.' },
+    { id: 'S21', name: 'Battering Ram and siege cadence', setup: 'Ram at an enemy tower; Firework Stand and Siege Workshop complete.', expected: 'Ram hits for 10 every 5.0 s and survives; Bomb Rats every 15 s, Rams every 10 s; each champion can only build its own siege building.' },
     { id: 'S18', name: 'Custom roster round trip', setup: 'Add champion + building + unit from templates; export JSON; import; play.', expected: 'Imports cleanly; custom unit spawns in a full match. Invalid imports (missing ref, negative HP, unknown passive, no schema, duplicate id, bad JSON) rejected, roster untouched.' }
   ];
 

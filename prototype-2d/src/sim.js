@@ -61,7 +61,7 @@
           gathered: { stone: 0, straw: 0, wood: 0 },
           built: {}, placed: {}, unitsSpawned: {}, unitsLost: {}, kills: 0,
           unitDamage: { nexus: 0, structures: 0, walls: 0, units: 0 }, towerDamage: 0, towerShots: 0, towerKills: 0,
-          strikes: { build: 0, gather: 0, repair: 0 }, stuckUnitTicks: 0
+          strikes: { build: 0, gather: 0, repair: 0 }, stuckUnitTicks: 0, detonations: 0
         },
         firsts: { tower: null, production: null, spawn: null, bridgeCrossing: null, nexusDamage: null, contact: null },
         nexusMilestone: 10
@@ -327,8 +327,11 @@
       const def = defs.buildings.get(s.def), S = sim.sides[s.side];
       s.spawnCount += 1;
       let unitId = def.produces;
-      for (const gid of Object.keys(s.upgradesDone)) {
-        const g = defs.upgrades.get(gid);
+      // periodic_replace: building-scoped upgrades live on the hut; player-scoped ones cover
+      // every building of the upgrade's building type. Slots count per building.
+      const replaceUps = Object.keys(s.upgradesDone).map(id => defs.upgrades.get(id))
+        .concat(Object.keys(S.upgrades).map(id => defs.upgrades.get(id)).filter(g => g.building === s.def));
+      for (const g of replaceUps) {
         if (g.effect.kind === 'periodic_replace' && s.spawnCount % g.effect.every === 0) unitId = g.effect.unit;
       }
       const enemyNx = sim.byId.get(sim.sides[S.enemy].nexusId);
@@ -433,6 +436,12 @@
       const atk = unitAttackValue(u, t);
       queueDamage(u, t, atk, 'unit');
       u.cd = u.intervalTicks;
+      if (defs.units.get(u.def).bonuses.some(b => b.kind === 'self_destruct')) {
+        // The bomb goes off with its carrier: the unit dies on the same tick its damage lands.
+        u.hp = 0; u.detonated = true;
+        sim.sides[u.side].stats.detonations = (sim.sides[u.side].stats.detonations || 0) + 1;
+        fx({ type: 'death', x: u.x, y: u.y, side: u.side, r: 18 });
+      }
     }
     function acquireHostile(u) {
       const S = sim.sides[u.side];
@@ -931,7 +940,8 @@
           side: k, champion: S.champion, faction: S.faction, controller: S.controller, strategy: S.strategy,
           nexusHp: nx ? Math.max(0, nx.hp) : null, nexusPos: nx ? { x: nx.x, y: nx.y } : null,
           resourcesLeft: FF.clone(S.res), startResources: FF.clone(S.startResources),
-          firsts: FF.clone(S.firsts), stats: FF.clone(S.stats), unitsAlive: alive, upgrades: Object.keys(S.upgrades)
+          firsts: FF.clone(S.firsts), stats: FF.clone(S.stats), unitsAlive: alive,
+          upgrades: Object.keys(S.upgrades).concat(sim.ents.filter(e => e.kind === 'structure' && e.side === k).flatMap(e => Object.keys(e.upgradesDone).map(g => g + '@' + e.def + '#' + e.id)))
         };
       };
       return {

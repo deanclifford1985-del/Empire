@@ -51,9 +51,10 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail: de
 
   // Gather straw by right-click until 30 straw
   async function gather(res, need) {
-    for (let guard = 0; guard < 40; guard++) {
+    for (let guard = 0; guard < 80; guard++) {
       const have = await sim('return s.sides.L.res[arg]', res); if (have >= need) return have;
       const node = await sim('const c=s.byId.get(s.sides.L.championId); return s.ents.filter(e=>e.kind==="resource"&&e.res===arg&&e.amount>0&&e.platform==="L").sort((a,b)=>Math.hypot(a.x-c.x,a.y-c.y)-Math.hypot(b.x-c.x,b.y-c.y)).map(e=>({x:e.x,y:e.y,id:e.id}))[0]', res);
+      if (!node) { await page.evaluate(() => { for (let i = 0; i < 400; i++) window.FFUI.stepOnce(true); }); continue; } // wait for respawn
       const q = await toScreen(node.x, node.y);
       await page.mouse.click(q.x, q.y, { button: 'right' });
       await page.evaluate(() => { const g = window.FFUI.state.game; for (let i = 0; i < 4000 && g.sim.byId.get(g.sim.sides.L.championId).work; i++) window.FFUI.stepOnce(true); });
@@ -98,11 +99,11 @@ function check(name, cond, detail) { results.push({ name, ok: !!cond, detail: de
   await ff(20 * 40);
   await page.screenshot({ path: path.join(SHOTS, '01-skirmish-opening.png') });
   // Upgrade via U once hut complete and stone available
-  await gather('stone', 40);
+  await gather('straw', 75);
   await page.evaluate(() => { window.FFUI.state.game.selectedId = 0; window.FFUI.state.game.sim.paused = false; });
   await page.keyboard.press('u');
-  const upg = await sim('return s.ents.filter(e=>e.def==="rat_hut"&&e.side==="L").some(e=>e.research||e.upgradesDone.giant_rat_upgrade)');
-  check('Giant Rat upgrade started with U', upg);
+  const upg = await sim('return s.ents.filter(e=>e.def==="rat_hut"&&e.side==="L").some(e=>e.research) || !!s.sides.L.upgrades.giant_rat_upgrade');
+  check('Giant Rat upgrade (75 straw) started with U', upg);
   // Pause check in the live page
   await page.keyboard.press('p');
   const before = await sim('return JSON.stringify(s.ents.map(e=>[e.id,e.x,e.y,e.progress,e.spawnTimer]))+s.tickCount');

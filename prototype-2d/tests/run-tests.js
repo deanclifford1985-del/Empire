@@ -213,21 +213,77 @@ test('Rat Hut: requires no hammer, completes on its own, spawns every 10.0 s and
   eq(champ(sim).lastWorkEnd && champ(sim).lastWorkEnd.reason, 'needs_hammer', 'reason recorded');
 });
 
-test('Giant Rat: an upgraded hut makes spawn slots 5, 10 and 15 Giant Rats', () => {
+test('Giant Rat: one 75-straw upgrade covers every Rat Hut (built before or after); slots 5, 10, 15 are Giant Rats', () => {
   const sim = setup();
   bigNexus(sim, 'R');
   const r = sim.command('L', { type: 'sbPlace', building: 'rat_hut', x: 100, y: 300, complete: true });
   const g = sim.command('L', { type: 'upgrade', structureId: r.id, upgradeId: 'giant_rat_upgrade' });
   check(g.ok, 'upgrade started');
-  eq(sim.sides.L.res.stone, 960, '40 stone debited for upgrade');
-  const slots = [];
+  eq(sim.sides.L.res.straw, 925, '75 straw debited for upgrade');
+  eq(sim.sides.L.res.stone, 1000, 'no stone charged');
+  run(sim, 600); // research completes (30 s)
+  check(sim.sides.L.upgrades.giant_rat_upgrade, 'upgrade is side-wide');
+  const r2 = sim.command('L', { type: 'sbPlace', building: 'rat_hut', x: 100, y: 100, complete: true });
+  const slots = { [r.id]: [], [r2.id]: [] };
   until(sim, () => {
-    for (const e of sim.ents) if (e.kind === 'unit' && e.side === 'L' && e.spawnSlot && !slots[e.spawnSlot]) slots[e.spawnSlot] = e.def;
-    return slots.length > 16;
-  }, 20000);
-  const giants = slots.map((d, i) => d === 'giant_rat' ? i : null).filter(x => x !== null);
-  eq(giants.join(','), '5,10,15', 'giant slots');
-  eq(slots.filter(d => d === 'rat').length, 13, 'all other slots 1-16 are regular rats');
+    for (const e of sim.ents) if (e.kind === 'unit' && e.side === 'L' && e.spawnSlot && slots[e.fromBuilding] && !slots[e.fromBuilding][e.spawnSlot]) slots[e.fromBuilding][e.spawnSlot] = e.def;
+    return slots[r2.id].length > 16;
+  }, 30000);
+  for (const [id, name] of [[r.id, 'first hut'], [r2.id, 'hut built after the upgrade']]) {
+    const giants = slots[id].map((d, i) => d === 'giant_rat' ? i : null).filter(x => x !== null);
+    eq(giants.filter(i => i <= 16).join(','), '5,10,15', name + ' giant slots');
+  }
+  eq(sim.command('L', { type: 'upgrade', structureId: r2.id, upgradeId: 'giant_rat_upgrade' }).reason, 'already_upgraded', 'cannot buy it twice');
+});
+
+test('Bomb Rat: siege bomb carrier deals 50 to a tower and dies with the bomb; Health Hammer HP survives one more bomb', () => {
+  const sim = setup();
+  const tower = sim.byId.get(sim.command('R', { type: 'sbPlace', building: 'archer_tower', x: 1060, y: 280, complete: true }).id);
+  sim.command('R', { type: 'sbSetStat', id: tower.id, stat: 'bonusAttack', value: -1000 }); // tower can't shoot back
+  const b = sim.byId.get(sim.command('L', { type: 'sbSpawn', unit: 'bomb_rat', x: 1010, y: 200 }).id);
+  eq(b.speed, 14, 'bomb rat 14 du/s (faster than the 10 du/s rat; provisional value)');
+  until(sim, () => tower.hp < tower.maxHp, 2000);
+  eq(tower.maxHp - tower.hp, 50, 'one bomb = 50 damage');
+  check(b.removed, 'the bomber died with its bomb');
+  eq(sim.sides.L.stats.detonations, 1, 'detonation counted');
+  eq(sim.sides.L.stats.unitsLost.bomb_rat, 1, 'counted as a unit lost');
+  const four = (bonusHp) => {
+    const s2 = setup(); const t = s2.byId.get(s2.command('R', { type: 'sbPlace', building: 'archer_tower', x: 1060, y: 280, complete: true }).id);
+    s2.command('R', { type: 'sbSetStat', id: t.id, stat: 'bonusAttack', value: -1000 });
+    if (bonusHp) { s2.command('R', { type: 'sbSetStat', id: t.id, stat: 'maxHp', value: t.maxHp + bonusHp }); s2.command('R', { type: 'sbSetStat', id: t.id, stat: 'hp', value: t.hp + bonusHp }); }
+    for (let i = 0; i < 4; i++) s2.command('L', { type: 'sbSpawn', unit: 'bomb_rat', x: 1000 + i * 3, y: 200 });
+    until(s2, () => s2.sides.L.stats.detonations >= 4 || t.removed, 3000);
+    return t.removed;
+  };
+  check(four(0), '4 bombs destroy a base 200 HP tower');
+  check(!four(15), '4 bombs do not destroy a tower with +15 Health Hammer HP');
+});
+
+test('Battering Ram: siege unit hits towers and buildings for 10 every 5 s', () => {
+  const sim = setup({ L: 'lancelot', R: 'rat_king' });
+  const tower = sim.byId.get(sim.command('R', { type: 'sbPlace', building: 'archer_tower', x: 1060, y: 280, complete: true }).id);
+  sim.command('R', { type: 'sbSetStat', id: tower.id, stat: 'bonusAttack', value: -1000 });
+  const ram = sim.byId.get(sim.command('L', { type: 'sbSpawn', unit: 'battering_ram', x: 1015, y: 230 }).id);
+  eq(ram.speed, 4, 'ram 4 du/s (provisional "super slow")');
+  const hits = [];
+  until(sim, () => { if (tower.hp < tower.maxHp - hits.length * 10) hits.push(sim.tickCount); return hits.length >= 3; }, 6000);
+  eq(tower.maxHp - tower.hp, 30, 'three hits = 30 damage (10 each)');
+  eq(hits.map((t, i) => i ? (t - hits[i - 1]) / sim.tps : 0).slice(1).join(','), '5,5', 'one hit every 5 s');
+  check(!ram.removed, 'the ram survives hitting');
+});
+
+test('Siege production: Firework Stand spawns a Bomb Rat every 15 s, Siege Workshop a Ram every 10 s', () => {
+  for (const [champ, bid, unit, every] of [['rat_king', 'firework_stand', 'bomb_rat', 15], ['lancelot', 'siege_workshop', 'battering_ram', 10]]) {
+    const sim = setup({ L: champ });
+    const r = sim.command('L', { type: 'place', building: bid, x: 100, y: 300 });
+    check(r.ok, champ + ' can build ' + bid);
+    const b = sim.byId.get(r.id); until(sim, () => b.complete, 2000);
+    const t0 = sim.tickCount, spawns = [];
+    until(sim, () => { const n = sim.sides.L.stats.unitsSpawned[unit] || 0; if (n > spawns.length) spawns.push(sim.tickCount); return spawns.length >= 3; }, 5000);
+    eq(spawns.map(t => (t - t0) / sim.tps).join(','), [every, every * 2, every * 3].join(','), bid + ' spawn times (s)');
+    const other = champ === 'rat_king' ? 'siege_workshop' : 'firework_stand';
+    eq(sim.command('L', { type: 'place', building: other, x: 100, y: 100 }).reason, 'not_available_to_champion', champ + ' cannot build ' + other);
+  }
 });
 
 test('Giant Rat: +1 attack per two nearby regular rats (4 rats → +2)', () => {

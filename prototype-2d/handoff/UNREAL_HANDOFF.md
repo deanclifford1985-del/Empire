@@ -4,7 +4,7 @@
 
 | File | Use |
 |---|---|
-| `handoff/balance.json` | The single source of numbers. Use `presets.test` for the first 3D build and keep `presets.baseline` for A/B. Also holds `rules` (precise behaviour), `scenarios` (S01–S18 acceptance tests with expected outcomes), `schema` (units and references), `fieldStatus` (confirmed/proposed/provisional per value) and `testPresetChanges`. |
+| `handoff/balance.json` | The single source of numbers. Use `presets.test` for the first 3D build and keep `presets.baseline` for A/B. Also holds `rules` (precise behaviour), `scenarios` (S01–S21 acceptance tests with expected outcomes), `schema` (units and references), `fieldStatus` (confirmed/proposed/provisional per value) and `testPresetChanges`. |
 | `handoff/BALANCE_CHANGELOG.md` | Which numbers are yours, which are temporary and which changed in testing, with the reasons. |
 | `handoff/ai-results/*.csv/json` | Raw AI-vs-AI results to compare the 3D build against. |
 | `handoff/empty_template.json` | Templates for new champions, units, buildings and upgrades. |
@@ -26,7 +26,8 @@ Use the `units` block. Distances, ranges, radii and footprints are **du**, speed
 Every `fieldStatus` row marked `provisional`, especially:
 
 - tower base stats (the test preset has a 3 s interval)
-- all Barracks numbers
+- Barracks cost and build time (the 7 s spawn is confirmed)
+- Bomb Rat HP/speed/range, Battering Ram HP/speed/armor, Firework Stand and Siege Workshop cost/build/HP
 - the Rat Hut as a timed build
 - wall costs and HP, and wood as a resource
 - the stone-wall unlock at 4:00
@@ -36,7 +37,7 @@ Every `fieldStatus` row marked `provisional`, especially:
 - the timeout rule
 - friendly walls acting as gates.
 
-The Lancelot result is knife-edge on the Barracks spawn interval (7 s vs 8 s). The Forgewarden/Stone Golem pair is experimental and currently loses every AI match.
+With siege added, Lancelot wins 21/24 AI cross matches, and siege almost never destroys a tower yet (see the changelog). The Forgewarden/Stone Golem pair is experimental and currently loses every AI match.
 
 ## Where the 2D test can mislead the 3D build
 
@@ -56,4 +57,4 @@ The Lancelot result is knife-edge on the Barracks spawn interval (7 s vs 8 s). T
 
 ## Acceptance checks to port
 
-Implement `scenarios` S01–S18 in `balance.json` as automated tests in Unreal. They mirror `prototype-2d/tests/run-tests.js`, which passes 26/26 in the 2D build.
+Implement `scenarios` S01–S21 in `balance.json` as automated tests in Unreal. They mirror `prototype-2d/tests/run-tests.js`, which passes 29/29 in the 2D build.

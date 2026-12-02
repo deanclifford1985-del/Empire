@@ -34,6 +34,7 @@
     // Unit bonuses the sim supports.
     bonuses: {
       pack_attack: '+amount attack per `perAllies` allied `allyUnit` units within `radius` du (counted at each attack).',
+      self_destruct: 'The unit dies with its first hit (bomb carrier): attack lands once, then the unit is removed.',
       structure_attack_add: '+amount attack when hitting structures (walls, towers, production, Nexus).'
     }
   };
@@ -79,13 +80,13 @@
       {
         id: 'rat_king', name: 'Rat King', moveSpeed: 20, hp: 200, armor: 0, radius: 8,
         starterTools: ['health_hammer', 'attack_hammer'],
-        productionBuildings: ['rat_hut'], unlockableUnits: ['giant_rat'],
+        productionBuildings: ['rat_hut', 'firework_stand'], unlockableUnits: ['giant_rat'],
         passives: [], custom: false, experimental: false, note: ''
       },
       {
         id: 'lancelot', name: 'Lancelot', moveSpeed: 16, hp: 200, armor: 0, radius: 8,
         starterTools: ['health_hammer', 'attack_hammer'],
-        productionBuildings: ['barracks'], unlockableUnits: [],
+        productionBuildings: ['barracks', 'siege_workshop'], unlockableUnits: [],
         passives: [], custom: false, experimental: false, note: ''
       },
       {
@@ -107,6 +108,10 @@
       { id: 'giant_rat', name: 'Giant Rat', hp: 150, moveSpeed: 10, armor: 1, attack: 5, range: 10, attackInterval: 1.0, role: 'normal', radius: 9,
         bonuses: [{ kind: 'pack_attack', allyUnit: 'rat', perAllies: 2, amount: 1, radius: 60 }], custom: false, sandboxOnly: false, experimental: false },
       { id: 'swordsman', name: 'Swordsman', hp: 50, moveSpeed: 7, armor: 2, attack: 3, range: 10, attackInterval: 1.0, role: 'normal', radius: 6, bonuses: [], custom: false, sandboxOnly: false, experimental: false },
+      { id: 'bomb_rat', name: 'Bomb Rat', hp: 20, moveSpeed: 14, armor: 0, attack: 50, range: 6, attackInterval: 1.0, role: 'siege', radius: 4,
+        bonuses: [{ kind: 'self_destruct' }], custom: false, sandboxOnly: false, experimental: false },
+      { id: 'battering_ram', name: 'Battering Ram', hp: 200, moveSpeed: 4, armor: 3, attack: 10, range: 8, attackInterval: 5.0, role: 'siege', radius: 10,
+        bonuses: [], custom: false, sandboxOnly: false, experimental: false },
       { id: 'test_hostile', name: 'Test Hostile (sandbox)', hp: 60, moveSpeed: 12, armor: 0, attack: 6, range: 10, attackInterval: 1.0, role: 'hostile', radius: 6, bonuses: [], custom: false, sandboxOnly: true, experimental: false },
       { id: 'test_siege', name: 'Test Siege (sandbox)', hp: 120, moveSpeed: 6, armor: 2, attack: 8, range: 12, attackInterval: 1.5, role: 'siege', radius: 8, bonuses: [], custom: false, sandboxOnly: true, experimental: false },
       { id: 'x_stone_golem', name: 'Stone Golem (EXPERIMENTAL)', hp: 140, moveSpeed: 5, armor: 3, attack: 6, range: 10, attackInterval: 1.5, role: 'normal', radius: 10,
@@ -129,7 +134,15 @@
       { id: 'barracks', name: 'Barracks', category: 'production', cost: { stone: 0, straw: 40, wood: 0 },
         construction: { method: 'timed', strikes: 0, seconds: 25 }, strikeBonuses: {},
         hp: 250, armor: 0, magicResist: 0, footprint: { w: 50, h: 50 }, weapon: null,
-        produces: 'swordsman', spawnInterval: 12, upgrades: ['shield_upgrade'], unlockAtSeconds: 0, repairable: true, custom: false },
+        produces: 'swordsman', spawnInterval: 7, upgrades: ['shield_upgrade'], unlockAtSeconds: 0, repairable: true, custom: false },
+      { id: 'firework_stand', name: 'Firework Stand', category: 'production', cost: { stone: 30, straw: 20, wood: 0 },
+        construction: { method: 'timed', strikes: 0, seconds: 20 }, strikeBonuses: {},
+        hp: 150, armor: 0, magicResist: 0, footprint: { w: 40, h: 40 }, weapon: null,
+        produces: 'bomb_rat', spawnInterval: 15, upgrades: [], unlockAtSeconds: 0, repairable: true, custom: false },
+      { id: 'siege_workshop', name: 'Siege Workshop', category: 'production', cost: { stone: 30, straw: 20, wood: 0 },
+        construction: { method: 'timed', strikes: 0, seconds: 20 }, strikeBonuses: {},
+        hp: 200, armor: 0, magicResist: 0, footprint: { w: 50, h: 50 }, weapon: null,
+        produces: 'battering_ram', spawnInterval: 10, upgrades: [], unlockAtSeconds: 0, repairable: true, custom: false },
       { id: 'wood_wall', name: 'Wood Wall', category: 'wall', cost: { stone: 0, straw: 0, wood: 10 },
         construction: { method: 'strikes', strikes: 5, seconds: 0 }, strikeBonuses: {},
         hp: 100, armor: 0, magicResist: 0, footprint: { w: 40, h: 10 }, weapon: null,
@@ -144,7 +157,7 @@
         produces: 'x_stone_golem', spawnInterval: 25, upgrades: [], unlockAtSeconds: 0, repairable: true, custom: true, experimental: true }
     ],
     upgrades: [
-      { id: 'giant_rat_upgrade', name: 'Giant Rat', building: 'rat_hut', cost: { stone: 40, straw: 0, wood: 0 }, seconds: 30, scope: 'building',
+      { id: 'giant_rat_upgrade', name: 'Giant Rat', building: 'rat_hut', cost: { stone: 0, straw: 75, wood: 0 }, seconds: 30, scope: 'player',
         effect: { kind: 'periodic_replace', every: 5, unit: 'giant_rat' }, custom: false },
       { id: 'shield_upgrade', name: 'Shield', building: 'barracks', cost: { stone: 40, straw: 0, wood: 0 }, seconds: 30, scope: 'player',
         effect: { kind: 'unit_armor_set', unit: 'swordsman', value: 5, applyToExisting: true }, custom: false }
@@ -169,7 +182,12 @@
     'units.giant_rat.hp', 'units.giant_rat.attack', 'units.giant_rat.bonuses.kind', 'units.giant_rat.bonuses.perAllies', 'units.giant_rat.bonuses.amount', 'units.giant_rat.bonuses.allyUnit',
     'units.giant_rat.role',
     'units.swordsman.hp', 'units.swordsman.moveSpeed', 'units.swordsman.attack', 'units.swordsman.armor', 'units.swordsman.role',
-    'upgrades.giant_rat_upgrade.effect', 'upgrades.shield_upgrade.effect.value', 'upgrades.shield_upgrade.effect.unit',
+    'upgrades.giant_rat_upgrade.effect', 'upgrades.giant_rat_upgrade.cost', 'upgrades.giant_rat_upgrade.scope', 'upgrades.shield_upgrade.effect.value',
+    'units.bomb_rat.attack', 'units.bomb_rat.role', 'units.bomb_rat.bonuses',
+    'units.battering_ram.attack', 'units.battering_ram.attackInterval', 'units.battering_ram.role',
+    'buildings.firework_stand.produces', 'buildings.firework_stand.spawnInterval',
+    'buildings.siege_workshop.produces', 'buildings.siege_workshop.spawnInterval',
+    'buildings.barracks.spawnInterval', 'upgrades.shield_upgrade.effect.unit',
     'upgrades.shield_upgrade.effect.kind'
   ];
   const PROPOSED = ['match.platformWidth', 'match.platformHeight'];
@@ -192,13 +210,16 @@
     'buildings.rat_hut.construction': 'Rat Hut "requires no hammer": modelled as timed self-construction (15 s) after paying.',
     'buildings.barracks.cost': '40 straw: swordsmen are tankier than rats so the building costs a third more.',
     'buildings.barracks.construction': '25 s timed: "construction time" is the brief\'s wording, so timed like the Rat Hut but longer.',
-    'buildings.barracks.spawnInterval': '12 s: swordsman takes 7 tower shots vs the rat\'s 5, so the slower cadence keeps tower pressure per second similar (0.58 vs 0.5).',
     'buildings.wood_wall': 'Wood first (10 wood, 5 strikes, 100 HP); stone later (unlocks at 240 s, 20 stone, 10 strikes, 300 HP, 1 armor).',
     'units.rat.attack': '4 dmg/1 s, range 8, 0 armor: an unanswered hut drops a Nexus in ~170 s after it completes.',
     'units.giant_rat': 'Speed 10 (same as rats, so packs stay together), armor 1, range 10, 1 s, pack radius 60 du.',
     'units.swordsman': 'Range 10, 1 s interval. Shield applies to already-spawned swordsmen (applyToExisting: true) — editable.',
     'champions.hp': 'Champions: 200 HP, 0 armor. They never deal damage.',
-    'upgrades': 'Giant Rat and Shield upgrades: 40 stone, 30 s timed research once the building is complete.'
+    'upgrades': 'Shield: 40 stone, 30 s timed research. Giant Rat: 75 straw (confirmed), side-wide across every Rat Hut (confirmed); 30 s research is provisional.',
+    'units.bomb_rat': 'Confirmed: 50 damage, dies with its bomb, faster than a rat, 15 s spawn. Provisional: 14 du/s, 20 HP (one tower shot kills it — Health Hammer HP lets a tower survive one more bomb), 6 du range.',
+    'units.battering_ram': 'Confirmed: 10 damage every 5 s, super slow, 10 s spawn. Provisional: 4 du/s (~250 s Nexus to Nexus), 200 HP, 3 armor so it can survive long enough to reach towers.',
+    'buildings.firework_stand': 'Provisional: 30 stone + 20 straw, 20 s timed build, 150 HP, 40×40 — siege costs stone so it competes with towers.',
+    'buildings.siege_workshop': 'Provisional: 30 stone + 20 straw, 20 s timed build, 200 HP, 50×50 — mirrors the Firework Stand.'
   };
 
   // ----------------------------------------------------------- "test" preset
@@ -213,8 +234,6 @@
       why: 'Lancelot lost every cross-faction AI match; Barracks matched to Rat Hut cost (30 straw).' },
     { path: 'buildings.barracks.construction.seconds', value: 15, from: 25,
       why: 'Lancelot opened ~25 s behind Rat King; build time matched to Rat Hut (15 s).' },
-    { path: 'buildings.barracks.spawnInterval', value: 7, from: 12,
-      why: 'Swordsmen are slower (7 vs 10 du/s) so spend longer under tower fire; at 8 s Lancelot still lost 10/10 cross matches, at 7 s it won 5/10 (knife-edge — verify by hand).' },
     { path: 'units.swordsman.attackInterval', value: 0.75, from: 1.0,
       why: 'Swordsman attack 3 is confirmed; a 0.75 s interval gives 4 DPS vs the rat\'s 4 so Nexus pressure per surviving unit is equal.' }
   ];
@@ -422,7 +441,7 @@
       else u.bonuses.forEach((b, j) => {
         const bp = p + '.bonuses[' + j + ']';
         if (!isObj(b) || !(b.kind in ENUMS.bonuses)) { E(bp, 'unsupported bonus "' + (b && b.kind) + '"'); return; }
-        num(bp + '.amount', b.amount, -1e4, 1e4);
+        if (b.kind !== 'self_destruct') num(bp + '.amount', b.amount, -1e4, 1e4);
         if (b.kind === 'pack_attack') {
           if (!U.has(b.allyUnit)) E(bp + '.allyUnit', 'missing unit "' + b.allyUnit + '"');
           num(bp + '.perAllies', b.perAllies, 1, 1000, { int: true });
@@ -486,7 +505,6 @@
       if (!U.has(ef.unit)) E(p + '.effect.unit', 'missing unit "' + ef.unit + '"');
       if (ef.kind === 'periodic_replace') {
         num(p + '.effect.every', ef.every, 1, 1000, { int: true });
-        if (g.scope !== 'building') E(p + '.scope', 'periodic_replace must be building-scoped');
       }
       if (ef.kind === 'unit_armor_set') num(p + '.effect.value', ef.value, 0, 1e4);
       if (ef.kind === 'unit_stat_add') {

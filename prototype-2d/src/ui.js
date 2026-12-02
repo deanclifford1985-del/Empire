@@ -596,7 +596,7 @@
       if (d.category === 'production') {
         h += row('Produces', d.produces, P + 'produces') + row('Interval', (sim.T(d.spawnInterval * (sim.sides[e.side].passives.spawn_interval_mult || 1)) / sim.tps) + ' s', P + 'spawnInterval') +
           row('Next spawn', e.complete ? (e.spawnTimer / sim.tps).toFixed(1) + ' s' : '—') + row('Spawned', e.spawnCount);
-        for (const gid of Object.keys(e.upgradesDone)) { const up = sim.defs.upgrades.get(gid); if (up.effect.kind === 'periodic_replace') { const every = up.effect.every, next = Math.ceil((e.spawnCount + 1) / every) * every; h += row('Next ' + up.effect.unit, 'slot ' + next); } }
+        for (const gid of Object.keys(e.upgradesDone).concat(Object.keys(sim.sides[e.side].upgrades).filter(id => sim.defs.upgrades.get(id).building === e.def))) { const up = sim.defs.upgrades.get(gid); if (up.effect.kind === 'periodic_replace') { const every = up.effect.every, next = Math.ceil((e.spawnCount + 1) / every) * every; h += row('Next ' + up.effect.unit, 'slot ' + next); } }
         h += row('Upgrades', d.upgrades.map(u => u + (e.upgradesDone[u] || sim.sides[e.side].upgrades[u] ? ' ✓' : '')).join(', ') || '—');
         if (e.research) h += row('Researching', e.research.id + ' ' + Math.ceil(e.research.ticksLeft / sim.tps) + ' s');
       }
@@ -1024,7 +1024,7 @@
       ['P', 'Pause / resume'], ['.', 'Advance one tick (pauses first)'], ['[ / ]', 'Speed 1× / 2× / 4×'], ['Shift+R', 'Quick restart: same settings, same seed'],
       ['O / G', 'Show routes / attack and interact ranges'], ['F', 'Camera follow on/off'], ['Mouse wheel', 'Zoom (around cursor)'], ['Middle-drag / arrow keys', 'Pan the camera']
     ].map(([k, v]) => '<tr><td><kbd>' + esc(k) + '</kbd></td><td>' + esc(v) + '</td></tr>').join('') + '</table>' +
-      '<h2>Reading the map</h2><ul><li>Stars are champions (letter = hammer). Circles are rats (white dot = Giant Rat), squares are swordsmen (light plate = Shield), triangles/diamonds are sandbox hostile/siege test units.</li>' +
+      '<h2>Reading the map</h2><ul><li>Stars are champions (letter = hammer). Circles are rats (white dot = Giant Rat), squares are swordsmen (light plate = Shield), small circles with a black bomb are Bomb Rats, long bars with a wooden ram are Battering Rams, triangles/diamonds are sandbox hostile/siege test units.</li>' +
       '<li>Fill colour = faction; white ring = left side, black ring = right side. In mirror matches the right side is a darker shade.</li>' +
       '<li>Build sites are translucent with a progress ring (strikes x/30 or seconds left). Production buildings show the next-spawn countdown; ★ = upgraded.</li>' +
       '<li>Towers show +HP/+ATK from hammer strikes. Yellow lines are tower shots; red numbers are unit damage, yellow numbers tower damage.</li>' +

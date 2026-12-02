@@ -1,28 +1,29 @@
 {
   "kind": "forge_fire_ai_batch",
   "preset": "test",
-  "configHash": "225fd26b",
+  "configHash": "dbebd339",
   "seeds": "1-12",
   "strategy": "balanced vs balanced",
-  "ranAt": "2026-12-02T05:03:22.238Z",
-  "runtimeSeconds": 14.967,
+  "ranAt": "2026-12-02T06:39:24.840Z",
+  "runtimeSeconds": 18.877,
   "aggregate": {
     "rat_king (L) vs rat_king (R)": {
       "kind": "mirror",
       "matches": 12,
-      "winsL": 3,
-      "winsR": 9,
+      "winsL": 9,
+      "winsR": 3,
       "draws": 0,
-      "byNexusDestroyed": 7,
-      "byTimeout": 5,
-      "avgLength": 646.6666666666666,
+      "byNexusDestroyed": 12,
+      "byTimeout": 0,
+      "avgLength": 582.9,
       "avgFirstContact": 140.72083333333333,
-      "avgFirstNexusDamageL": 282.6666666666667,
-      "avgFirstNexusDamageR": 275.4375,
+      "avgFirstNexusDamageL": 474.5,
+      "avgFirstNexusDamageR": 505.03888888888895,
       "avgFirstCrossingL": 142.71666666666667,
       "avgFirstCrossingR": 142.24166666666667,
       "stalls": {
-        "no_nexus_milestone_in_last_300s": 5
+        "R_never_damaged_enemy_nexus": 3,
+        "L_never_damaged_enemy_nexus": 2
       }
     },
     "lancelot (L) vs lancelot (R)": {
@@ -33,10 +34,10 @@
       "draws": 0,
       "byNexusDestroyed": 12,
       "byTimeout": 0,
-      "avgLength": 332.3,
+      "avgLength": 341.79999999999995,
       "avgFirstContact": 180.70000000000002,
-      "avgFirstNexusDamageL": 245.82083333333333,
-      "avgFirstNexusDamageR": 245.53750000000005,
+      "avgFirstNexusDamageL": 255.73749999999995,
+      "avgFirstNexusDamageR": 255.45416666666674,
       "avgFirstCrossingL": 182.92500000000004,
       "avgFirstCrossingR": 182.58749999999998,
       "stalls": {}
@@ -44,34 +45,38 @@
     "rat_king (L) vs lancelot (R)": {
       "kind": "cross",
       "matches": 12,
-      "winsL": 5,
-      "winsR": 7,
+      "winsL": 1,
+      "winsR": 11,
       "draws": 0,
       "byNexusDestroyed": 12,
       "byTimeout": 0,
-      "avgLength": 348.4416666666666,
+      "avgLength": 364.66249999999997,
       "avgFirstContact": 141.97916666666669,
-      "avgFirstNexusDamageL": 276.3541666666667,
-      "avgFirstNexusDamageR": 246.7416666666667,
+      "avgFirstNexusDamageL": 395.6,
+      "avgFirstNexusDamageR": 256.65833333333336,
       "avgFirstCrossingL": 142.71666666666667,
       "avgFirstCrossingR": 182.58749999999998,
-      "stalls": {}
+      "stalls": {
+        "L_never_damaged_enemy_nexus": 11
+      }
     },
     "lancelot (L) vs rat_king (R)": {
       "kind": "cross (side-swapped)",
       "matches": 12,
-      "winsL": 7,
-      "winsR": 5,
+      "winsL": 10,
+      "winsR": 2,
       "draws": 0,
       "byNexusDestroyed": 12,
       "byTimeout": 0,
-      "avgLength": 347.46666666666664,
+      "avgLength": 376.87083333333334,
       "avgFirstContact": 141.75000000000003,
-      "avgFirstNexusDamageL": 246.42916666666667,
-      "avgFirstNexusDamageR": 275.12083333333334,
+      "avgFirstNexusDamageL": 257.5125,
+      "avgFirstNexusDamageR": 422.725,
       "avgFirstCrossingL": 182.92083333333335,
       "avgFirstCrossingR": 142.24166666666667,
-      "stalls": {}
+      "stalls": {
+        "R_never_damaged_enemy_nexus": 10
+      }
     },
     "x_forgewarden (L) vs rat_king (R)": {
       "kind": "experimental",
@@ -81,10 +86,10 @@
       "draws": 0,
       "byNexusDestroyed": 12,
       "byTimeout": 0,
-      "avgLength": 399.65416666666664,
+      "avgLength": 632.7666666666667,
       "avgFirstContact": 147.15833333333333,
       "avgFirstNexusDamageL": null,
-      "avgFirstNexusDamageR": 252.7708333333334,
+      "avgFirstNexusDamageR": 476.50833333333327,
       "avgFirstCrossingL": 268.3,
       "avgFirstCrossingR": 142.24166666666667,
       "stalls": {
@@ -99,9 +104,9 @@
       "draws": 0,
       "byNexusDestroyed": 12,
       "byTimeout": 0,
-      "avgLength": 401.08333333333326,
+      "avgLength": 651.3791666666666,
       "avgFirstContact": 147.0875,
-      "avgFirstNexusDamageL": 253.77916666666667,
+      "avgFirstNexusDamageL": 505.92499999999995,
       "avgFirstNexusDamageR": null,
       "avgFirstCrossingL": 142.71666666666667,
       "avgFirstCrossingR": 267.6166666666667,
@@ -119,10 +124,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 465.75,
+        "elapsed": 572.6,
         "nexusHp": {
           "L": 0,
-          "R": 266
+          "R": 162
         },
         "winnerFaction": "Rat King",
         "stalls": []
@@ -133,7 +138,7 @@
         "production": 48.2,
         "spawn": 58.2,
         "bridgeCrossing": 146.6,
-        "nexusDamage": 277.05,
+        "nexusDamage": 401.75,
         "contact": 145
       },
       "firstsR": {
@@ -141,7 +146,7 @@
         "production": 47.45,
         "spawn": 57.45,
         "bridgeCrossing": 145.85,
-        "nexusDamage": 275.75,
+        "nexusDamage": 401,
         "contact": 145.75
       }
     },
@@ -151,12 +156,12 @@
       "L": "lancelot",
       "R": "lancelot",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 337.7,
+        "elapsed": 349.2,
         "nexusHp": {
-          "L": 97,
-          "R": 0
+          "L": 0,
+          "R": 10
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -167,7 +172,7 @@
         "production": 55.9,
         "spawn": 62.9,
         "bridgeCrossing": 187.15,
-        "nexusDamage": 251.2,
+        "nexusDamage": 265.2,
         "contact": 185.1
       },
       "firstsR": {
@@ -175,7 +180,7 @@
         "production": 55.15,
         "spawn": 62.15,
         "bridgeCrossing": 186.4,
-        "nexusDamage": 250.45,
+        "nexusDamage": 264.45,
         "contact": 185.85
       }
     },
@@ -190,10 +195,12 @@
         "elapsed": 349.2,
         "nexusHp": {
           "L": 0,
-          "R": 208
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 145.75,
       "firstsL": {
@@ -201,7 +208,7 @@
         "production": 48.2,
         "spawn": 58.2,
         "bridgeCrossing": 146.6,
-        "nexusDamage": 277.05,
+        "nexusDamage": null,
         "contact": 185.1
       },
       "firstsR": {
@@ -209,7 +216,7 @@
         "production": 55.15,
         "spawn": 62.15,
         "bridgeCrossing": 186.4,
-        "nexusDamage": 250.45,
+        "nexusDamage": 264.45,
         "contact": 145.75
       }
     },
@@ -221,13 +228,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 351.35,
+        "elapsed": 350.2,
         "nexusHp": {
-          "L": 334,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 145,
       "firstsL": {
@@ -235,7 +244,7 @@
         "production": 55.9,
         "spawn": 62.9,
         "bridgeCrossing": 187.15,
-        "nexusDamage": 251.2,
+        "nexusDamage": 265.2,
         "contact": 145
       },
       "firstsR": {
@@ -243,7 +252,7 @@
         "production": 47.45,
         "spawn": 57.45,
         "bridgeCrossing": 145.85,
-        "nexusDamage": 275.75,
+        "nexusDamage": null,
         "contact": 185.85
       }
     },
@@ -255,7 +264,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 421.75,
+        "elapsed": 572.6,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -279,7 +288,7 @@
         "production": 47.45,
         "spawn": 57.45,
         "bridgeCrossing": 145.85,
-        "nexusDamage": 275.75,
+        "nexusDamage": 511.6,
         "contact": 259.75
       }
     },
@@ -291,7 +300,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 442.05,
+        "elapsed": 832.05,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -307,7 +316,7 @@
         "production": 48.2,
         "spawn": 58.2,
         "bridgeCrossing": 146.6,
-        "nexusDamage": 277.05,
+        "nexusDamage": 782.35,
         "contact": 259.35
       },
       "firstsR": {
@@ -326,15 +335,15 @@
       "R": "rat_king",
       "result": {
         "winner": "L",
-        "decidedBy": "timeout_higher_nexus_hp",
-        "elapsed": 900,
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 525.45,
         "nexusHp": {
-          "L": 284,
-          "R": 229
+          "L": 1000,
+          "R": 0
         },
         "winnerFaction": "Rat King",
         "stalls": [
-          "no_nexus_milestone_in_last_300s"
+          "R_never_damaged_enemy_nexus"
         ]
       },
       "firstContact": 137.4,
@@ -343,7 +352,7 @@
         "production": 41.25,
         "spawn": 51.25,
         "bridgeCrossing": 140.05,
-        "nexusDamage": 285.8,
+        "nexusDamage": 465.8,
         "contact": 139.5
       },
       "firstsR": {
@@ -351,7 +360,7 @@
         "production": 41.35,
         "spawn": 51.35,
         "bridgeCrossing": 140.15,
-        "nexusDamage": 281.75,
+        "nexusDamage": null,
         "contact": 137.4
       }
     },
@@ -363,10 +372,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 334.05,
+        "elapsed": 338.3,
         "nexusHp": {
           "L": 0,
-          "R": 229
+          "R": 232
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -377,7 +386,7 @@
         "production": 47.45,
         "spawn": 54.45,
         "bridgeCrossing": 179.9,
-        "nexusDamage": 257.95,
+        "nexusDamage": 264.95,
         "contact": 181.5
       },
       "firstsR": {
@@ -385,7 +394,7 @@
         "production": 47.55,
         "spawn": 54.55,
         "bridgeCrossing": 180,
-        "nexusDamage": 244.05,
+        "nexusDamage": 251.05,
         "contact": 176.4
       }
     },
@@ -397,9 +406,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 358.2,
+        "elapsed": 505.6,
         "nexusHp": {
-          "L": 76,
+          "L": 127,
           "R": 0
         },
         "winnerFaction": "Rat King",
@@ -411,7 +420,7 @@
         "production": 41.25,
         "spawn": 51.25,
         "bridgeCrossing": 140.05,
-        "nexusDamage": 286.2,
+        "nexusDamage": 395.6,
         "contact": 178.65
       },
       "firstsR": {
@@ -431,10 +440,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 351.25,
+        "elapsed": 504.8,
         "nexusHp": {
           "L": 0,
-          "R": 292
+          "R": 7
         },
         "winnerFaction": "Rat King",
         "stalls": []
@@ -445,7 +454,7 @@
         "production": 47.45,
         "spawn": 54.45,
         "bridgeCrossing": 179.9,
-        "nexusDamage": 257.95,
+        "nexusDamage": 264.95,
         "contact": 141.5
       },
       "firstsR": {
@@ -453,7 +462,7 @@
         "production": 41.35,
         "spawn": 51.35,
         "bridgeCrossing": 140.15,
-        "nexusDamage": 281.75,
+        "nexusDamage": 395.6,
         "contact": 175.7
       }
     },
@@ -465,7 +474,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 415.9,
+        "elapsed": 519.3,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -501,7 +510,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 421.8,
+        "elapsed": 519.45,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -536,15 +545,15 @@
       "R": "rat_king",
       "result": {
         "winner": "R",
-        "decidedBy": "timeout_higher_nexus_hp",
-        "elapsed": 900,
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 578.2,
         "nexusHp": {
-          "L": 683,
-          "R": 759
+          "L": 0,
+          "R": 1000
         },
         "winnerFaction": "Rat King",
         "stalls": [
-          "no_nexus_milestone_in_last_300s"
+          "L_never_damaged_enemy_nexus"
         ]
       },
       "firstContact": 142.85,
@@ -553,7 +562,7 @@
         "production": 45.5,
         "spawn": 55.5,
         "bridgeCrossing": 143.5,
-        "nexusDamage": 279.25,
+        "nexusDamage": null,
         "contact": 143.8
       },
       "firstsR": {
@@ -561,7 +570,7 @@
         "production": 45.65,
         "spawn": 55.65,
         "bridgeCrossing": 144.45,
-        "nexusDamage": 280.2,
+        "nexusDamage": 499.6,
         "contact": 142.85
       }
     },
@@ -573,9 +582,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 334.15,
+        "elapsed": 334.4,
         "nexusHp": {
-          "L": 103,
+          "L": 40,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -605,15 +614,17 @@
       "L": "rat_king",
       "R": "lancelot",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 357.65,
+        "elapsed": 339.4,
         "nexusHp": {
-          "L": 112,
-          "R": 0
+          "L": 0,
+          "R": 1000
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 142.85,
       "firstsL": {
@@ -621,7 +632,7 @@
         "production": 45.5,
         "spawn": 55.5,
         "bridgeCrossing": 143.5,
-        "nexusDamage": 279.25,
+        "nexusDamage": null,
         "contact": 184
       },
       "firstsR": {
@@ -641,13 +652,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 357.65,
+        "elapsed": 334.9,
         "nexusHp": {
-          "L": 14,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 143.8,
       "firstsL": {
@@ -663,7 +676,7 @@
         "production": 45.65,
         "spawn": 55.65,
         "bridgeCrossing": 144.45,
-        "nexusDamage": 280.2,
+        "nexusDamage": null,
         "contact": 183.55
       }
     },
@@ -675,7 +688,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 469.55,
+        "elapsed": 813.3,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -699,8 +712,8 @@
         "production": 45.65,
         "spawn": 55.65,
         "bridgeCrossing": 144.45,
-        "nexusDamage": 280.2,
-        "contact": 263.9
+        "nexusDamage": 750,
+        "contact": 250.8
       }
     },
     {
@@ -711,7 +724,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 468.25,
+        "elapsed": 805.1,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -727,8 +740,8 @@
         "production": 45.5,
         "spawn": 55.5,
         "bridgeCrossing": 143.5,
-        "nexusDamage": 279.25,
-        "contact": 264.2
+        "nexusDamage": 734.5,
+        "contact": 249.95
       },
       "firstsR": {
         "tower": 133.2,
@@ -745,17 +758,15 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
-        "decidedBy": "timeout_higher_nexus_hp",
-        "elapsed": 900,
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 567.35,
         "nexusHp": {
-          "L": 354,
-          "R": 578
+          "L": 222,
+          "R": 0
         },
         "winnerFaction": "Rat King",
-        "stalls": [
-          "no_nexus_milestone_in_last_300s"
-        ]
+        "stalls": []
       },
       "firstContact": 151.15,
       "firstsL": {
@@ -763,7 +774,7 @@
         "production": 54.6,
         "spawn": 64.6,
         "bridgeCrossing": 152.6,
-        "nexusDamage": 292.65,
+        "nexusDamage": 507.75,
         "contact": 151.15
       },
       "firstsR": {
@@ -771,7 +782,7 @@
         "production": 53.8,
         "spawn": 63.8,
         "bridgeCrossing": 151.8,
-        "nexusDamage": 292.2,
+        "nexusDamage": 456.95,
         "contact": 151.95
       }
     },
@@ -783,10 +794,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 349.05,
+        "elapsed": 352.3,
         "nexusHp": {
           "L": 0,
-          "R": 16
+          "R": 13
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -817,13 +828,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 369.55,
+        "elapsed": 352.3,
         "nexusHp": {
           "L": 0,
-          "R": 1
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 151.95,
       "firstsL": {
@@ -831,7 +844,7 @@
         "production": 54.6,
         "spawn": 64.6,
         "bridgeCrossing": 152.6,
-        "nexusDamage": 292.65,
+        "nexusDamage": null,
         "contact": 193.95
       },
       "firstsR": {
@@ -849,15 +862,17 @@
       "L": "lancelot",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 369.2,
+        "elapsed": 350.85,
         "nexusHp": {
-          "L": 0,
-          "R": 16
+          "L": 1000,
+          "R": 0
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 151.15,
       "firstsL": {
@@ -873,7 +888,7 @@
         "production": 53.8,
         "spawn": 63.8,
         "bridgeCrossing": 151.8,
-        "nexusDamage": 292.2,
+        "nexusDamage": null,
         "contact": 194.75
       }
     },
@@ -885,7 +900,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 494.1,
+        "elapsed": 569.95,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -909,8 +924,8 @@
         "production": 53.8,
         "spawn": 63.8,
         "bridgeCrossing": 151.8,
-        "nexusDamage": 356.95,
-        "contact": 263.25
+        "nexusDamage": 506.95,
+        "contact": 259.05
       }
     },
     {
@@ -921,7 +936,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 496.35,
+        "elapsed": 574.35,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -937,8 +952,8 @@
         "production": 54.6,
         "spawn": 64.6,
         "bridgeCrossing": 152.6,
-        "nexusDamage": 362.65,
-        "contact": 262.75
+        "nexusDamage": 507.75,
+        "contact": 259.75
       },
       "firstsR": {
         "tower": 150.95,
@@ -955,12 +970,12 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 805,
+        "elapsed": 517.4,
         "nexusHp": {
-          "L": 0,
-          "R": 69
+          "L": 10,
+          "R": 0
         },
         "winnerFaction": "Rat King",
         "stalls": []
@@ -971,7 +986,7 @@
         "production": 41.65,
         "spawn": 51.65,
         "bridgeCrossing": 139.65,
-        "nexusDamage": 275.4,
+        "nexusDamage": 394.8,
         "contact": 139.65
       },
       "firstsR": {
@@ -979,7 +994,7 @@
         "production": 42.3,
         "spawn": 52.3,
         "bridgeCrossing": 140.3,
-        "nexusDamage": 276.05,
+        "nexusDamage": 395.45,
         "contact": 139
       }
     },
@@ -991,9 +1006,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 331.3,
+        "elapsed": 338.3,
         "nexusHp": {
-          "L": 19,
+          "L": 10,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -1005,7 +1020,7 @@
         "production": 48.15,
         "spawn": 55.15,
         "bridgeCrossing": 180,
-        "nexusDamage": 244.05,
+        "nexusDamage": 251.05,
         "contact": 179.6
       },
       "firstsR": {
@@ -1013,7 +1028,7 @@
         "production": 48.8,
         "spawn": 55.8,
         "bridgeCrossing": 180.65,
-        "nexusDamage": 244.7,
+        "nexusDamage": 251.7,
         "contact": 178.95
       }
     },
@@ -1023,15 +1038,17 @@
       "L": "rat_king",
       "R": "lancelot",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 346.8,
+        "elapsed": 338.2,
         "nexusHp": {
-          "L": 79,
-          "R": 0
+          "L": 0,
+          "R": 1000
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 139,
       "firstsL": {
@@ -1039,7 +1056,7 @@
         "production": 41.65,
         "spawn": 51.65,
         "bridgeCrossing": 139.65,
-        "nexusDamage": 275.4,
+        "nexusDamage": null,
         "contact": 179.6
       },
       "firstsR": {
@@ -1047,7 +1064,7 @@
         "production": 48.8,
         "spawn": 55.8,
         "bridgeCrossing": 180.65,
-        "nexusDamage": 244.7,
+        "nexusDamage": 251.7,
         "contact": 139
       }
     },
@@ -1059,13 +1076,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 350.3,
+        "elapsed": 337.55,
         "nexusHp": {
-          "L": 196,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 139.65,
       "firstsL": {
@@ -1073,7 +1092,7 @@
         "production": 48.15,
         "spawn": 55.15,
         "bridgeCrossing": 180,
-        "nexusDamage": 244.05,
+        "nexusDamage": 251.05,
         "contact": 139.65
       },
       "firstsR": {
@@ -1081,7 +1100,7 @@
         "production": 42.3,
         "spawn": 52.3,
         "bridgeCrossing": 140.3,
-        "nexusDamage": 276.05,
+        "nexusDamage": null,
         "contact": 178.95
       }
     },
@@ -1093,7 +1112,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 364.35,
+        "elapsed": 597.3,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -1117,8 +1136,8 @@
         "production": 42.3,
         "spawn": 52.3,
         "bridgeCrossing": 140.3,
-        "nexusDamage": 276.35,
-        "contact": 269.75
+        "nexusDamage": 537.3,
+        "contact": 257.15
       }
     },
     {
@@ -1129,7 +1148,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 366.45,
+        "elapsed": 598.8,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -1145,8 +1164,8 @@
         "production": 41.65,
         "spawn": 51.65,
         "bridgeCrossing": 139.65,
-        "nexusDamage": 275.7,
-        "contact": 270.1
+        "nexusDamage": 537.75,
+        "contact": 256.95
       },
       "firstsR": {
         "tower": 143,
@@ -1163,12 +1182,12 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 390.2,
+        "elapsed": 610.25,
         "nexusHp": {
-          "L": 0,
-          "R": 130
+          "L": 360,
+          "R": 0
         },
         "winnerFaction": "Rat King",
         "stalls": []
@@ -1179,7 +1198,7 @@
         "production": 34.1,
         "spawn": 44.1,
         "bridgeCrossing": 132.5,
-        "nexusDamage": 255.75,
+        "nexusDamage": 487.65,
         "contact": 127.8
       },
       "firstsR": {
@@ -1187,7 +1206,7 @@
         "production": 33.3,
         "spawn": 43.3,
         "bridgeCrossing": 130.45,
-        "nexusDamage": 256.2,
+        "nexusDamage": 535.6,
         "contact": 133.65
       }
     },
@@ -1199,9 +1218,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 314.05,
+        "elapsed": 332.8,
         "nexusHp": {
-          "L": 49,
+          "L": 52,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -1213,7 +1232,7 @@
         "production": 38.25,
         "spawn": 45.25,
         "bridgeCrossing": 169.5,
-        "nexusDamage": 226.55,
+        "nexusDamage": 240.55,
         "contact": 167.05
       },
       "firstsR": {
@@ -1221,7 +1240,7 @@
         "production": 37.65,
         "spawn": 44.65,
         "bridgeCrossing": 168.4,
-        "nexusDamage": 232.45,
+        "nexusDamage": 246.45,
         "contact": 171.75
       }
     },
@@ -1231,15 +1250,17 @@
       "L": "rat_king",
       "R": "lancelot",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 330.25,
+        "elapsed": 400.7,
         "nexusHp": {
-          "L": 85,
-          "R": 0
+          "L": 0,
+          "R": 1000
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 134.15,
       "firstsL": {
@@ -1247,7 +1268,7 @@
         "production": 34.1,
         "spawn": 44.1,
         "bridgeCrossing": 132.5,
-        "nexusDamage": 256.05,
+        "nexusDamage": null,
         "contact": 164.2
       },
       "firstsR": {
@@ -1255,7 +1276,7 @@
         "production": 37.65,
         "spawn": 44.65,
         "bridgeCrossing": 168.4,
-        "nexusDamage": 232.45,
+        "nexusDamage": 253.45,
         "contact": 134.15
       }
     },
@@ -1267,13 +1288,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 331.25,
+        "elapsed": 388.3,
         "nexusHp": {
-          "L": 111,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 129.8,
       "firstsL": {
@@ -1281,7 +1304,7 @@
         "production": 38.25,
         "spawn": 45.25,
         "bridgeCrossing": 169.5,
-        "nexusDamage": 226.55,
+        "nexusDamage": 247.55,
         "contact": 129.8
       },
       "firstsR": {
@@ -1289,7 +1312,7 @@
         "production": 33.3,
         "spawn": 43.3,
         "bridgeCrossing": 130.45,
-        "nexusDamage": 252.65,
+        "nexusDamage": null,
         "contact": 171.05
       }
     },
@@ -1301,7 +1324,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 300.2,
+        "elapsed": 492.5,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -1337,7 +1360,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 309.25,
+        "elapsed": 517.95,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -1372,15 +1395,15 @@
       "R": "rat_king",
       "result": {
         "winner": "R",
-        "decidedBy": "timeout_higher_nexus_hp",
-        "elapsed": 900,
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 535.9,
         "nexusHp": {
-          "L": 900,
-          "R": 990
+          "L": 0,
+          "R": 1000
         },
         "winnerFaction": "Rat King",
         "stalls": [
-          "no_nexus_milestone_in_last_300s"
+          "L_never_damaged_enemy_nexus"
         ]
       },
       "firstContact": 142.8,
@@ -1389,7 +1412,7 @@
         "production": 46.95,
         "spawn": 56.95,
         "bridgeCrossing": 145.75,
-        "nexusDamage": 351.3,
+        "nexusDamage": null,
         "contact": 143.7
       },
       "firstsR": {
@@ -1397,7 +1420,7 @@
         "production": 46.35,
         "spawn": 56.35,
         "bridgeCrossing": 144.35,
-        "nexusDamage": 280.1,
+        "nexusDamage": 480.1,
         "contact": 142.8
       }
     },
@@ -1409,10 +1432,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 337.5,
+        "elapsed": 351,
         "nexusHp": {
           "L": 0,
-          "R": 25
+          "R": 118
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -1423,7 +1446,7 @@
         "production": 54.45,
         "spawn": 61.45,
         "bridgeCrossing": 186.9,
-        "nexusDamage": 250.95,
+        "nexusDamage": 271.95,
         "contact": 185.1
       },
       "firstsR": {
@@ -1431,7 +1454,7 @@
         "production": 53.85,
         "spawn": 60.85,
         "bridgeCrossing": 186.15,
-        "nexusDamage": 249.75,
+        "nexusDamage": 263.75,
         "contact": 183.4
       }
     },
@@ -1443,13 +1466,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 367,
+        "elapsed": 351,
         "nexusHp": {
           "L": 0,
-          "R": 2
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 142.8,
       "firstsL": {
@@ -1457,7 +1482,7 @@
         "production": 46.95,
         "spawn": 56.95,
         "bridgeCrossing": 145.75,
-        "nexusDamage": 281.9,
+        "nexusDamage": null,
         "contact": 185.1
       },
       "firstsR": {
@@ -1465,7 +1490,7 @@
         "production": 53.85,
         "spawn": 60.85,
         "bridgeCrossing": 186.15,
-        "nexusDamage": 249.75,
+        "nexusDamage": 263.75,
         "contact": 142.8
       }
     },
@@ -1475,14 +1500,14 @@
       "L": "lancelot",
       "R": "rat_king",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 358.7,
+        "elapsed": 513.4,
         "nexusHp": {
-          "L": 190,
-          "R": 0
+          "L": 0,
+          "R": 130
         },
-        "winnerFaction": "Lancelot",
+        "winnerFaction": "Rat King",
         "stalls": []
       },
       "firstContact": 143.7,
@@ -1491,7 +1516,7 @@
         "production": 54.45,
         "spawn": 61.45,
         "bridgeCrossing": 186.9,
-        "nexusDamage": 250.95,
+        "nexusDamage": 271.95,
         "contact": 143.7
       },
       "firstsR": {
@@ -1499,7 +1524,7 @@
         "production": 46.35,
         "spawn": 56.35,
         "bridgeCrossing": 144.35,
-        "nexusDamage": 280.1,
+        "nexusDamage": 449.85,
         "contact": 183.4
       }
     },
@@ -1511,7 +1536,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 436.1,
+        "elapsed": 745.9,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -1535,7 +1560,7 @@
         "production": 46.35,
         "spawn": 56.35,
         "bridgeCrossing": 144.35,
-        "nexusDamage": 280.1,
+        "nexusDamage": 699.5,
         "contact": 265
       }
     },
@@ -1547,7 +1572,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 420.7,
+        "elapsed": 854.9,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -1563,7 +1588,7 @@
         "production": 46.95,
         "spawn": 56.95,
         "bridgeCrossing": 145.75,
-        "nexusDamage": 281.9,
+        "nexusDamage": 801.3,
         "contact": 268.2
       },
       "firstsR": {
@@ -1583,13 +1608,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 432.25,
+        "elapsed": 554,
         "nexusHp": {
-          "L": 18,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Rat King",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 139.15,
       "firstsL": {
@@ -1597,7 +1624,7 @@
         "production": 43.25,
         "spawn": 53.25,
         "bridgeCrossing": 139.8,
-        "nexusDamage": 269.55,
+        "nexusDamage": 494.4,
         "contact": 140.55
       },
       "firstsR": {
@@ -1605,7 +1632,7 @@
         "production": 43.55,
         "spawn": 53.55,
         "bridgeCrossing": 141.55,
-        "nexusDamage": 269.7,
+        "nexusDamage": null,
         "contact": 139.15
       }
     },
@@ -1617,9 +1644,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 329.15,
+        "elapsed": 337.4,
         "nexusHp": {
-          "L": 76,
+          "L": 46,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -1631,7 +1658,7 @@
         "production": 49.65,
         "spawn": 56.65,
         "bridgeCrossing": 179.1,
-        "nexusDamage": 243.15,
+        "nexusDamage": 250.15,
         "contact": 180.8
       },
       "firstsR": {
@@ -1639,7 +1666,7 @@
         "production": 50,
         "spawn": 57,
         "bridgeCrossing": 181.85,
-        "nexusDamage": 245.9,
+        "nexusDamage": 252.9,
         "contact": 178.05
       }
     },
@@ -1649,15 +1676,17 @@
       "L": "rat_king",
       "R": "lancelot",
       "result": {
-        "winner": "L",
+        "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 334.55,
+        "elapsed": 343.35,
         "nexusHp": {
-          "L": 361,
-          "R": 0
+          "L": 0,
+          "R": 1000
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 139.15,
       "firstsL": {
@@ -1665,7 +1694,7 @@
         "production": 43.25,
         "spawn": 53.25,
         "bridgeCrossing": 139.8,
-        "nexusDamage": 269.55,
+        "nexusDamage": null,
         "contact": 180.35
       },
       "firstsR": {
@@ -1673,7 +1702,7 @@
         "production": 50,
         "spawn": 57,
         "bridgeCrossing": 181.85,
-        "nexusDamage": 246.35,
+        "nexusDamage": 253.35,
         "contact": 139.15
       }
     },
@@ -1683,15 +1712,17 @@
       "L": "lancelot",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 336.3,
+        "elapsed": 337.4,
         "nexusHp": {
-          "L": 0,
-          "R": 322
+          "L": 1000,
+          "R": 0
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 140.9,
       "firstsL": {
@@ -1699,7 +1730,7 @@
         "production": 49.65,
         "spawn": 56.65,
         "bridgeCrossing": 179.1,
-        "nexusDamage": 243.15,
+        "nexusDamage": 250.15,
         "contact": 140.9
       },
       "firstsR": {
@@ -1707,7 +1738,7 @@
         "production": 43.55,
         "spawn": 53.55,
         "bridgeCrossing": 141.55,
-        "nexusDamage": 269.7,
+        "nexusDamage": null,
         "contact": 178.05
       }
     },
@@ -1719,7 +1750,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 366.7,
+        "elapsed": 734.3,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -1743,7 +1774,7 @@
         "production": 43.55,
         "spawn": 53.55,
         "bridgeCrossing": 141.55,
-        "nexusDamage": 269.7,
+        "nexusDamage": 672.25,
         "contact": 259.7
       }
     },
@@ -1755,7 +1786,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 361,
+        "elapsed": 728.45,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -1771,8 +1802,8 @@
         "production": 43.25,
         "spawn": 53.25,
         "bridgeCrossing": 139.8,
-        "nexusDamage": 275,
-        "contact": 263
+        "nexusDamage": 665,
+        "contact": 255.55
       },
       "firstsR": {
         "tower": 145.65,
@@ -1789,12 +1820,12 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 381,
+        "elapsed": 807.65,
         "nexusHp": {
-          "L": 0,
-          "R": 366
+          "L": 902,
+          "R": 0
         },
         "winnerFaction": "Rat King",
         "stalls": []
@@ -1805,7 +1836,7 @@
         "production": 43.5,
         "spawn": 53.5,
         "bridgeCrossing": 141.5,
-        "nexusDamage": 267.25,
+        "nexusDamage": 696.65,
         "contact": 141.4
       },
       "firstsR": {
@@ -1813,7 +1844,7 @@
         "production": 43.85,
         "spawn": 53.85,
         "bridgeCrossing": 142.25,
-        "nexusDamage": 263.85,
+        "nexusDamage": 790.3,
         "contact": 140.85
       }
     },
@@ -1825,9 +1856,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 322,
+        "elapsed": 339.6,
         "nexusHp": {
-          "L": 22,
+          "L": 97,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -1839,7 +1870,7 @@
         "production": 50.2,
         "spawn": 57.2,
         "bridgeCrossing": 182.05,
-        "nexusDamage": 232.1,
+        "nexusDamage": 253.1,
         "contact": 180.5
       },
       "firstsR": {
@@ -1847,7 +1878,7 @@
         "production": 50.55,
         "spawn": 57.55,
         "bridgeCrossing": 181.8,
-        "nexusDamage": 238.85,
+        "nexusDamage": 259.85,
         "contact": 183.85
       }
     },
@@ -1859,13 +1890,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 328.6,
+        "elapsed": 366.6,
         "nexusHp": {
           "L": 0,
-          "R": 424
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 142.85,
       "firstsL": {
@@ -1873,7 +1906,7 @@
         "production": 43.5,
         "spawn": 53.5,
         "bridgeCrossing": 141.5,
-        "nexusDamage": 265.45,
+        "nexusDamage": null,
         "contact": 180.5
       },
       "firstsR": {
@@ -1881,7 +1914,7 @@
         "production": 50.55,
         "spawn": 57.55,
         "bridgeCrossing": 181.8,
-        "nexusDamage": 238.85,
+        "nexusDamage": 259.85,
         "contact": 142.85
       }
     },
@@ -1893,13 +1926,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 333.1,
+        "elapsed": 372.1,
         "nexusHp": {
-          "L": 312,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 141.4,
       "firstsL": {
@@ -1907,7 +1942,7 @@
         "production": 50.2,
         "spawn": 57.2,
         "bridgeCrossing": 182.05,
-        "nexusDamage": 239.1,
+        "nexusDamage": 260.1,
         "contact": 141.4
       },
       "firstsR": {
@@ -1915,7 +1950,7 @@
         "production": 43.85,
         "spawn": 53.85,
         "bridgeCrossing": 142.25,
-        "nexusDamage": 263.85,
+        "nexusDamage": null,
         "contact": 181
       }
     },
@@ -1927,7 +1962,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 367,
+        "elapsed": 805.85,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -1963,7 +1998,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 385.25,
+        "elapsed": 568.25,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -1997,17 +2032,15 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
-        "decidedBy": "timeout_higher_nexus_hp",
-        "elapsed": 900,
+        "winner": "L",
+        "decidedBy": "nexus_destroyed",
+        "elapsed": 513.05,
         "nexusHp": {
-          "L": 583,
-          "R": 655
+          "L": 207,
+          "R": 0
         },
         "winnerFaction": "Rat King",
-        "stalls": [
-          "no_nexus_milestone_in_last_300s"
-        ]
+        "stalls": []
       },
       "firstContact": 135.9,
       "firstsL": {
@@ -2015,7 +2048,7 @@
         "production": 39.9,
         "spawn": 49.9,
         "bridgeCrossing": 138.3,
-        "nexusDamage": 274.05,
+        "nexusDamage": 393.45,
         "contact": 135.9
       },
       "firstsR": {
@@ -2023,7 +2056,7 @@
         "production": 40.35,
         "spawn": 50.35,
         "bridgeCrossing": 136.75,
-        "nexusDamage": 272.5,
+        "nexusDamage": 391.9,
         "contact": 137.45
       }
     },
@@ -2033,12 +2066,12 @@
       "L": "lancelot",
       "R": "lancelot",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 327.05,
+        "elapsed": 334.7,
         "nexusHp": {
-          "L": 0,
-          "R": 61
+          "L": 46,
+          "R": 0
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -2049,7 +2082,7 @@
         "production": 45.4,
         "spawn": 52.4,
         "bridgeCrossing": 176.65,
-        "nexusDamage": 240.7,
+        "nexusDamage": 247.7,
         "contact": 172.9
       },
       "firstsR": {
@@ -2057,7 +2090,7 @@
         "production": 45.85,
         "spawn": 52.85,
         "bridgeCrossing": 174.25,
-        "nexusDamage": 238.3,
+        "nexusDamage": 252.3,
         "contact": 175.35
       }
     },
@@ -2069,13 +2102,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 345.45,
+        "elapsed": 337.05,
         "nexusHp": {
           "L": 0,
-          "R": 99
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 137.45,
       "firstsL": {
@@ -2083,7 +2118,7 @@
         "production": 39.9,
         "spawn": 49.9,
         "bridgeCrossing": 138.3,
-        "nexusDamage": 274.05,
+        "nexusDamage": null,
         "contact": 172.9
       },
       "firstsR": {
@@ -2091,7 +2126,7 @@
         "production": 45.85,
         "spawn": 52.85,
         "bridgeCrossing": 174.25,
-        "nexusDamage": 238.3,
+        "nexusDamage": 252.3,
         "contact": 137.45
       }
     },
@@ -2101,15 +2136,17 @@
       "L": "lancelot",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 347.35,
+        "elapsed": 334.7,
         "nexusHp": {
-          "L": 0,
-          "R": 88
+          "L": 1000,
+          "R": 0
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 135.9,
       "firstsL": {
@@ -2117,7 +2154,7 @@
         "production": 45.4,
         "spawn": 52.4,
         "bridgeCrossing": 176.65,
-        "nexusDamage": 240.7,
+        "nexusDamage": 247.7,
         "contact": 135.9
       },
       "firstsR": {
@@ -2125,7 +2162,7 @@
         "production": 40.35,
         "spawn": 50.35,
         "bridgeCrossing": 136.75,
-        "nexusDamage": 272.5,
+        "nexusDamage": null,
         "contact": 175.35
       }
     },
@@ -2137,7 +2174,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 379.35,
+        "elapsed": 575,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -2161,7 +2198,7 @@
         "production": 40.35,
         "spawn": 50.35,
         "bridgeCrossing": 136.75,
-        "nexusDamage": 272.5,
+        "nexusDamage": 522.5,
         "contact": 263.8
       }
     },
@@ -2173,7 +2210,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 393.2,
+        "elapsed": 576.45,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -2189,7 +2226,7 @@
         "production": 39.9,
         "spawn": 49.9,
         "bridgeCrossing": 138.3,
-        "nexusDamage": 274.05,
+        "nexusDamage": 524.05,
         "contact": 260.3
       },
       "firstsR": {
@@ -2209,9 +2246,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 416.65,
+        "elapsed": 608.7,
         "nexusHp": {
-          "L": 393,
+          "L": 908,
           "R": 0
         },
         "winnerFaction": "Rat King",
@@ -2223,7 +2260,7 @@
         "production": 39.85,
         "spawn": 49.85,
         "bridgeCrossing": 138.95,
-        "nexusDamage": 274.7,
+        "nexusDamage": 394.1,
         "contact": 137.6
       },
       "firstsR": {
@@ -2231,7 +2268,7 @@
         "production": 40.05,
         "spawn": 50.05,
         "bridgeCrossing": 138.45,
-        "nexusDamage": 270.4,
+        "nexusDamage": 594.45,
         "contact": 136.15
       }
     },
@@ -2243,9 +2280,9 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 331.95,
+        "elapsed": 345.2,
         "nexusHp": {
-          "L": 64,
+          "L": 73,
           "R": 0
         },
         "winnerFaction": "Lancelot",
@@ -2257,7 +2294,7 @@
         "production": 45.4,
         "spawn": 52.4,
         "bridgeCrossing": 177.7,
-        "nexusDamage": 241.7,
+        "nexusDamage": 255.7,
         "contact": 175.55
       },
       "firstsR": {
@@ -2265,7 +2302,7 @@
         "production": 45.6,
         "spawn": 52.6,
         "bridgeCrossing": 176.85,
-        "nexusDamage": 242.15,
+        "nexusDamage": 256.15,
         "contact": 176.4
       }
     },
@@ -2277,13 +2314,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 341.9,
+        "elapsed": 348.15,
         "nexusHp": {
           "L": 0,
-          "R": 484
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 138.15,
       "firstsL": {
@@ -2291,7 +2330,7 @@
         "production": 39.85,
         "spawn": 49.85,
         "bridgeCrossing": 138.95,
-        "nexusDamage": 269.45,
+        "nexusDamage": null,
         "contact": 175.55
       },
       "firstsR": {
@@ -2299,7 +2338,7 @@
         "production": 45.6,
         "spawn": 52.6,
         "bridgeCrossing": 176.85,
-        "nexusDamage": 242.15,
+        "nexusDamage": 256.15,
         "contact": 138.15
       }
     },
@@ -2311,13 +2350,15 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 339,
+        "elapsed": 351.75,
         "nexusHp": {
-          "L": 536,
+          "L": 1000,
           "R": 0
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 137.6,
       "firstsL": {
@@ -2325,7 +2366,7 @@
         "production": 45.4,
         "spawn": 52.4,
         "bridgeCrossing": 177.65,
-        "nexusDamage": 242,
+        "nexusDamage": 263,
         "contact": 137.6
       },
       "firstsR": {
@@ -2333,7 +2374,7 @@
         "production": 40.05,
         "spawn": 50.05,
         "bridgeCrossing": 138.45,
-        "nexusDamage": 270.4,
+        "nexusDamage": null,
         "contact": 173.45
       }
     },
@@ -2345,7 +2386,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 407.4,
+        "elapsed": 579.45,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -2369,8 +2410,8 @@
         "production": 40.05,
         "spawn": 50.05,
         "bridgeCrossing": 138.45,
-        "nexusDamage": 275.05,
-        "contact": 264.25
+        "nexusDamage": 527.75,
+        "contact": 255.7
       }
     },
     {
@@ -2381,7 +2422,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 366.45,
+        "elapsed": 653.55,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -2397,8 +2438,8 @@
         "production": 39.85,
         "spawn": 49.85,
         "bridgeCrossing": 138.95,
-        "nexusDamage": 269.2,
-        "contact": 268.6
+        "nexusDamage": 524.7,
+        "contact": 238
       },
       "firstsR": {
         "tower": 146.3,
@@ -2415,15 +2456,17 @@
       "L": "rat_king",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 369.15,
+        "elapsed": 604.25,
         "nexusHp": {
-          "L": 0,
-          "R": 253
+          "L": 1000,
+          "R": 0
         },
         "winnerFaction": "Rat King",
-        "stalls": []
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 150.6,
       "firstsL": {
@@ -2431,7 +2474,7 @@
         "production": 54.25,
         "spawn": 64.25,
         "bridgeCrossing": 153.4,
-        "nexusDamage": 289.25,
+        "nexusDamage": 508.65,
         "contact": 150.6
       },
       "firstsR": {
@@ -2439,7 +2482,7 @@
         "production": 53.4,
         "spawn": 63.4,
         "bridgeCrossing": 150.55,
-        "nexusDamage": 286.55,
+        "nexusDamage": null,
         "contact": 152.55
       }
     },
@@ -2451,10 +2494,10 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 339.65,
+        "elapsed": 348.4,
         "nexusHp": {
           "L": 0,
-          "R": 46
+          "R": 31
         },
         "winnerFaction": "Lancelot",
         "stalls": []
@@ -2465,7 +2508,7 @@
         "production": 63.45,
         "spawn": 70.45,
         "bridgeCrossing": 195.75,
-        "nexusDamage": 253,
+        "nexusDamage": 260,
         "contact": 193
       },
       "firstsR": {
@@ -2473,7 +2516,7 @@
         "production": 62.6,
         "spawn": 69.6,
         "bridgeCrossing": 194.35,
-        "nexusDamage": 251.4,
+        "nexusDamage": 258.4,
         "contact": 194.45
       }
     },
@@ -2485,13 +2528,15 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 352.15,
+        "elapsed": 344.4,
         "nexusHp": {
           "L": 0,
-          "R": 76
+          "R": 1000
         },
         "winnerFaction": "Lancelot",
-        "stalls": []
+        "stalls": [
+          "L_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 152.55,
       "firstsL": {
@@ -2499,7 +2544,7 @@
         "production": 54.25,
         "spawn": 64.25,
         "bridgeCrossing": 153.4,
-        "nexusDamage": 289.25,
+        "nexusDamage": null,
         "contact": 193
       },
       "firstsR": {
@@ -2507,7 +2552,7 @@
         "production": 62.6,
         "spawn": 69.6,
         "bridgeCrossing": 194.35,
-        "nexusDamage": 251.4,
+        "nexusDamage": 258.4,
         "contact": 152.55
       }
     },
@@ -2517,15 +2562,17 @@
       "L": "lancelot",
       "R": "rat_king",
       "result": {
-        "winner": "R",
+        "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 344.15,
+        "elapsed": 346.5,
         "nexusHp": {
-          "L": 0,
-          "R": 247
+          "L": 1000,
+          "R": 0
         },
-        "winnerFaction": "Rat King",
-        "stalls": []
+        "winnerFaction": "Lancelot",
+        "stalls": [
+          "R_never_damaged_enemy_nexus"
+        ]
       },
       "firstContact": 150.6,
       "firstsL": {
@@ -2533,7 +2580,7 @@
         "production": 63.45,
         "spawn": 70.45,
         "bridgeCrossing": 195.75,
-        "nexusDamage": 253,
+        "nexusDamage": 260,
         "contact": 150.6
       },
       "firstsR": {
@@ -2541,7 +2588,7 @@
         "production": 53.4,
         "spawn": 63.4,
         "bridgeCrossing": 150.55,
-        "nexusDamage": 286.3,
+        "nexusDamage": null,
         "contact": 194.45
       }
     },
@@ -2553,7 +2600,7 @@
       "result": {
         "winner": "R",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 373.45,
+        "elapsed": 587.75,
         "nexusHp": {
           "L": 0,
           "R": 1000
@@ -2577,8 +2624,8 @@
         "production": 53.4,
         "spawn": 63.4,
         "bridgeCrossing": 150.55,
-        "nexusDamage": 286.55,
-        "contact": 263.7
+        "nexusDamage": 530.15,
+        "contact": 254.7
       }
     },
     {
@@ -2589,7 +2636,7 @@
       "result": {
         "winner": "L",
         "decidedBy": "nexus_destroyed",
-        "elapsed": 382.25,
+        "elapsed": 587.25,
         "nexusHp": {
           "L": 1000,
           "R": 0
@@ -2605,7 +2652,7 @@
         "production": 54.25,
         "spawn": 64.25,
         "bridgeCrossing": 153.4,
-        "nexusDamage": 289.25,
+        "nexusDamage": 532.4,
         "contact": 261.15
       },
       "firstsR": {
