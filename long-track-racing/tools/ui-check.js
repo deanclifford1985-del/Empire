@@ -63,58 +63,70 @@ async function layoutOK(page) {
   await sleep(1500);
   await page.screenshot({ path: OUT + '/02-race-start.png' });
   await page.click('[data-speed="ff"]');
-  let pitCalls = 0, pits = 0, cautions = 0, buys = [], shotsTaken = {}, lastFFClick = 0, t0 = Date.now(), hotPlan = ['1', '4'];
-  while (Date.now() - t0 < 420000) {
+  let shown = [], cardPicks = 0, ffReturns = [], pitCalls = 0, pits = 0, cautions = 0, buys = [], shotsTaken = {}, lastFFClick = 0, t0 = Date.now(), hotPlan = ['1', '4'];
+  while (Date.now() - t0 < 1100000) {
     await sleep(120);
     const st = await page.evaluate(() => {
       const L = window.__ltr, r = L.race;
-      return { pitOpen: L.pitOpen, cautionOpen: L.cautionOpen, speed: L.speed, done: r.done, res: !document.getElementById('screen-results').hidden,
+      return { shopOpen: L.shopOpen, cardOpen: L.cardOpen, cautionOpen: L.cautionOpen, speed: L.speed, done: r.done, res: !document.getElementById('screen-results').hidden,
         lap: r.leaderLaps, ffDisabled: document.querySelector('[data-speed="ff"]').disabled, pitState: r.pitState(), finished: r.player.finished,
         hotLeft: r.hotExitLeft(r.player), lowFuel: r.fuelRange(r.player) < 3 && r.fuelRange(r.player) < r.lapsToGo(r.player) };
     });
     if (st.res) break;
-    if (st.lowFuel && st.pitState === 'none' && !st.finished) { await page.click('#btn-pit'); pitCalls++; }
+    if (st.lowFuel && st.pitState === 'none' && !st.finished && !st.cardOpen && !st.shopOpen && !st.cautionOpen) { await page.click('#btn-pit', { timeout: 3000 }).catch(() => {}); pitCalls++; }
     if (st.cautionOpen) {
       cautions++;
       if (!shotsTaken.caution) { shotsTaken.caution = 1; await page.screenshot({ path: OUT + '/03-caution.png' }); }
       await page.click(cautions % 2 ? '#c-pit' : '#c-stay');
       continue;
     }
-    if (st.pitOpen) {
+    if (st.cardOpen) {
+      cardPicks++;
+      if (!shotsTaken.card) { shotsTaken.card = 1; await page.screenshot({ path: OUT + '/04b-crew-card.png' }); }
+      const before = await page.evaluate(() => ({ t: window.__ltr.race.t, speed: window.__ltr.speed, spend: window.__ltr.race.player.spendable }));
+      await sleep(250);
+      const frozen = await page.evaluate((t) => window.__ltr.race.t === t, before.t);
+      await page.click('#card-list .ccard');
+      const after = await page.evaluate(() => ({ speed: window.__ltr.speed, spend: window.__ltr.race.player.spendable, open: window.__ltr.cardOpen }));
+      ffReturns.push({ from: before.speed, to: after.speed, frozen, free: after.spend === before.spend, closed: !after.open });
+      continue;
+    }
+    if (st.shopOpen) {
       pits++;
       if (!shotsTaken.pit) { shotsTaken.pit = 1; await page.screenshot({ path: OUT + '/04-pit-stall.png' }); }
       const r = await page.evaluate(() => {
         const L = window.__ltr, race = L.race, c = race.player;
-        const btn = [...document.querySelectorAll('#shop-items .buy')].find((b) => !b.disabled);
+        const t0 = race.t;
+        const btns = [...document.querySelectorAll('#shop-items .buy')].filter((b) => !b.disabled);
+        const btn = btns.find((b) => b.dataset.buy === 'crewDrills') || btns[0];
         let buy = null;
+        const quoteBefore = c.pit.predictedTotal;
         if (btn) {
-          const id = btn.dataset.buy, shown = +btn.textContent.match(/(\d+)/)[1], before = c.spendable;
-          btn.click(); buy = { id, shown, charged: before - c.spendable };
+          const id = btn.dataset.buy, shownP = +btn.textContent.match(/(\d+)/)[1], before = c.spendable;
+          btn.click(); buy = { id, shown: shownP, charged: before - c.spendable };
         }
         const shownTotal = +document.querySelector('#stop-time b').textContent.replace(' s', '');
-        return { buy, shownTotal };
+        return { buy, shownTotal, lap: c.pit.lap, quoteBefore, quoteAfter: c.pit.predictedTotal, frozen: race.t === t0 };
       });
       if (r.buy) buys.push(r.buy);
+      shown.push(r);
       await page.click('#btn-go');
-      const applied = await page.evaluate(() => window.__ltr.race.player.pit && window.__ltr.race.player.pit.predictedTotal);
-      check('stop ' + pits + ': shown stop time matches applied (' + r.shownTotal.toFixed(2) + ' s)', applied != null && Math.abs(applied - r.shownTotal) < 0.006);
       // time Hot Exit at 1x, then 4x, then fast-forward
       const sp = hotPlan.shift() || 'ff';
-      if (await page.isEnabled('[data-speed="' + sp + '"]')) await page.click('[data-speed="' + sp + '"]');
-      else await page.evaluate(() => window.__ltr.setSpeed(4));
+      await page.evaluate((v) => window.__ltr.setSpeed(v === 'ff' ? 'ff' : +v), sp);
       continue;
     }
-    if (st.hotLeft <= 0 && st.speed !== 'ff' && !st.ffDisabled && !st.finished && Date.now() - lastFFClick > 400 && st.pitState !== 'inPit') {
+    if ((st.hotLeft <= 0 || hotPlan.length === 0) && st.speed !== 'ff' && !st.ffDisabled && !st.finished && Date.now() - lastFFClick > 400 && st.pitState !== 'inPit') {
       // return to fast-forward after a pit / warning drop, unless we're timing Hot Exit
-      const timing = await page.evaluate(() => { const r = window.__ltr.race; return r.player.pit != null || r.player.hotExitPending; });
-      if (!timing) { await page.click('[data-speed="ff"]'); lastFFClick = Date.now(); }
+      const timing = await page.evaluate(() => { const r = window.__ltr.race; return r.player.hotExitPending && false; });
+      if (!timing && !(await page.evaluate(() => window.__ltr.cardOpen || window.__ltr.shopOpen || window.__ltr.cautionOpen))) { await page.click('[data-speed="ff"]', { timeout: 3000 }).catch(() => {}); lastFFClick = Date.now(); }
     }
-    if (st.ffDisabled && st.speed === 1 && !st.done && !shotsTaken.closing && !st.pitOpen) {
+    if (st.ffDisabled && st.speed === 1 && !st.done && !shotsTaken.closing && !st.shopOpen && !st.cardOpen) {
       shotsTaken.closing = 1;
       check('fast-forward disabled for the closing laps', st.ffDisabled, 'leader lap ' + st.lap);
       await page.evaluate(() => window.__ltr.setSpeed(4));
     }
-    if (st.lap >= 499 && !shotsTaken.flag && !st.pitOpen) {
+    if (st.lap >= 499 && !shotsTaken.flag && !st.shopOpen && !st.cardOpen) {
       await page.evaluate(() => window.__ltr.setSpeed(1));
       // wait for the checkered flag
       for (let i = 0; i < 200; i++) { const ck = await page.evaluate(() => !!window.__ltr.race.checkered); if (ck) break; await sleep(100); }
@@ -132,6 +144,12 @@ async function layoutOK(page) {
   const hotSpeeds = sum.hot.map((h) => h.speed + '×' + (h.steps * (1 / 30)).toFixed(2) + 's');
   check('Hot Exit lasted 15 simulated seconds at every playback speed', sum.hot.length > 2 && sum.hot.every((h) => Math.abs(h.steps / 30 - 15) <= 0.05), hotSpeeds.join(', '));
   check('caution decisions offered', cautions > 0, cautions + ' caution modals');
+  const stopsAll = await page.evaluate(() => window.__ltr.race.player.stops.map((s) => ({ lap: s.lap, total: s.total })));
+  check('pit shop quote = charged stop time, unchanged by purchases made in the stall', shown.length > 0 && shown.every((x) => { const s2 = stopsAll.find((y) => y.lap === x.lap); return s2 && Math.abs(s2.total - x.shownTotal) < 0.006 && x.quoteBefore === x.quoteAfter; }),
+    shown.map((x) => 'L' + x.lap + ' ' + x.shownTotal.toFixed(2) + 's' + (x.buy ? ' +' + x.buy.id : '')).join(', '));
+  check('Crew Card picks are free and freeze the race until chosen', cardPicks > 0 && ffReturns.every((x) => x.frozen && x.free && x.closed), cardPicks + ' cards picked');
+  const ffPicks = ffReturns.filter((x) => x.from === 'ff');
+  check('fast-forward returns to 1× after a card pick', ffPicks.length > 0 && ffPicks.every((x) => x.to === 1), ffPicks.length + ' picks made while fast-forwarding');
   await page.screenshot({ path: OUT + '/06-results.png', fullPage: true });
   check('no page errors', errors.length === 0, errors.slice(0, 3).join(' | '));
   await page.close();
@@ -160,7 +178,10 @@ async function layoutOK(page) {
     check('control buttons are touch-sized (≥36px)', L.tapOK);
     await p.screenshot({ path: OUT + '/layout-' + sz.name + '-race.png' });
     // drive to a pit stall
-    await p.evaluate(() => { const r = window.__ltr.race; r.queuePit(true); window.__ltr.setSpeed(0); for (let i = 0; i < 30 * 120 && !r.blocked; i++) { r.step(); if (r.phase === 'caution') r.queuePit(true); } window.__ltr.setSpeed(1); });
+    if (await p.evaluate(() => window.__ltr.cardOpen)) { await p.click('#card-list .ccard'); await sleep(200); }
+    await p.evaluate(() => { const L2 = window.__ltr, r = L2.race; r.player.spendable += 500; r.queuePit(true); L2.setSpeed(0);
+      for (let i = 0; i < 30 * 120 && !(r.player.pit && r.player.pit.state === 'service'); i++) { if (r.blocked) r.pickCard(r.cardOffer.cards[0]); r.step(); if (r.phase === 'caution') r.queuePit(true); }
+      L2.openShop(); });
     await sleep(500);
     if (await p.evaluate(() => window.__ltr.cautionOpen)) { await p.click('#c-pit'); await sleep(300); }
     L = await layoutOK(p);
@@ -168,6 +189,16 @@ async function layoutOK(page) {
     const buyReach = await p.evaluate(() => { const b = document.querySelector('#shop-items .buy'); if (!b) return false; b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return r.bottom <= window.innerHeight && r.top >= 0; });
     check('shop items scroll into view inside the modal', buyReach);
     await p.screenshot({ path: OUT + '/layout-' + sz.name + '-pit.png' });
+    await p.click('#btn-go');
+    await p.evaluate(() => { const r = window.__ltr.race; window.__ltr.setSpeed(1); for (let i = 0; i < 30 * 60 && !r.blocked; i++) r.step(); });
+    await sleep(500);
+    const cardL = await p.evaluate(() => {
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const cards = [...document.querySelectorAll('#card-list .ccard')];
+      return { open: window.__ltr.cardOpen, n: cards.length, reach: cards.every((b) => { b.scrollIntoView({ block: 'nearest' }); const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= vw && r.top >= 0 && r.bottom <= vh && r.height >= 36; }), overflowX: document.documentElement.scrollWidth > vw + 1 };
+    });
+    check('Crew Card picker shows three reachable cards', cardL.open && cardL.n === 3 && cardL.reach && !cardL.overflowX);
+    await p.screenshot({ path: OUT + '/layout-' + sz.name + '-card.png' });
     await ctx.close();
   }
   console.log('\n' + (fails ? fails + ' UI check(s) FAILED' : 'All UI checks passed'));

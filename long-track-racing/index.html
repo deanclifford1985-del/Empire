@@ -19,7 +19,8 @@
         <li><b>Cars drive themselves.</b> You set the pace: <kbd>PUSH</kbd> <kbd>BALANCED</kbd> <kbd>SAVE</kbd>.</li>
         <li><b>Every lap pays Flags</b> by the order cars complete that lap number. Lead lap 80 first, take 4 Flags.</li>
         <li><b>Banked Flags become spendable</b> when you reach your pit stall. Spend them on parts, relics and crew.</li>
-        <li><b>Call your stops.</b> Fuel and tires cost pit time; a stock full stop is 25 seconds entry to exit.</li>
+        <li><b>Call your stops.</b> The crew fills the tank and fits four tires automatically: 25 seconds entry to exit on the stock car.</li>
+        <li><b>Free Crew Cards</b> every 25 laps and after every pit stop: pick one of three to improve your car.</li>
       </ul>
       <div class="seed-row">
         <label for="seed">Race seed</label>
@@ -85,24 +86,32 @@
           <div class="wallet">SPENDABLE <b id="pit-spend">0</b><small id="pit-transfer"></small></div>
         </header>
         <div class="pit-body">
-          <section class="service" aria-label="Service">
-            <h3>Fuel</h3>
-            <div id="fuel-opts" class="opts" role="radiogroup" aria-label="Fuel"></div>
-            <h3>Tires</h3>
-            <div id="tire-opts" class="opts" role="radiogroup" aria-label="Tires"></div>
+          <section class="service" aria-label="Automatic service">
+            <h3>Automatic service</h3>
             <div id="svc-summary" class="svc-summary"></div>
+            <h3>Your build</h3>
+            <div id="build" class="build"></div>
           </section>
           <section class="shop" aria-label="Pit shop">
             <h3>Pit shop <span class="muted">— this stop only</span></h3>
             <div id="shop-items" class="shop-items"></div>
-            <h3>Your build</h3>
-            <div id="build" class="build"></div>
           </section>
         </div>
         <footer class="pit-foot">
           <div id="stop-time" class="stop-time"></div>
-          <button type="button" id="btn-go" class="big go">Service &amp; go</button>
+          <button type="button" id="btn-go" class="big go">Close shop</button>
         </footer>
+      </div>
+    </div>
+
+    <!-- crew card pick -->
+    <div id="card-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="card-title" hidden>
+      <div class="modal-card cardcard">
+        <header class="card-head">
+          <h2 id="card-title">CREW CARD</h2>
+          <span id="card-sub" class="muted"></span>
+        </header>
+        <div id="card-list" class="card-list"></div>
       </div>
     </div>
 

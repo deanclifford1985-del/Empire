@@ -148,7 +148,11 @@
         flagsEarned: 0, banked: 0, spendable: 0, flagsSpent: 0, lapsFirst: 0, lastCross: null, lastTransfer: 0,
         pitStops: 0, pitRoadTime: 0, stops: [], stintLaps: 0, cautionPitId: -1,
         hotExitEnd: -1, hotExitPending: false, freshRubber: 0, lowFuelWarned: false,
-        towLoss: 0, oofCount: 0, offers: null, world: null, prevWorld: null
+        towLoss: 0, oofCount: 0, offers: null, world: null, prevWorld: null,
+        // Crew Cards (only the player is offered them)
+        cards: { speed: 0, traction: 0, fuel: 0, durability: 0, pitCrew: 0, rhythm: 0 },
+        cardInterval: this.cfg.cards.interval, cardMilestone: 0, nextCardLap: this.cfg.cards.interval,
+        cardPending: null, cardOffers: 0, cardLog: []
       };
       this._recomputeStats(c);
       c.fuel = c.st.cap;
@@ -181,16 +185,18 @@
 
     _recomputeStats(c) {
       const b = this.cfg.car, m = c.mult, lv = c.levels, it = this.items;
+      const cd = c.cards, ce = this.cfg.cards.effects;
       c.st = {
-        top: b.topSpeed * m.top * (1 + it.straightGear.value * lv.straightGear),
-        corner: b.cornerSpeed * m.corner * (1 + it.cornering.value * lv.cornering),
+        top: b.topSpeed * m.top * (1 + it.straightGear.value * lv.straightGear + ce.speed * cd.speed),
+        corner: b.cornerSpeed * m.corner * (1 + it.cornering.value * lv.cornering + ce.traction * cd.traction),
         accel: b.accel * m.accel * (1 + it.shortGear.value * lv.shortGear),
         brake: b.brake,
         cap: b.fuelCapacity + it.fuelCell.value * lv.fuelCell,
-        burn: b.fuelPerLap * m.burn * Math.pow(1 - it.fuelMap.value, lv.fuelMap),
-        wear: b.tireWearPerLap * m.wear * Math.pow(1 - it.endurance.value.wear, lv.endurance),
-        cliff: b.tireCliff + it.endurance.value.cliff * lv.endurance,
-        crewMul: Math.pow(1 - it.crewDrills.value, lv.crewDrills)
+        burn: b.fuelPerLap * m.burn * Math.pow(1 - it.fuelMap.value, lv.fuelMap) * Math.pow(1 - ce.fuel, cd.fuel),
+        wear: b.tireWearPerLap * m.wear * Math.pow(1 - it.endurance.value.wear, lv.endurance) * Math.pow(1 - ce.durability.wear, cd.durability),
+        cliff: b.tireCliff + it.endurance.value.cliff * lv.endurance + ce.durability.cliff * cd.durability,
+        crewMul: Math.pow(1 - it.crewDrills.value, lv.crewDrills),
+        crewSave: ce.pitCrew * cd.pitCrew
       };
       c.relics = {};
       this.cfg.items.forEach((x) => { if (x.kind === 'relic' && lv[x.id] > 0) c.relics[x.id] = true; });
@@ -230,22 +236,26 @@
       return Math.max(0, n);
     }
 
-    serviceTime(c, plan) {
+    // Every stop is a full tank (to current capacity) and four tires. Crew time is
+    // quoted from the tank size, not the fuel on arrival, so a stock stop is always
+    // 13 s transit + 12 s service = 25 s whatever the car's condition.
+    serviceTime(c, st) {
+      st = st || c.st;
       const p = this.cfg.pit;
-      const tire = p.tireTime[plan.tires] || 0;
-      const fuel = (plan.fuelAdd || 0) / p.fuelRate;
-      return (p.setupTime + Math.max(tire, fuel)) * c.st.crewMul;
+      const stock = p.setupTime + Math.max(p.tireTime[4], st.cap / p.fuelRate);
+      return Math.max(p.minService, stock * st.crewMul - st.crewSave);
     }
 
-    serviceBreakdown(c, plan) {
+    serviceBreakdown(c) {
       const p = this.cfg.pit;
-      const tire = p.tireTime[plan.tires] || 0, fuel = (plan.fuelAdd || 0) / p.fuelRate;
-      const stock = p.setupTime + Math.max(tire, fuel);
-      const service = stock * c.st.crewMul;
+      const fuelTime = c.st.cap / p.fuelRate, tireTime = p.tireTime[4];
+      const stock = p.setupTime + Math.max(tireTime, fuelTime);
+      const service = this.serviceTime(c);
       const pt = c.pit;
-      const Tin = pt ? pt.Tin : p.transitTime / 2, Tout = pt ? pt.Tout : p.transitTime / 2;
-      return { tireTime: tire, fuelTime: fuel, stockService: stock, service, crewSaving: stock - service,
-        entrySpent: Tin, exitTransit: Tout, transit: Tin + Tout, total: Tin + service + Tout };
+      const Tin = pt ? pt.Tin : p.transitTime * this.stallD(c.stall) / this.pit.D;
+      const Tout = p.transitTime - Tin;
+      return { tireTime, fuelTime, stockService: stock, service, crewSaving: stock - service,
+        entrySpent: Tin, exitTransit: Tout, transit: p.transitTime, total: Tin + service + Tout };
     }
 
     // ------------------------------------------------------------ events
@@ -333,18 +343,6 @@
       if (pit) c.pitReq = true;
     }
 
-    _aiPlan(c) {
-      const toGo = this.lapsToGo(c), prof = c.profile;
-      let tires = 4;
-      if (toGo < 6) tires = 0;
-      else if (toGo < 22 && c.wear < 22) tires = 2;
-      else if (this.phase === 'caution' && prof.twoTireCaution && c.wear < 22) tires = 2;
-      const space = c.st.cap - c.fuel;
-      const need = (toGo + 1.5) * this.burnPerLap(c, 'PUSH');
-      const fuelAdd = need <= c.st.cap ? clamp(need - c.fuel, 0, space) : space;
-      return { tires, fuelAdd };
-    }
-
     _onDecisionPoint(c) {
       if (c.isPlayer) {
         if (this.hooks.playerDecision) this.hooks.playerDecision(this, c);
@@ -372,32 +370,110 @@
       return this.pitState(c);
     }
 
-    fuelOptions(c) {
-      c = c || this.player;
-      const space = Math.max(0, c.st.cap - c.fuel), toGo = this.lapsToGo(c);
-      const need = (laps, pace) => laps * this.burnPerLap(c, pace) - c.fuel;
-      const opts = [{ id: 'none', label: toGo > 0 && c.fuel >= (toGo + 0.75) * this.burnPerLap(c, 'BALANCED') ? 'No fuel (enough to finish)' : 'No fuel', add: 0 }];
-      const finishable = toGo > 0 && need(toGo + 0.5, 'SAVE') <= space;
-      if (finishable) {
-        opts.push({ id: 'splash', label: 'Splash to finish (SAVE)', add: clamp(need(toGo + 0.5, 'SAVE'), 0, space), finish: 'SAVE' });
-        if (need(toGo + 0.75, 'BALANCED') <= space) opts.push({ id: 'finishBal', label: 'To finish (BALANCED)', add: clamp(need(toGo + 0.75, 'BALANCED'), 0, space), finish: 'BALANCED' });
-        if (need(toGo + 1, 'PUSH') <= space) opts.push({ id: 'finishPush', label: 'To finish (PUSH)', add: clamp(need(toGo + 1, 'PUSH'), 0, space), finish: 'PUSH' });
-      }
-      for (const laps of [15, 25, 35]) {
-        const g = need(laps, 'BALANCED');
-        if (g > 0.05 && g < space - 0.05 && (!finishable || laps < toGo)) opts.push({ id: 'l' + laps, label: 'Fuel for ' + laps + ' laps', add: g });
-      }
-      opts.push({ id: 'full', label: 'Full tank', add: space });
-      const seen = {};
-      return opts.filter((o) => { const k = o.add.toFixed(1); if (seen[k] && o.id !== 'full') return false; seen[k] = 1; return true; });
+    // ------------------------------------------------------------ crew cards
+    cardDef(id) { return this.cfg.cards.pool.find((x) => x.id === id); }
+
+    _cardPool(c) {
+      const k = this.cfg.cards;
+      return k.pool.filter((x) => !(x.id === 'rhythm' && c.cardInterval <= k.minInterval));
     }
 
-    confirmService(plan) {
-      if (!this.blocked || this.blocked.type !== 'pit') return false;
-      const c = this.blocked.car;
-      this.blocked = null;
-      this._startService(c, plan);
-      return true;
+    _drawCards(c) {
+      const rng = mulberry32(hashSeed(this.seed, 'cards', c.cardOffers));
+      const bag = this._cardPool(c).slice(), picks = [];
+      while (picks.length < this.cfg.cards.perOffer && bag.length) {
+        const total = bag.reduce((a, x) => a + x.weight, 0);
+        let r = rng() * total, k = 0;
+        while (k < bag.length - 1 && r >= bag[k].weight) { r -= bag[k].weight; k++; }
+        picks.push(bag.splice(k, 1)[0].id);
+      }
+      return picks;
+    }
+
+    _queueCard(c, kind, lap) {
+      if (!c.isPlayer || c.finished) return;
+      const pd = c.cardPending || (c.cardPending = { scheduled: [], pit: false });
+      if (kind === 'pit') pd.pit = true; else pd.scheduled.push(lap);
+    }
+
+    // Called at the end of each step: offer pending cards once the car is back on track.
+    _maybeOfferCards() {
+      const c = this.player, pd = c.cardPending;
+      if (!pd) return;
+      if (c.finished) { c.cardPending = null; return; }
+      if (c.mode !== 'track') return; // on pit road or being towed: hold until the merge
+      c.cardPending = null;
+      c.cardOffers++;
+      const sources = pd.scheduled.map((l) => 'Lap ' + l + ' milestone');
+      if (pd.pit) sources.push('Pit stop');
+      const offer = { n: c.cardOffers, cards: this._drawCards(c), sources, scheduled: pd.scheduled.slice(), pit: pd.pit, lap: c.laps, t: this.t };
+      if (this.hooks.playerCard) { this.pickCard(this.hooks.playerCard(this, c, offer), offer); return; }
+      this.cardOffer = offer;
+      this.blocked = { type: 'card', car: c, offer };
+      this._event('cardOffer', 'Crew Card — pick one (' + sources.join(' + ') + ')', { carId: c.id, interrupt: true });
+    }
+
+    pickCard(id, offer) {
+      offer = offer || this.cardOffer;
+      const c = this.player;
+      if (!offer || offer.cards.indexOf(id) < 0) return { ok: false, reason: 'Not in this offer' };
+      c.cards[id]++;
+      if (id === 'rhythm') {
+        c.cardInterval = Math.max(this.cfg.cards.minInterval, c.cardInterval - 1);
+        c.nextCardLap = c.cardMilestone + c.cardInterval;
+      }
+      this._recomputeStats(c);
+      c.cardLog.push({ lap: c.laps, id, sources: offer.sources, offered: offer.cards.slice() });
+      if (this.blocked && this.blocked.type === 'card') this.blocked = null;
+      this.cardOffer = null;
+      this._event('cardPick', 'Crew Card: ' + this.cardDef(id).name, { carId: c.id });
+      return { ok: true };
+    }
+
+    describeCard(c, id) {
+      const d = this.cardDef(id), ce = this.cfg.cards.effects, b = this.cfg.car, st = c.st, lines = [];
+      const f1 = (x) => x.toFixed(1), f2 = (x) => x.toFixed(2), mph = (x) => (x * 2.23694).toFixed(1);
+      switch (id) {
+        case 'speed': {
+          const n = st.top + b.topSpeed * c.mult.top * ce.speed;
+          lines.push('Top speed ' + f2(st.top) + ' → ' + f2(n) + ' m/s (' + mph(st.top) + ' → ' + mph(n) + ' mph)');
+          lines.push('Speed cards owned: ' + c.cards.speed + ' → ' + (c.cards.speed + 1));
+          break;
+        }
+        case 'traction': {
+          const n = st.corner + b.cornerSpeed * c.mult.corner * ce.traction;
+          lines.push('Corner speed ' + f2(st.corner) + ' → ' + f2(n) + ' m/s');
+          lines.push('Traction cards owned: ' + c.cards.traction + ' → ' + (c.cards.traction + 1));
+          break;
+        }
+        case 'fuel': {
+          const nb = st.burn * (1 - ce.fuel);
+          lines.push('Burn ' + st.burn.toFixed(3) + ' → ' + nb.toFixed(3) + ' gal/lap @BALANCED');
+          lines.push('Full-tank range ' + f1(st.cap / st.burn) + ' → ' + f1(st.cap / nb) + ' laps');
+          lines.push('Fuel on board now lasts ' + f1(c.fuel / st.burn) + ' → ' + f1(c.fuel / nb) + ' laps');
+          break;
+        }
+        case 'durability': {
+          const nw = st.wear * (1 - ce.durability.wear), nc = st.cliff + ce.durability.cliff;
+          lines.push('Tire wear ' + f2(st.wear) + ' → ' + f2(nw) + ' per lap');
+          lines.push('Grip loss starts ≈ lap ' + Math.round(st.cliff / st.wear) + ' → ' + Math.round(nc / nw) + ' of a BALANCED stint');
+          break;
+        }
+        case 'pitCrew': {
+          const nx = Object.assign({}, st, { crewSave: st.crewSave + ce.pitCrew });
+          const a = this.serviceTime(c), n = this.serviceTime(c, nx), tr = this.cfg.pit.transitTime;
+          lines.push('Crew service ' + f2(a) + ' → ' + f2(n) + ' s (−' + f2(a - n) + ' s)');
+          lines.push('Next stop ' + f2(tr + a) + ' → ' + f2(tr + n) + ' s entry to exit' + (n <= this.cfg.pit.minService + 1e-9 ? ' (' + f1(this.cfg.pit.minService) + ' s minimum)' : ''));
+          break;
+        }
+        case 'rhythm': {
+          const ni = Math.max(this.cfg.cards.minInterval, c.cardInterval - 1);
+          lines.push('Card interval ' + c.cardInterval + ' → ' + ni + ' laps');
+          lines.push('Next scheduled card: lap ' + c.nextCardLap + ' → ' + (c.cardMilestone + ni));
+          break;
+        }
+      }
+      return { id, name: d.name, stat: d.stat, blurb: d.blurb, rare: d.weight < 1, lines };
     }
 
     // ------------------------------------------------------------ shop
@@ -446,7 +522,7 @@
           const nc = st.cap + v;
           lines.push('Tank ' + f1(st.cap) + ' → ' + f1(nc) + ' gal');
           lines.push('Full-tank range @BALANCED ' + f1(st.cap / st.burn) + ' → ' + f1(nc / st.burn) + ' laps');
-          lines.push('Full fill from empty: ' + f1(st.cap / this.cfg.pit.fuelRate) + ' → ' + f1(nc / this.cfg.pit.fuelRate) + ' s of fueling');
+          lines.push('Fueling ' + f1(st.cap / this.cfg.pit.fuelRate) + ' → ' + f1(nc / this.cfg.pit.fuelRate) + ' s per stop (service is the longer of fuel and tires)');
           break;
         }
         case 'fuelMap': {
@@ -479,10 +555,9 @@
           break;
         }
         case 'crewDrills': {
-          const ref = this.cfg.pit.setupTime + Math.max(this.cfg.pit.tireTime[4], b.fuelCapacity / this.cfg.pit.fuelRate);
-          const a = ref * st.crewMul, n = ref * st.crewMul * (1 - v);
-          lines.push('Service time −' + pct(v) + ': full + 4 tires ' + f1(a) + ' → ' + f1(n) + ' s (saves ' + f1(a - n) + ' s)');
-          lines.push('Pit-lane transit stays ' + f1(this.cfg.pit.transitTime) + ' s');
+          const a = this.serviceTime(c), n = this.serviceTime(c, Object.assign({}, st, { crewMul: st.crewMul * (1 - v) }));
+          lines.push('Crew service −' + pct(v) + ': ' + f2(a) + ' → ' + f2(n) + ' s per stop (saves ' + f2(a - n) + ' s)');
+          lines.push('Applies from your next stop; pit-lane transit stays ' + f1(this.cfg.pit.transitTime) + ' s');
           break;
         }
         case 'draftSpecialist':
@@ -527,6 +602,7 @@
       this.steps++;
       for (const c of cars) c.world = this._world(c);
       this._playerWarnings();
+      this._maybeOfferCards();
       this._checkDone();
       return true;
     }
@@ -737,27 +813,23 @@
         if (c.isPlayer) this._event('transfer', c.banked + ' banked Flags transferred to spendable', { carId: c.id });
         c.banked = 0;
       } else c.lastTransfer = 0;
+      this._startService(c);
       if (c.isPlayer) {
         c.offers = this._genOffers(c, c.pitStops);
-        const plan = this.hooks.playerPit ? this.hooks.playerPit(this, c) : null;
-        if (plan) this._startService(c, plan);
-        else { this.blocked = { type: 'pit', car: c }; this._event('pitStall', 'In the pit stall — choose service', { carId: c.id, interrupt: true }); }
-      } else {
-        this._startService(c, this._aiPlan(c));
+        if (this.hooks.playerPit) this.hooks.playerPit(this, c); // headless bots shop here
+        this._event('pitStall', 'In the stall — full tank + four tires, ' + c.pit.service.toFixed(2) + ' s service', { carId: c.id, interrupt: true });
       }
     }
 
-    _startService(c, plan) {
+    _startService(c) {
       const p = c.pit;
-      const tires = plan.tires === 4 ? 4 : plan.tires === 2 ? 2 : 0;
-      const fuelAdd = clamp(+plan.fuelAdd || 0, 0, Math.max(0, c.st.cap - c.fuel));
-      const norm = { tires, fuelAdd };
-      const service = this.serviceTime(c, norm);
-      p.plan = norm; p.service = service; p.tServiceEnd = p.tArrive + service; p.state = 'service';
+      const plan = { tires: 4, fuelAdd: Math.max(0, c.st.cap - c.fuel) };
+      const service = this.serviceTime(c); // locked now: shop purchases apply from the next stop
+      p.arrival = { fuel: c.fuel, wear: c.wear };
+      p.plan = plan; p.service = service; p.tServiceEnd = p.tArrive + service; p.state = 'service';
       p.predictedTotal = p.Tin + service + p.Tout;
-      c.fuel += fuelAdd;
-      if (tires === 4) { c.wear = 0; if (c.relics.freshRubber) c.freshRubber = this.items.freshRubber.value.laps; }
-      else if (tires === 2) c.wear *= this.cfg.pit.twoTireWearKeep;
+      c.fuel = c.st.cap;
+      c.wear = 0; if (c.relics.freshRubber) c.freshRubber = this.items.freshRubber.value.laps;
       c.lowFuelWarned = false; c.stintLaps = 0; c.oof = false;
       if (p.underCaution || this.phase === 'caution') c.cautionPitId = this.cautionCount;
       c.offers = c.isPlayer ? c.offers : null;
@@ -770,7 +842,7 @@
       const towed = c.towStart != null;
       if (towed) { c.towLoss += p.tIn - c.towStart; c.towStart = null; }
       c.stops.push({ lap: p.lap, tIn: p.tIn, tOut: tm, total, service: p.service, predicted: p.predictedTotal, plan: p.plan,
-        underCaution: p.underCaution, towed, transit: p.Tin + p.Tout, posAtEntry: p.posAtEntry });
+        underCaution: p.underCaution, towed, transit: p.Tin + p.Tout, posAtEntry: p.posAtEntry, arrival: p.arrival });
       c.mode = 'track'; c.lane = 0; c.lat = 0; c.v = this.pit.vMerge;
       c.pit = null; c.pitReq = false; c.pitCommitted = false; c.offers = null;
       if (c.relics.hotExit && !c.finished) {
@@ -780,6 +852,7 @@
         } else { c.hotExitPending = true; if (c.isPlayer) this._event('hotExitPending', 'Hot Exit armed — boost starts at the green flag', { carId: c.id }); }
       }
       if (c.isPlayer) this._event('pitExit', 'Back on track (' + total.toFixed(1) + ' s on pit road)', { carId: c.id });
+      if (c.isPlayer && !towed) this._queueCard(c, 'pit');
     }
 
     _resolveOverlaps(traffic) {
@@ -836,6 +909,12 @@
         this._event('checkered', 'CHECKERED FLAG — #' + c.num + ' ' + c.short + ' wins!', { carId: c.id });
       }
       if (this.checkered && !c.finished) this._classify(c, t);
+      if (c.isPlayer && !c.finished && lap >= c.nextCardLap) {
+        this._queueCard(c, 'scheduled', c.nextCardLap);
+        c.cardMilestone = c.nextCardLap;
+        c.nextCardLap = c.cardMilestone + c.cardInterval;
+      }
+      if (c.finished) { /* classified: no pace changes */ }
       else if (!c.isPlayer) this._aiPace(c);
       else if (this.hooks.playerLap) this.hooks.playerLap(this, c);
     }
@@ -948,7 +1027,7 @@
         stops: c.stops.length, pitRoadTime: c.pitRoadTime, cautionStops: c.stops.filter((s) => s.underCaution).length,
         lapsFirst: c.lapsFirst, flagsEarned: c.flagsEarned, flagsSpent: c.flagsSpent, flagsUnspent: c.spendable + c.banked,
         bestLap: best, avgGreenLap: avg, stints, parts, relics, purchases: c.purchases.slice(), towLoss: c.towLoss, oofCount: c.oofCount,
-        grid: c.grid, cautions: this.cautionCount
+        grid: c.grid, cautions: this.cautionCount, cards: Object.assign({}, c.cards), cardLog: c.cardLog.slice(), cardInterval: c.cardInterval
       };
     }
   }

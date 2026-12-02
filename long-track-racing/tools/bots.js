@@ -1,7 +1,8 @@
 /*
  * Long Track Racing — scripted crew-chief bots used by the verification and
  * balance tools. Each bot drives the real simulation through the same public
- * hooks the UI uses (pit calls, pace, service plan, shop purchases).
+ * hooks the UI uses (pit calls, pace, shop purchases, Crew Card picks). Pit
+ * service itself is automatic: full tank + four tires on every stop.
  */
 'use strict';
 const path = require('path');
@@ -9,10 +10,10 @@ const cfg = require(path.join(__dirname, '..', 'js', 'config.js'));
 const Sim = require(path.join(__dirname, '..', 'js', 'sim.js'));
 
 // ---------------------------------------------------------------- bots
-function fuelPlan(r, c, mode) {
-  const toGo = r.lapsToGo(c), space = c.st.cap - c.fuel;
-  const need = (toGo + 1) * r.burnPerLap(c, mode || 'PUSH');
-  return need <= c.st.cap ? Math.max(0, Math.min(space, need - c.fuel)) : space;
+const DEFAULT_CARDS = ['traction', 'speed', 'durability', 'fuel', 'pitCrew', 'rhythm'];
+function pickCard(prefs, offer) {
+  for (const id of prefs) if (offer.cards.indexOf(id) >= 0) return id;
+  return offer.cards[0];
 }
 function buyFrom(r, c, prefs) {
   for (const id of prefs) {
@@ -35,18 +36,15 @@ const BOTS = {
       if (caution) return !(fuelOK && toGo < 30) && c.wear > 15 && c.cautionPitId !== r.cautionCount;
       return c.wear > 46 && toGo > 18 && !fuelOK;
     },
-    plan: (r, c) => ({ tires: r.lapsToGo(c) < 6 ? 0 : 4, fuelAdd: fuelPlan(r, c, 'BALANCED') })
   },
   // fuel-only stops: used for the controlled fuel-build comparison
   fuelOnly: {
     buy: [], pace: () => 'BALANCED',
     pit(r, c) { const toGo = r.lapsToGo(c), range = r.fuelRange(c); return range < toGo + 0.4 && range < 2.2; },
-    plan: (r, c) => ({ tires: 4, fuelAdd: fuelPlan(r, c, 'BALANCED') })
   },
   fuelBuild: {
     buy: ['fuelCell', 'fuelMap'], pace: () => 'BALANCED',
     pit(r, c) { const toGo = r.lapsToGo(c), range = r.fuelRange(c); return range < toGo + 0.4 && range < 2.2; },
-    plan: (r, c) => ({ tires: 4, fuelAdd: fuelPlan(r, c, 'BALANCED') })
   },
   // SHORT PIT: fresh rubber early and often, cheap stops via crew + Hot Exit
   shortPit: {
@@ -57,12 +55,7 @@ const BOTS = {
       if (caution) return c.wear > 8 && toGo > 12 && c.cautionPitId !== r.cautionCount;
       return c.wear > c.st.cliff - 1 && toGo > 15;
     },
-    plan(r, c) {
-      const toGo = r.lapsToGo(c);
-      const tires = toGo < 6 ? 0 : (c.wear > 22 ? 4 : 2);
-      const want = Math.min(toGo + 1, 34) * r.burnPerLap(c, 'PUSH');
-      return { tires, fuelAdd: Math.max(0, Math.min(c.st.cap - c.fuel, want - c.fuel)) };
-    }
+    cards: ['pitCrew', 'traction', 'speed', 'durability', 'rhythm', 'fuel']
   },
   // LONG RUN: stretch every tank, skip a stop
   longRun: {
@@ -78,7 +71,6 @@ const BOTS = {
       if (caution) return !fuelOK && range < c.st.cap / r.burnPerLap(c) * 0.45 && c.cautionPitId !== r.cautionCount;
       return c.wear > c.st.cliff + 22 && toGo > 25;
     },
-    plan: (r, c) => ({ tires: r.lapsToGo(c) < 6 ? 0 : 4, fuelAdd: fuelPlan(r, c, 'BALANCED') })
   },
   // TRACK POSITION: raw speed, pit when the field is slow, cross the line first
   trackPosition: {
@@ -94,32 +86,50 @@ const BOTS = {
       if (caution) return (c.wear > 12 || !fuelOK) && toGo > 8 && c.cautionPitId !== r.cautionCount;
       return c.wear > 50 && toGo > 25 && !fuelOK;
     },
-    plan: (r, c) => ({ tires: r.lapsToGo(c) < 6 ? 0 : 4, fuelAdd: fuelPlan(r, c, 'PUSH') })
   },
   // repeatedly pits every single lap for a stretch, taking nothing: the Flag-farming probe
   farm: {
     buy: [], pace: () => 'BALANCED',
-    pit(r, c) { return c.laps >= 60 && c.laps < 100; },
-    plan: () => ({ tires: 0, fuelAdd: 0 })
+    pit(r, c) { return c.laps >= 60 && c.laps < 100; }
   }
 };
+
+// Aggressive frequent-stop builds: pit every `every` laps under green (and at every
+// caution) to collect a pit-stop Crew Card each time. Quick Service first to cheapen stops.
+function cardFarm(every, cards) {
+  return {
+    buy: [], pace: () => 'BALANCED', cards: cards || ['pitCrew', 'traction', 'speed', 'durability', 'fuel', 'rhythm'],
+    pit(r, c, caution) {
+      const toGo = r.lapsToGo(c), range = r.fuelRange(c), fuelOK = range >= toGo + 0.4;
+      if (!fuelOK && range < 2.2) return true;
+      if (toGo <= 6) return false;
+      if (caution) return c.cautionPitId !== r.cautionCount;
+      return c.stintLaps >= every - 1;
+    }
+  };
+}
+for (const n of [4, 8, 12, 18]) BOTS['cardFarm' + n] = cardFarm(n);
+BOTS.cardFarm8speed = cardFarm(8, ['traction', 'speed', 'pitCrew', 'durability', 'fuel', 'rhythm']);
 
 function runRace(seed, botName, extra, config) {
   const C = config || cfg;
   const bot = BOTS[botName];
   extra = extra || {};
-  const log = { stallPreview: [], hot: [], cautionDecisions: 0 };
+  const log = { stallPreview: [], hot: [], cautionDecisions: 0, offers: [] };
   const race = Sim.createRace(C, {
     seed,
     hooks: {
       playerDecision(r, c) { if (!c.pitReq && bot.pit(r, c, r.phase === 'caution')) c.pitReq = true; },
       playerLap(r, c) { c.pace = bot.pace(r, c); },
       playerPit(r, c) {
+        // quote is locked at arrival, before any shopping
+        log.stallPreview.push({ lap: c.laps, preview: c.pit.predictedTotal, quote: r.serviceBreakdown(c).total });
         if (extra.atStall) extra.atStall(r, c);
-        buyFrom(r, c, bot.buy);
-        const plan = bot.plan(r, c);
-        log.stallPreview.push({ lap: c.laps, preview: r.serviceBreakdown(c, plan).total });
-        return plan;
+        buyFrom(r, c, extra.noShop ? [] : bot.buy);
+      },
+      playerCard(r, c, offer) {
+        log.offers.push({ lap: c.laps, sources: offer.sources.slice(), cards: offer.cards.slice(), spendable: c.spendable, t: r.t });
+        return extra.pickCard ? extra.pickCard(r, c, offer) : pickCard(bot.cards || DEFAULT_CARDS, offer);
       },
       onEvent(r, e) {
         if (e.type === 'caution') {
@@ -140,4 +150,4 @@ function runRace(seed, botName, extra, config) {
   return { race, log, steps: n };
 }
 
-module.exports = { BOTS, runRace, fuelPlan, buyFrom, cfg, Sim };
+module.exports = { BOTS, runRace, buyFrom, pickCard, DEFAULT_CARDS, cfg, Sim };

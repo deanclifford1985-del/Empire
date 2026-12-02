@@ -74,14 +74,15 @@
 
     draft: { range: 30, topBonus: 0.03, fuelSave: 0.08, dirtyAirRange: 14, dirtyAirGrip: 0.01 },
 
-    // Pit stop model: total = transit (fixed) + crewMul * (setup + max(tireTime, fuelAdded / fuelRate)).
-    // Reference stop (full refuel + four tires, stock crew): 13 + (1 + 11) = 25.0 s.
+    // Pit stops are automatic: every stop fills the tank to current capacity and fits four tires.
+    // total = transit (fixed) + max(minService, crewMul * (setup + max(tireTime[4], capacity / fuelRate)) - Quick Service seconds)
+    // Stock car: 13 + (1 + max(11, 22 / 2)) = 25.0 s regardless of fuel and tire condition on arrival.
     pit: {
       transitTime: 13.0,
       setupTime: 1.0,
-      tireTime: { 0: 0, 2: 6.0, 4: 11.0 },
+      tireTime: { 4: 11.0 },          // four tires; every stop fits four
       fuelRate: 2.0,               // gallons per second; a full 22 gal stock fill takes 11 s
-      twoTireWearKeep: 0.45,       // two tires keep 45% of the current wear
+      minService: 4.0,             // crew service never drops below this, whatever the upgrades
       speedLimitMph: 43
     },
 
@@ -108,6 +109,30 @@
     },
 
     shop: { offersPerStop: 4, entryLevelMax: 100 },
+
+    // Crew Cards: free picks of one card from three. Offered every `interval` laps the
+    // player completes (from lap `interval`) and after every regular pit stop, at the merge.
+    cards: {
+      interval: 25,
+      minInterval: 20,          // Crew Rhythm leaves the pool once the interval reaches this
+      perOffer: 3,
+      // effect of ONE card (stat point); cards stack for the current race
+      effects: {
+        speed: 0.001,           // +0.1% of base top speed
+        traction: 0.001,        // +0.1% of base corner speed
+        fuel: 0.012,            // -1.2% fuel burn (multiplicative)
+        durability: { wear: 0.025, cliff: 1 }, // -2.5% tire wear, grip loss starts 1 wear later
+        pitCrew: 1.0            // -1.0 s of crew service per stop
+      },
+      pool: [
+        { id: 'speed',      name: 'Straight-Line Speed', stat: '+1 Speed',           weight: 1,    blurb: 'Raises top speed.' },
+        { id: 'traction',   name: 'Corner Grip',         stat: '+1 Traction',        weight: 1,    blurb: 'Improves grip and corner speed.' },
+        { id: 'fuel',       name: 'Fuel Saver',          stat: '+1 Fuel Efficiency', weight: 1,    blurb: 'Burns less fuel; longer range.' },
+        { id: 'durability', name: 'Long-Wear Tires',     stat: '+1 Durability',      weight: 1,    blurb: 'Slower tire wear; grip lasts longer.' },
+        { id: 'pitCrew',    name: 'Quick Service',       stat: '+1 Pit Crew',        weight: 1,    blurb: 'Saves crew service time on future stops.' },
+        { id: 'rhythm',     name: 'Crew Rhythm',         stat: 'Rare',               weight: 0.35, blurb: 'Crew Cards come one lap sooner.' }
+      ]
+    },
 
     // Shop items. kind: part | crew | relic. prices[i] is the cost of level i+1.
     items: [
@@ -138,13 +163,13 @@
     // Rival personalities. AI uses exactly the same car physics, fuel, tire and pit rules.
     ai: {
       statSpread: { top: 0.008, corner: 0.008, accel: 0.04, burn: 0.03, wear: 0.06 },
-      statBias: { top: 0.002, corner: 0.002, accel: 0, burn: 0, wear: 0 },
+      statBias: { top: 0.014, corner: 0.014, accel: 0, burn: 0, wear: 0 }, // keeps a stock car with routine Crew Cards midpack
       profiles: {
-        pusher:   { label: 'Pushes early',            early: 'PUSH',     earlyLaps: 25,  late: 'BALANCED', tireLimit: 44, cautionWear: 14, stayOut: false, twoTireCaution: false },
-        saver:    { label: 'Saves fuel',              early: 'SAVE',     earlyLaps: 999, late: 'SAVE',     tireLimit: 52, cautionWear: 18, stayOut: false, twoTireCaution: false },
-        shortpit: { label: 'Short-pits for tires',    early: 'PUSH',     earlyLaps: 999, late: 'PUSH',     tireLimit: 34, cautionWear: 10, stayOut: false, twoTireCaution: true },
-        stayout:  { label: 'Stays out under caution', early: 'BALANCED', earlyLaps: 999, late: 'BALANCED', tireLimit: 48, cautionWear: 32, stayOut: true,  twoTireCaution: false },
-        balanced: { label: 'Balanced',                early: 'BALANCED', earlyLaps: 999, late: 'BALANCED', tireLimit: 45, cautionWear: 15, stayOut: false, twoTireCaution: false }
+        pusher:   { label: 'Pushes early',            early: 'PUSH',     earlyLaps: 25,  late: 'BALANCED', tireLimit: 44, cautionWear: 14, stayOut: false },
+        saver:    { label: 'Saves fuel',              early: 'SAVE',     earlyLaps: 999, late: 'SAVE',     tireLimit: 52, cautionWear: 18, stayOut: false },
+        shortpit: { label: 'Short-pits for tires',    early: 'PUSH',     earlyLaps: 999, late: 'PUSH',     tireLimit: 34, cautionWear: 10, stayOut: false },
+        stayout:  { label: 'Stays out under caution', early: 'BALANCED', earlyLaps: 999, late: 'BALANCED', tireLimit: 48, cautionWear: 32, stayOut: true },
+        balanced: { label: 'Balanced',                early: 'BALANCED', earlyLaps: 999, late: 'BALANCED', tireLimit: 45, cautionWear: 15, stayOut: false }
       },
       finalPushLaps: 15
     },

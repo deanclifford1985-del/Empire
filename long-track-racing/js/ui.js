@@ -17,8 +17,7 @@
   let acc = 0, lastT = performance.now();
   let eventIdx = 0, towerTab = 'live';
   let hudAt = 0, towerAt = 0;
-  let pitOpen = false, cautionOpen = false, resultsTimer = null;
-  let plan = { fuelId: 'full', tires: 4 };
+  let shopOpen = false, cardOpen = false, cautionOpen = false, resultsTimer = null;
   let seedValue = 0;
 
   // ------------------------------------------------------------ screens
@@ -34,9 +33,9 @@
     race = Sim.createRace(cfg, { seed: seedValue });
     if (!renderer) renderer = R.create($('track'));
     renderer.setRace(race);
-    eventIdx = 0; acc = 0; pitOpen = false; cautionOpen = false;
+    eventIdx = 0; acc = 0; shopOpen = false; cardOpen = false; cautionOpen = false;
     clearTimeout(resultsTimer); resultsTimer = null;
-    $('pit-modal').hidden = true; $('caution-modal').hidden = true;
+    $('pit-modal').hidden = true; $('caution-modal').hidden = true; $('card-modal').hidden = true;
     $('toasts').innerHTML = '';
     setSpeed(1);
     setPaceButtons();
@@ -64,7 +63,7 @@
     const rdt = Math.min(0.1, (now - lastT) / 1000);
     lastT = now;
     if (race && !$('screen-race').hidden) {
-      if (!race.blocked && !race.done && speed !== 0 && !pitOpen && !cautionOpen) {
+      if (!race.blocked && !race.done && speed !== 0 && !shopOpen && !cardOpen && !cautionOpen) {
         acc += rdt * effSpeed();
         let n = 0;
         while (acc >= race.dt && n < 4000) {
@@ -76,7 +75,8 @@
       renderer.draw(Math.min(1, acc / race.dt), now / 1000);
       if (now - hudAt > 90) { updateHud(); hudAt = now; }
       if (now - towerAt > 250) { updateTower(); towerAt = now; }
-      if (race.blocked && race.blocked.type === 'pit' && !pitOpen) openPit();
+      if (race.blocked && race.blocked.type === 'card' && !cardOpen && !cautionOpen) openCards();
+      if (shopOpen && !canShop()) closeShop();
       if (race.done && !resultsTimer) resultsTimer = setTimeout(showResults, 2600);
     }
     requestAnimationFrame(frame);
@@ -101,6 +101,15 @@
         case 'pitApproach': case 'pitCommit': if (mine) { toast(e.text, ''); if (dropFF()) brk = true; } break;
         case 'pitExit': case 'hotExit': case 'hotExitPending': case 'purchase': if (mine) toast(e.text, e.type === 'purchase' ? 'money' : ''); break;
         case 'transfer': if (mine) toast(e.text, 'money'); break;
+        case 'pitStall':
+          if (mine) {
+            const c = race.player;
+            if ((c.offers || []).some((o) => !o.sold && o.price <= c.spendable)) { openShop(); brk = true; }
+            else toast('Full tank + four tires · ' + c.pit.service.toFixed(1) + ' s service · nothing affordable in the shop (' + c.spendable + ' Flags)', '');
+          }
+          break;
+        case 'cardOffer': brk = true; break;
+        case 'cardPick': if (mine) toast(e.text, 'money'); break;
         case 'oof': case 'tow': toast(e.text, 'warn'); if (mine && dropFF()) brk = true; break;
         case 'playerFinish': toast(e.text, 'green'); break;
         default: break;
@@ -198,7 +207,7 @@
     setText('h-fuelsub', fs);
     // flags
     setText('h-bank', String(c.banked)); setText('h-spend', String(c.spendable));
-    setText('h-cross', c.lastCross ? 'Lap ' + c.lastCross.lap + ': crossed P' + c.lastCross.pos + ' → +' + c.lastCross.award : 'Earn by crossing order');
+    setText('h-cross', (c.lastCross ? 'L' + c.lastCross.lap + ' P' + c.lastCross.pos + ' +' + c.lastCross.award : 'Earn by crossing order') + (c.finished ? '' : ' · card @L' + c.nextCardLap));
     // pit button
     const btn = $('btn-pit'), st = race.pitState(c);
     let label = 'PIT THIS LAP', cls = 'pit', dis = false;
@@ -206,7 +215,8 @@
     else if (race.checkered && st === 'none') { label = 'CHECKERED — TAKE IT HOME'; dis = true; }
     else if (st === 'queued') { label = 'PIT QUEUED · tap to cancel'; cls += ' queued'; }
     else if (st === 'committed') { label = 'COMMITTED TO PIT ROAD'; cls += ' committed'; dis = true; }
-    else if (st === 'inPit') { label = 'ON PIT ROAD'; cls += ' committed'; dis = true; }
+    else if (st === 'inPit' && canShop()) { label = 'OPEN PIT SHOP · service ' + Math.max(0, c.pit.tServiceEnd - race.t).toFixed(1) + 's'; cls += ' committed'; }
+    else if (st === 'inPit') { label = 'ON PIT ROAD · AUTO SERVICE'; cls += ' committed'; dis = true; }
     else if (st === 'tow') { label = 'TOWING TO PITS'; dis = true; }
     if (btn.textContent !== label) btn.textContent = label;
     btn.className = cls; btn.disabled = dis;
@@ -268,8 +278,8 @@
     $('caution-text').textContent = race.caution ? race.caution.reason + '. ' + race.caution.laps + ' laps under yellow; pit road is open.' : e.text;
     const st = race.pitState(c);
     const range = race.fuelRange(c), toGo = race.lapsToGo(c);
-    const greenLoss = cfg.pit.transitTime + 12 * c.st.crewMul - race.pit.D / 50;
-    const yellowLoss = cfg.pit.transitTime + 12 * c.st.crewMul - race.pit.D / cfg.caution.paceSpeed;
+    const greenLoss = cfg.pit.transitTime + race.serviceTime(c) - race.pit.D / 50;
+    const yellowLoss = cfg.pit.transitTime + race.serviceTime(c) - race.pit.D / cfg.caution.paceSpeed;
     const pass = Sim.mod(c.prog, race.L) >= race.pit.sCommit;
     $('caution-info').innerHTML =
       'You: P' + c.pos + ' · fuel ' + c.fuel.toFixed(1) + ' gal (' + range.toFixed(1) + ' laps) · tires ' + c.stintLaps + ' laps, grip ' + (race.grip(c) * 100).toFixed(1) + '%<br>' +
@@ -293,61 +303,39 @@
     updateHud();
   }
 
-  // ------------------------------------------------------------ pit modal
-  function currentFuelOpts() { return race.fuelOptions(race.player); }
-  function chosenPlan() {
-    const opts = currentFuelOpts();
-    let o = opts.find((x) => x.id === plan.fuelId);
-    if (!o) { o = opts.find((x) => x.id === 'full'); plan.fuelId = 'full'; }
-    return { tires: plan.tires, fuelAdd: o.add, opt: o };
+  // ------------------------------------------------------------ pit shop (service is automatic)
+  function canShop() {
+    const c = race && race.player;
+    return !!(c && c.mode === 'pit' && c.pit && (c.pit.state === 'service' || c.pit.state === 'stall') && c.offers && c.offers.length);
   }
-
-  function openPit() {
-    pitOpen = true;
-    resumeSpeed = speed === 0 ? resumeSpeed : speed;
-    const c = race.player, opts = currentFuelOpts();
-    const toGo = race.lapsToGo(c);
-    // sensible defaults: finish at BALANCED in the final stint, otherwise a full tank and four tires
-    let fuelId = 'full';
-    const fin = ['finishBal', 'finishPush', 'splash'].find((id) => opts.some((o) => o.id === id));
-    if (fin) fuelId = fin;
-    else if (toGo > 0 && race.fuelRange(c, 'BALANCED') >= toGo + 0.75) fuelId = 'none'; // already enough to finish
-    plan = { fuelId, tires: toGo < 6 ? 0 : 4 };
+  function openShop() {
+    if (!canShop()) return;
+    shopOpen = true;
     $('pit-modal').hidden = false;
-    renderPit();
+    renderShop();
     setTimeout(() => $('btn-go').focus(), 0);
   }
+  function closeShop() {
+    shopOpen = false;
+    $('pit-modal').hidden = true;
+    updateHud(true);
+  }
 
-  function renderPit() {
-    const c = race.player, P = chosenPlan();
-    const pc = race.pitState(c);
+  function renderShop() {
+    const c = race.player, p = c.pit;
+    if (!p) { closeShop(); return; }
     $('pit-sub').textContent = 'Stop ' + c.pitStops + ' · lap ' + (c.laps + 1) + ' · running P' + c.pos + (race.phase === 'caution' ? ' · under caution' : ' · green flag');
     $('pit-spend').textContent = c.spendable;
     $('pit-transfer').textContent = c.lastTransfer ? '+' + c.lastTransfer + ' banked Flags transferred on arrival' : 'No banked Flags this stop';
-    // fuel options
-    const opts = currentFuelOpts();
-    $('fuel-opts').innerHTML = opts.map((o) => {
-      const after = (c.fuel + o.add) / race.burnPerLap(c, o.finish || c.pace);
-      return '<button type="button" role="radio" data-fuel="' + o.id + '" aria-checked="' + (o.id === plan.fuelId) + '">' + o.label +
-        '<small>+' + o.add.toFixed(1) + ' gal · ' + (o.add / cfg.pit.fuelRate).toFixed(1) + ' s · ' + after.toFixed(1) + ' laps @' + AB[o.finish || c.pace] + '</small></button>';
-    }).join('');
-    const tireRows = [
-      { n: 0, label: 'No tires', sub: 'keep wear ' + c.wear.toFixed(0) + ' · grip ' + (race.grip(c) * 100).toFixed(1) + '%' },
-      { n: 2, label: 'Two tires', sub: cfg.pit.tireTime[2].toFixed(1) + ' s · wear ' + c.wear.toFixed(0) + '→' + (c.wear * cfg.pit.twoTireWearKeep).toFixed(0) + ' · grip ' + (race.grip(c, c.wear * cfg.pit.twoTireWearKeep) * 100).toFixed(1) + '%' },
-      { n: 4, label: 'Four tires', sub: cfg.pit.tireTime[4].toFixed(1) + ' s · full grip 100%' + (c.relics.freshRubber ? ' · Fresh Rubber' : '') }
-    ];
-    $('tire-opts').innerHTML = tireRows.map((t) => '<button type="button" role="radio" data-tires="' + t.n + '" aria-checked="' + (t.n === plan.tires) + '">' + t.label + '<small>' + t.sub + '</small></button>').join('');
-    // summary
-    const b = race.serviceBreakdown(c, P);
-    const fuelAfter = c.fuel + P.fuelAdd;
-    const paceForRange = P.opt.finish || c.pace;
+    const a = p.arrival || { fuel: c.fuel, wear: 0 };
+    const doneIn = Math.max(0, p.tServiceEnd - race.t);
     $('svc-summary').innerHTML =
-      'Fuel: ' + c.fuel.toFixed(1) + ' + <b>' + P.fuelAdd.toFixed(1) + '</b> = ' + fuelAfter.toFixed(1) + ' / ' + c.st.cap.toFixed(1) + ' gal<br>' +
-      'Range after service: <b>' + (fuelAfter / race.burnPerLap(c, paceForRange)).toFixed(1) + ' laps</b> @' + paceForRange + ' · ' + race.lapsToGo(c) + ' laps to go<br>' +
-      'Service = setup ' + cfg.pit.setupTime.toFixed(1) + ' + max(tires ' + b.tireTime.toFixed(1) + ', fuel ' + b.fuelTime.toFixed(1) + ') = ' + b.stockService.toFixed(2) + ' s' +
-      (c.st.crewMul < 1 ? '<br><span class="save">Pit Crew Drills ×' + c.st.crewMul.toFixed(3) + ': −' + b.crewSaving.toFixed(2) + ' s → ' + b.service.toFixed(2) + ' s</span>' : '');
-    $('stop-time').innerHTML = 'Entry ' + b.entrySpent.toFixed(2) + ' s (done) + service ' + b.service.toFixed(2) + ' s + exit ' + b.exitTransit.toFixed(2) + ' s = <b>' + b.total.toFixed(2) + ' s</b> pit entry → exit';
-    // shop
+      'Fuel: arrived with ' + a.fuel.toFixed(1) + ' gal → <b>full ' + c.st.cap.toFixed(1) + ' gal</b> (' + (c.st.cap / race.burnPerLap(c)).toFixed(1) + ' laps @' + AB[c.pace] + ')<br>' +
+      'Tires: wear ' + a.wear.toFixed(0) + ' → <b>four new tires</b>, grip 100%<br>' +
+      'Crew service <b>' + p.service.toFixed(2) + ' s</b>' + (p.service < 12 - 1e-9 ? ' <span class="save">(−' + (12 - p.service).toFixed(2) + ' s from crew upgrades and Quick Service)</span>' : '') +
+      '<br>' + (p.state === 'service' ? 'Car released in ' + doneIn.toFixed(1) + ' s of race time' : '') +
+      '<br><span class="muted">Shopping pauses the race. Crew upgrades bought now apply from your next stop.</span>';
+    $('stop-time').innerHTML = 'Entry ' + p.Tin.toFixed(2) + ' s + service ' + p.service.toFixed(2) + ' s + exit ' + p.Tout.toFixed(2) + ' s = <b>' + p.predictedTotal.toFixed(2) + ' s</b> entry → exit · Crew Card at the merge';
     const offers = c.offers || [];
     $('shop-items').innerHTML = offers.length ? offers.map((o) => {
       const d = race.describeItem(c, o.id), it = race.items[o.id];
@@ -360,7 +348,6 @@
         (o.sold ? 'INSTALLED' : 'BUY · ' + o.price + ' ⚑' + (afford ? '' : ' (need ' + (o.price - c.spendable) + ')')) + '</button></div>';
     }).join('') : '<p class="muted">No offers.</p>';
     $('build').innerHTML = buildHtml(c);
-    void pc;
   }
 
   function buildHtml(c) {
@@ -369,17 +356,33 @@
       const lv = c.levels[it.id];
       if (lv) parts.push('<span class="' + it.kind + '">' + it.name + (it.kind === 'relic' ? '' : ' L' + lv) + '</span>');
     });
+    cfg.cards.pool.forEach((k) => { const n = c.cards[k.id]; if (n) parts.push('<span class="card">' + k.name + ' ×' + n + '</span>'); });
     return parts.length ? parts.join('') : '<span>Stock car — no upgrades yet</span>';
   }
 
-  function confirmPit() {
-    const P = chosenPlan();
-    race.confirmService({ tires: P.tires, fuelAdd: P.fuelAdd });
-    pitOpen = false;
-    $('pit-modal').hidden = true;
-    const b = race.player.pit;
-    toast('Service: ' + P.tires + ' tires, +' + P.fuelAdd.toFixed(1) + ' gal · stop ' + (b ? b.predictedTotal.toFixed(2) : '–') + ' s', '');
-    if (speed === 0) setSpeed(resumeSpeed || 1);
+  // ------------------------------------------------------------ crew cards
+  function openCards() {
+    const offer = race.cardOffer;
+    if (!offer) return;
+    cardOpen = true;
+    const c = race.player;
+    $('card-sub').textContent = offer.sources.join(' + ') + ' · free pick · next scheduled card at lap ' + c.nextCardLap;
+    $('card-list').innerHTML = offer.cards.map((id, k) => {
+      const d = race.describeCard(c, id);
+      return '<button type="button" class="ccard' + (d.rare ? ' rare' : '') + '" data-card="' + id + '">' +
+        '<span class="cstat">' + d.stat + '</span><span class="cname">' + d.name + '</span><span class="cblurb">' + d.blurb + '</span>' +
+        '<ul>' + d.lines.map((l) => '<li>' + l + '</li>').join('') + '</ul><span class="ckey">' + (k + 1) + '</span></button>';
+    }).join('');
+    $('card-modal').hidden = false;
+    setTimeout(() => { const b = document.querySelector('#card-list .ccard'); if (b) b.focus(); }, 0);
+  }
+  function chooseCard(id) {
+    if (!race.cardOffer) return;
+    const r = race.pickCard(id);
+    if (!r.ok) { toast(r.reason, 'warn'); return; }
+    cardOpen = false;
+    $('card-modal').hidden = true;
+    if (speed === 'ff') setSpeed(1); // let the player watch the car get back up to speed
     updateHud(true);
   }
 
@@ -405,11 +408,13 @@
     if (winner !== c) ins.push('The winner #' + winner.num + ' (' + (winner.profile ? winner.profile.label.toLowerCase() : '') + ') made ' + ws.stops + ' stops, spent ' + ws.pitRoadTime.toFixed(0) + ' s on pit road and averaged ' + (ws.avgGreenLap || 0).toFixed(3) + ' s on green laps vs your ' + (s.avgGreenLap || 0).toFixed(3) + ' s.');
     ins.push('Flags: crossed first on ' + s.lapsFirst + ' laps; ' + s.flagsEarned + ' earned, ' + s.flagsSpent + ' spent, ' + s.flagsUnspent + ' left unspent.');
     if (s.purchases.length) ins.push('Purchases: ' + s.purchases.map((p) => race.items[p.id].name + ' (lap ' + p.lap + ', ' + p.price + ')').join('; ') + '.');
+    const nCards = Object.values(s.cards).reduce((a, b) => a + b, 0);
+    if (nCards) ins.push('Crew Cards: ' + nCards + ' free picks (' + cfg.cards.pool.filter((k) => s.cards[k.id]).map((k) => k.name + ' ×' + s.cards[k.id]).join(', ') + '); final card interval ' + s.cardInterval + ' laps.');
     if (s.oofCount) ins.push('You ran out of fuel ' + s.oofCount + ' time(s); the tow cost about ' + s.towLoss.toFixed(0) + ' s before pit entry.');
     $('res-insights').innerHTML = ins.map((x) => '<li>' + x + '</li>').join('');
     // stops table
-    $('res-stops').innerHTML = '<tr><th>#</th><th>LAP</th><th>FLAG</th><th>TIRES</th><th>FUEL</th><th>SERVICE</th><th>TOTAL</th></tr>' +
-      c.stops.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + p.lap + '</td><td>' + (p.underCaution ? 'Yellow' : 'Green') + (p.towed ? ' (tow)' : '') + '</td><td>' + p.plan.tires + '</td><td>+' + p.plan.fuelAdd.toFixed(1) + '</td><td>' + p.service.toFixed(2) + ' s</td><td>' + p.total.toFixed(2) + ' s</td></tr>').join('');
+    $('res-stops').innerHTML = '<tr><th>#</th><th>LAP</th><th>FLAG</th><th>ARRIVED</th><th>ADDED</th><th>SERVICE</th><th>TOTAL</th></tr>' +
+      c.stops.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + p.lap + '</td><td>' + (p.underCaution ? 'Yellow' : 'Green') + (p.towed ? ' (tow)' : '') + '</td><td>' + (p.arrival ? p.arrival.fuel.toFixed(1) + ' gal, wear ' + p.arrival.wear.toFixed(0) : '–') + '</td><td>+' + p.plan.fuelAdd.toFixed(1) + ' gal, 4 tires</td><td>' + p.service.toFixed(2) + ' s</td><td>' + p.total.toFixed(2) + ' s</td></tr>').join('');
     $('res-standings').innerHTML = '<tr><th>POS</th><th>CAR</th><th>DRIVER</th><th>LAPS</th><th>STOPS</th><th>1ST</th><th>FLAGS</th></tr>' +
       fo.map((x) => '<tr class="' + (x.isPlayer ? 'me' : '') + '"><td>' + x.finishPos + '</td><td>' + chip(x).replace('class="n"', 'class="n" style="display:inline-block;min-width:26px;text-align:center;border-radius:3px;font-family:var(--mono);font-weight:900;font-size:.7rem;padding:0 3px;') + '</td><td>' + x.name + (x.profile ? ' <span class="muted">· ' + x.profile.label + '</span>' : '') + '</td><td>' + x.laps + '</td><td>' + x.stops.length + '</td><td>' + x.lapsFirst + '</td><td>' + x.flagsEarned + '</td></tr>').join('');
     show('screen-results');
@@ -437,23 +442,23 @@
     $('btn-new').onclick = () => { $('seed').value = randomSeed(); show('screen-start'); };
     document.querySelectorAll('#controls [data-pace]').forEach((b) => { b.onclick = () => { race.setPace(b.dataset.pace); setPaceButtons(); }; });
     document.querySelectorAll('#controls [data-speed]').forEach((b) => { b.onclick = () => setSpeed(b.dataset.speed === 'ff' ? 'ff' : +b.dataset.speed); });
-    $('btn-pit').onclick = () => { const st = race.pitState(); race.queuePit(st === 'none'); updateHud(); };
+    $('btn-pit').onclick = () => { const st = race.pitState(); if (st === 'inPit') { openShop(); return; } race.queuePit(st === 'none'); updateHud(); };
     $('c-pit').onclick = () => closeCaution(true);
     $('c-stay').onclick = () => closeCaution(race.pitState() === 'committed' || race.pitState() === 'inPit');
     $('tab-live').onclick = () => { towerTab = 'live'; $('tab-live').setAttribute('aria-selected', 'true'); $('tab-lap').setAttribute('aria-selected', 'false'); updateTower(true); };
     $('tab-lap').onclick = () => { towerTab = 'lap'; $('tab-lap').setAttribute('aria-selected', 'true'); $('tab-live').setAttribute('aria-selected', 'false'); updateTower(true); };
-    $('fuel-opts').onclick = (e) => { const b = e.target.closest('[data-fuel]'); if (b) { plan.fuelId = b.dataset.fuel; renderPit(); } };
-    $('tire-opts').onclick = (e) => { const b = e.target.closest('[data-tires]'); if (b) { plan.tires = +b.dataset.tires; renderPit(); } };
+    $('card-list').onclick = (e) => { const b = e.target.closest('[data-card]'); if (b) chooseCard(b.dataset.card); };
     $('shop-items').onclick = (e) => {
       const b = e.target.closest('[data-buy]'); if (!b) return;
       const r = race.purchase(b.dataset.buy);
       if (!r.ok) toast(r.reason, 'warn');
-      renderPit();
+      renderShop();
     };
-    $('btn-go').onclick = confirmPit;
+    $('btn-go').onclick = closeShop;
     window.addEventListener('keydown', (e) => {
       if (!race || $('screen-race').hidden || e.target.tagName === 'INPUT') return;
-      if (pitOpen) { if (e.key === 'Enter') { e.preventDefault(); confirmPit(); } return; }
+      if (cardOpen) { const n = +e.key; if (n >= 1 && n <= 3 && race.cardOffer && race.cardOffer.cards[n - 1]) chooseCard(race.cardOffer.cards[n - 1]); return; }
+      if (shopOpen) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closeShop(); } return; }
       if (cautionOpen) { if (e.key === 'p' || e.key === 'P') closeCaution(true); else if (e.key === 'Escape' || e.key === 's' || e.key === 'S') closeCaution(false); return; }
       const k = e.key.toLowerCase();
       if (k === '1') race.setPace('PUSH'); else if (k === '2') race.setPace('BALANCED'); else if (k === '3') race.setPace('SAVE');
@@ -469,8 +474,8 @@
     requestAnimationFrame(frame);
     // debug / test handle
     window.__ltr = {
-      get race() { return race; }, startRace, setSpeed, get speed() { return speed; }, confirmPit, closeCaution,
-      get pitOpen() { return pitOpen; }, get cautionOpen() { return cautionOpen; }, renderPit, plan: () => plan
+      get race() { return race; }, startRace, setSpeed, get speed() { return speed; }, closeCaution, closeShop, openShop, chooseCard,
+      get shopOpen() { return shopOpen; }, get cardOpen() { return cardOpen; }, get cautionOpen() { return cautionOpen; }
     };
   }
 
